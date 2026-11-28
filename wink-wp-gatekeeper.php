@@ -13,12 +13,13 @@
  *
  * @wordpress-plugin
  * Plugin Name:       Wink WP Gatekeeper
- * Plugin URI:        https://github.com/wink/wink-wp-gatekeeper
+ * Plugin URI:        https://github.com/PaddySun/wink-wp-gatekeeper
  * Description:       It winks at real visitors and keeps its eyes open for bots — comment verification, login verification, and content filtering in one, with pluggable captcha and cloud moderation drivers.
  * Version:           0.9.6
  * Requires at least: 6.0
  * Requires PHP:      8.0
- * Author:            Wink
+ * Author:            PaddySun
+ * Author URI:        https://www.paddysun.top/
  * Text Domain:       wink-wp-gatekeeper
  * Domain Path:       /languages
  * License:           GPL-2.0-or-later

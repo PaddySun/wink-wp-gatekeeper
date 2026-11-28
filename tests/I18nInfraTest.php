@@ -66,6 +66,16 @@ final class I18nInfraTest extends TestCase {
 		}
 	}
 
+	/** 【0.9.7 批 A-META】作者元数据三面钉（用户 2026-11-28 拍板：作者=PaddySun+生产站链接）。 */
+	public function test_author_metadata_pinned(): void {
+		$main = (string) file_get_contents( dirname( __DIR__ ) . '/wink-wp-gatekeeper.php' );
+		$readme = (string) file_get_contents( dirname( __DIR__ ) . '/readme.txt' );
+		self::assertMatchesRegularExpression( '/^ \* Author:\s+PaddySun$/m', $main, '插件头 Author === PaddySun（批 A-META——占位 wink 退役）' );
+		self::assertMatchesRegularExpression( '/^ \* Author URI:\s+https:\/\/www\.paddysun\.top\/$/m', $main, 'Author URI === 生产站链接' );
+		self::assertMatchesRegularExpression( '/^ \* Plugin URI:\s+https:\/\/github\.com\/PaddySun\/wink-wp-gatekeeper$/m', $main, 'Plugin URI === 真实仓库（占位 wink org 退役）' );
+		self::assertMatchesRegularExpression( '/^Contributors: paddysun$/m', $readme, 'readme Contributors === paddysun（占位 wink 退役）' );
+	}
+
 	public function test_pot_msgid_line_count(): void {
 		$src   = self::src( 'languages/wink-wp-gatekeeper.pot' );
 		$count = preg_match_all( '/^msgid /m', $src );

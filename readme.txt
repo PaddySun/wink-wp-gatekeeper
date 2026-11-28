@@ -1,5 +1,5 @@
 === Wink WP Gatekeeper ===
-Contributors: wink
+Contributors: paddysun
 Tags: comments, spam, captcha, security, login
 Requires at least: 6.0
 Tested up to: 6.7

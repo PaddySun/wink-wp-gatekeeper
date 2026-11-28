@@ -99,6 +99,32 @@ namespace WinkGatekeeper\Tests {
 			);
 		}
 
+		/** 【0.9.6 FIX-W68】全新站场景契约：stored=[]（首装无行）+ 全量 Tab② 载荷→值必须落盘。 */
+		public function test_fresh_install_full_tab_captcha_save_persists(): void {
+			$saved = self::save(
+				array(), // 首装：option 行不存在，get_option 返回默认→桥内回落空树。
+				array(
+					'captcha' => array(
+						'driver' => 'aliyun',
+						'aliyun' => array(
+							'access_key_id'     => 'LTAIfreshSiteKey',
+							'access_key_secret' => 'fresh-secret',
+						),
+						'submit_flow' => 'on_submit',
+					),
+					'gates' => array(
+						'comment' => array( 'enabled' => '1', 'render_mode' => 'always' ),
+					),
+				)
+			);
+
+			$this->assertSame( 'aliyun', $saved['captcha']['driver'] ?? null, '全新站首存：driver 落盘' );
+			$this->assertSame( 'LTAIfreshSiteKey', $saved['captcha']['aliyun']['access_key_id'] ?? null, '全新站首存：access_key_id 落盘' );
+			$this->assertSame( 'fresh-secret', $saved['captcha']['aliyun']['access_key_secret'] ?? null, '全新站首存：access_key_secret 落盘' );
+			$this->assertSame( 'on_submit', $saved['captcha']['submit_flow'] ?? null, '全新站首存：submit_flow 落盘' );
+			$this->assertTrue( (bool) ( $saved['gates']['comment']['enabled'] ?? false ), '全新站首存：闸开关落盘' );
+		}
+
 		public function test_resubmit_with_empty_secret_id_preserves_stored_value(): void {
 			// P0-α 复现用例：已存四字段全值 → 密码框空串再提交 → secret_id 应保留。
 			// 修复前（text 型）：'' 直接覆盖 → 断言失败（红）。
