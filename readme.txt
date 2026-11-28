@@ -4,7 +4,7 @@ Tags: comments, spam, captcha, security, login
 Requires at least: 6.0
 Tested up to: 6.7
 Requires PHP: 8.0
-Stable tag: 0.9.6
+Stable tag: 0.9.7
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -71,6 +71,10 @@ The plugin's heavy paths (paid cloud-moderation / URL-check calls, event writes)
 The coexistence yield protocol landed in M4 (when the official plugin takes over comment verification, this plugin yields automatically).
 
 == Changelog ==
+
+= 0.9.7 =
+
+Author metadata + two hotfixes packed (2026-11-28). ① **Author corrected**: the plugin author reads **PaddySun** with the production site link (https://www.paddysun.top/) and the real GitHub repo (PaddySun/wink-wp-gatekeeper) — the "wink" placeholder is retired everywhere (header + readme contributors). ② **Setup wizard step 1 trimmed**: the note line and the four-step text list under the two real-recording GIF cards are removed — the GIFs speak for themselves. ③ **Reset-all-stats fatal fixed**: the "Clear all statistics" button had a born-broken TRUNCATE (undefined-method fatal -> misleading network-error message; counters cleared but event rows always survived) — now fixed and verified live (first ever full reset). Includes a fresh-install first-save contract test. Tests 2448 -> 2450 / assertions 15911 -> 15920 all green (double gate phpunit 12.5.43/12.5.44; phpstan 88E).
 
 = 0.9.6 =
 
