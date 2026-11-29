@@ -4,7 +4,7 @@ Tags: comments, spam, captcha, security, login
 Requires at least: 6.0
 Tested up to: 6.7
 Requires PHP: 8.0
-Stable tag: 0.9.7
+Stable tag: 0.9.8
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -71,6 +71,10 @@ The plugin's heavy paths (paid cloud-moderation / URL-check calls, event writes)
 The coexistence yield protocol landed in M4 (when the official plugin takes over comment verification, this plugin yields automatically).
 
 == Changelog ==
+
+= 0.9.8 =
+
+Option-cache safety net + wizard save feedback (2026-11-29; born from the live-machine root-cause hunt on a production-replica site - report IMPL-FACACHE). 1. **Write-after verify**: the plugin hooks the core post-update action for its settings option and re-reads what the site will actually see; if a persistent object cache failed to invalidate (a real captured failure mode: the database updated but a forever-TTL cache key kept serving the old value, so the UI looked like saves never stick), the hook double-invalidates the cache and self-heals; a triple failure (object-cache drop-in level breakage) is logged once for observation. 2. **The setup wizard now shows the standard save notice** on each step (previously it rendered no feedback at all, making successful saves look like no-ops). Healthy-path cost: one read + one hash per settings update. Tests 2450 -> 2457 / assertions 15920 -> 15943 all green (double gate phpunit 12.5.43/12.5.44; phpstan 88E).
 
 = 0.9.7 =
 
