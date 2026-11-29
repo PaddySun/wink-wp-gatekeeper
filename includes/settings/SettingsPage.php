@@ -1336,6 +1336,13 @@ final class SettingsPage {
 				<span class="wk-muted">· <?php esc_html_e( 'First day on duty', 'wink-wp-gatekeeper' ); ?></span>
 			</p>
 
+			<?php /* 【批 FA-CACHE·w69】向导模式保存反馈缺口：render_wizard 历史上零
+			 * settings_errors 调用=保存成功/失败零提示（w69 实锤「无反应感」另一半）。
+			 * WP 标准提示条——options.php 302 回跳 settings-updated=true 时渲染
+			 * 「设置已保存」，失败时渲染错误条。位置=容器页头区、表单外上方（DOM
+			 * 结构其余原样——radio 联动/实录卡等 W6-C 面不动）。 */ ?>
+			<?php settings_errors(); ?>
+
 			<ol class="wk-stepper">
 				<li data-wk-goto="1"<?php echo 1 === $step ? ' class="on"' : ''; ?>><?php esc_html_e( 'Welcome', 'wink-wp-gatekeeper' ); ?></li>
 				<li data-wk-goto="2"<?php echo 2 === $step ? ' class="on"' : ''; ?>><?php esc_html_e( 'Human verification', 'wink-wp-gatekeeper' ); ?></li>

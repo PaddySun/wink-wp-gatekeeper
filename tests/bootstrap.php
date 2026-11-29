@@ -256,6 +256,19 @@ namespace WinkGatekeeper\Settings {
 			return 'https://example.com/wp-admin/' . $path;
 		}
 	}
+
+	if ( ! function_exists( 'WinkGatekeeper\Settings\settings_errors' ) ) {
+		/**
+		 * settings_errors 命名空间桩（【批 FA-CACHE·w69】render_wizard 补 WP 标准保存
+		 * 提示条调用后，W3FixW3F2Test 反射渲染面 / W3BatchCTest invoke 面执行到该调用
+		 * ——纯 PHP 单测无 WP 模板层，本桩 no-op 不输出。生产语境命名空间回退 WP 全局
+		 * settings_errors（wp-admin/includes/template.php），语义全等零变化；WP 自渲染
+		 * 件=「设置已保存」文案不落 i18n 目录（本批零新键）。
+		 *
+		 * @return void
+		 */
+		function settings_errors(): void {}
+	}
 }
 
 	/* 【i18n 批 I-3】数据面收编配套：以下命名空间的 i18n identity 桩族——生产文件
@@ -280,6 +293,79 @@ namespace WinkGatekeeper\Settings {
 			function _n( string $single, string $plural, int $n, string $domain = 'wink-wp-gatekeeper' ): string {
 				unset( $domain );
 				return 1 === $n ? $single : $plural;
+			}
+		}
+
+		/* 【批 FA-CACHE】OptionCacheVerify 命名空间桩三件（get_option/wp_cache_delete/
+		 * error_log——生产类内为非全限定调用，测试语境命中本桩，生产语境命名空间回退
+		 * WP 全局/PHP 内建=语义全等零变化）。与 M6ADriverMeteringTest/StatsCacheRecordBridgeTest
+		 * 族同款 $GLOBALS['wk_stats_option_store']/['wk_stats_calls'] 同键互操作（先载者
+		 * 生效——bootstrap 先于全部测试文件，本定义=全进程生效版，行为与 M6 族逐字一致）。
+		 * get_option 叠加 wk_stats_option_cache 失真覆盖层：有键即优先返回=「对象缓存持
+		 * 旧值」w69 形态模拟；既有测试零播种=行为逐位不变。 */
+		$GLOBALS['wk_stats_option_store']         = $GLOBALS['wk_stats_option_store'] ?? array();
+		$GLOBALS['wk_stats_calls']                = $GLOBALS['wk_stats_calls'] ?? array( 'update' => array(), 'error_log' => array(), 'get' => array() );
+		$GLOBALS['wk_stats_option_cache']         = array();
+		$GLOBALS['wk_stats_cache_delete_ignored'] = false;
+
+		if ( ! function_exists( 'WinkGatekeeper\Stats\get_option' ) ) {
+			/**
+			 * get_option 命名空间桩（M6 族同款——store 读取 + get 调用记录）。
+			 * 失真覆盖层：wk_stats_option_cache 有键即优先返回（模拟缓存持旧值），无键
+			 * 逐字回落 M6 族 store 语义。
+			 *
+			 * @param string $name    option 名。
+			 * @param mixed  $default 缺省值。
+			 * @return mixed
+			 */
+			function get_option( string $name, $default = false ) {
+				$GLOBALS['wk_stats_calls']['get'][] = $name;
+				$cache                              = is_array( $GLOBALS['wk_stats_option_cache'] ?? null ) ? $GLOBALS['wk_stats_option_cache'] : array();
+				if ( array_key_exists( $name, $cache ) ) {
+					return $cache[ $name ];
+				}
+				$store = is_array( $GLOBALS['wk_stats_option_store'] ?? null ) ? $GLOBALS['wk_stats_option_store'] : array();
+				return array_key_exists( $name, $store )
+					? $store[ $name ]
+					: $default;
+			}
+		}
+
+		if ( ! function_exists( 'WinkGatekeeper\Stats\wp_cache_delete' ) ) {
+			/**
+			 * wp_cache_delete 命名空间桩（本批新增——OptionCacheVerify 二次清理记录面）。
+			 * 语义：记录 [key,group] 对入 wk_stats_calls['cache_delete'] + 清除缓存覆盖层
+			 * 同键（get_option 覆盖层联动=「删除生效」模型）；wk_stats_cache_delete_ignored
+			 * 为 true 时只记录不清理（模拟 drop-in 级故障：对象缓存无视删除——w69 双重失败路径）。
+			 *
+			 * @param string $key   缓存键。
+			 * @param string $group 缓存组。
+			 * @return bool
+			 */
+			function wp_cache_delete( string $key, string $group = '' ): bool {
+				$GLOBALS['wk_stats_calls']['cache_delete'][] = array(
+					'key'   => $key,
+					'group' => $group,
+				);
+				if ( empty( $GLOBALS['wk_stats_cache_delete_ignored'] ) ) {
+					$cache = is_array( $GLOBALS['wk_stats_option_cache'] ?? null ) ? $GLOBALS['wk_stats_option_cache'] : array();
+					unset( $cache[ $key ] );
+					$GLOBALS['wk_stats_option_cache'] = $cache;
+				}
+				return true;
+			}
+		}
+
+		if ( ! function_exists( 'WinkGatekeeper\Stats\error_log' ) ) {
+			/**
+			 * error_log 命名空间桩（M6 族同款——捕获不落盘）。
+			 *
+			 * @param string $message 消息。
+			 * @return bool
+			 */
+			function error_log( string $message ): bool {
+				$GLOBALS['wk_stats_calls']['error_log'][] = $message;
+				return true;
 			}
 		}
 	}

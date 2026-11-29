@@ -54,6 +54,7 @@ use WinkGatekeeper\UrlAudit\UrlAuditWorker;
 use WinkGatekeeper\Stats\DashboardDigest;
 use WinkGatekeeper\Stats\DriverHealth;
 use WinkGatekeeper\Stats\EventsTable;
+use WinkGatekeeper\Stats\OptionCacheVerify;
 use WinkGatekeeper\Stats\StatsCache;
 use WinkGatekeeper\Stats\Usage;
 use WinkGatekeeper\Verdict;
@@ -179,6 +180,13 @@ final class Bootstrap {
 		add_action( 'admin_init', array( $this, 'heal_option_autoload' ) );
 		add_action( 'admin_enqueue_scripts', array( $this, 'enqueue_assets' ) );
 		add_action( 'init', array( $this, 'load_textdomain' ) );
+
+		// 【批 FA-CACHE·w69】option 写后 verify-read 兜底（挂点=WP 核心 update_option_
+		// {settings} 动态 action——update_option 成功路径完成自身缓存清理**之后**触发；
+		// 环境异常致核心缓存失效未生效时此处二次清理自愈，w69 B 机重放实锤形态）。
+		// 恒挂不限 admin：wpeval/CLI 写路径同样覆盖；settings 更新低频，健康路径成本=
+		// 一次 get_option + 一次 md5（零 delete 零日志零副作用）。
+		OptionCacheVerify::mount();
 
 		// 每日维护 cron（04 §3：90 天清理 + 滚动上限）。
 		add_action( EventsTable::HOOK_DAILY, array( EventsTable::class, 'daily_maintenance' ) );
