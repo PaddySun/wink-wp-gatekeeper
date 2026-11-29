@@ -663,7 +663,9 @@ final class SettingsPage {
 				</div>
 				<div class="wk-header-meta">
 					<span class="wk-badge"><?php echo esc_html( sprintf( /* translators: %s: 今日拦截数 */ __( 'Blocked today: %s', 'wink-wp-gatekeeper' ), (string) $today_rejects ) ); ?></span>
-					<span class="wk-version"><?php echo esc_html( sprintf( /* translators: %s: 版本号 */ __( 'v%s', 'wink-wp-gatekeeper' ), $version ) ); ?></span>
+					<?php /* 【0.9.8 批 META2】wk-version 指 GitHub 项目地址（用户 2026-11-29 拍板）——
+					 * 链接目标=真实仓库常量单一来源，版本号文案不变。 */ ?>
+					<a class="wk-version" href="<?php echo esc_url( 'https://github.com/PaddySun/wink-wp-gatekeeper' ); ?>" target="_blank" rel="noopener"><?php echo esc_html( sprintf( /* translators: %s: 版本号 */ __( 'v%s', 'wink-wp-gatekeeper' ), $version ) ); ?></a>
 				</div>
 			</header>
 

@@ -192,6 +192,18 @@
 	color: var(--header-dim-2);
 }
 
+/* 【0.9.8 批 META2】wk-version=指向 GitHub 仓库的链接（a 元素）——去默认链接样式，
+ * hover 时显下划线提示可点（版本号视觉与原 span 形态一致）。 */
+a.wk-version {
+	text-decoration: none;
+}
+
+a.wk-version:hover,
+a.wk-version:focus {
+	text-decoration: underline;
+	color: var(--header-dim-2);
+}
+
 /* ---------- Tab 导航 ---------- */
 
 .wk-tabs {
