@@ -14,7 +14,7 @@
  * @wordpress-plugin
  * Plugin Name:       Wink WP Gatekeeper
  * Plugin URI:        https://github.com/PaddySun/wink-wp-gatekeeper
- * Description:       It winks at real visitors and keeps its eyes open for bots — comment verification, login verification, and content filtering in one, with pluggable captcha and cloud moderation drivers.
+ * Description:       It winks at real visitors and keeps its eyes open for bots — comment verification, login verification, and content filtering in one, with pluggable captcha and cloud moderation drivers. Deep compatibility with the Paddysun Newsprint theme (v1.2.0+).
  * Version:           0.9.8
  * Requires at least: 6.0
  * Requires PHP:      8.0

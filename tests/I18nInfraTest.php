@@ -85,7 +85,7 @@ final class I18nInfraTest extends TestCase {
 		// （Text Domain 翻新为 wink-wp-gatekeeper 后 make-pot 纳入 Name/Description/
 		// PluginURI/Author）+ 1 头部空 msgid；msgctxt 4 条（call-count/error-count/
 		// drill-active/audit-running）各计一行 msgid。
-		self::assertSame( 1379, $count, 'pot ^msgid 行数 === 1379（i18n 批 I-3 收编 1369 后【0.9.3 批 T8】-1 旧占位 +2 新串；【W6-A】+18 新键 -6 退役键（两灰字行）；【W6-A2】fluentcomments status 键换文 -1/+1（计数不变）；【W6-C】向导实录接入 -2/+4（「效果示意非实录」引言行与「循环演示」说明行退役→实录措辞引言行/说明行 + 两卡标题）=1383 唯一 msgid；【批 N1】−5（向导步 1 四步列表×4+说明行×1 退役——用户 2026-11-21 拍板 GIF 自明）=1379 唯一 msgid + 头部空 msgid；_n 18 处 msgid_plural 另计；插件头 4 元数据已英文化）' );
+		self::assertSame( 1380, $count, 'pot ^msgid 行数 === 1380（i18n 批 I-3 收编 1369 后【0.9.3 批 T8】-1 旧占位 +2 新串；【W6-A】+18 新键 -6 退役键（两灰字行）；【W6-A2】fluentcomments status 键换文 -1/+1（计数不变）；【W6-C】向导实录接入 -2/+4（「效果示意非实录」引言行与「循环演示」说明行退役→实录措辞引言行/说明行 + 两卡标题）=1383 唯一 msgid；【批 N1】−5（向导步 1 四步列表×4+说明行×1 退役——用户 2026-11-21 拍板 GIF 自明）=1379 行（正文唯一 msgid + 头部空 msgid + 插件头 4 元数据）；【批 T2】make-pot 再生成 +1=插件头 Author URI meta（https://www.paddysun.top/）首提——前次再生成在 0.9.6 时代（0.9.7 批 A-META 增设 Author URI 头行时尚未再生成）；正文 msgid 集合 diff 零增减（Description meta 原条就地更新含 Newsprint 句 + Author/PluginURI 两陈旧 meta 刷新——msgid set diff 留档批 T2 报告）=1380 行；_n 18 处 msgid_plural 另计；插件头 5 元数据已英文化）' );
 	}
 
 	public function test_pot_first_entry_is_empty_translation_template(): void {

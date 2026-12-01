@@ -19,6 +19,7 @@ Wink WP Gatekeeper is a WordPress gatekeeper built for independent, self-hosted 
 * **wink branding**: a winking logo, event IDs (`WK-` prefix), and copy that offers a way forward — even blocked visitors get "a step down and a next step".
 * **Zero composer dependencies**: shipped G5-style; the core logic is pure PHP.
 * **CC defense line**: per-IP rate limiting on comment submissions (default 30/h/IP, `wk_cm_` hourly buckets) and XML-RPC multicall collapsed to once per request (zero sleep and zero events after the first rejection + a 20-attempts-per-request cap).
+* **Deep compatibility with the Paddysun Newsprint theme (v1.2.0+)**: verified against the full theme delta (static audit) and live on a production-replica site — see Compatibility below.
 
 > **Breaking note (since 0.4.5)**: XML-RPC login is disabled by default on fresh installs — site owners using XML-RPC publishing tools (blog clients) need to enable it manually under Settings → Wink WP Gatekeeper, Tab② (Captcha) → Advanced; upgraded sites are unaffected (settings already enabled before the upgrade are preserved as-is).
 
@@ -69,6 +70,10 @@ The plugin's heavy paths (paid cloud-moderation / URL-check calls, event writes)
 = Does it conflict with the official hCaptcha plugin? =
 
 The coexistence yield protocol landed in M4 (when the official plugin takes over comment verification, this plugin yields automatically).
+
+== Compatibility ==
+
+Deep compatibility with the Paddysun Newsprint block theme (v1.2.0+): the theme renders its comment form through the WordPress core comments block, and the plugin injects its verification container onto the native submit row (a stable type=submit anchor with a stacking fallback) — zero theme-side template or code changes are required. The declaration is evidence-backed: a source-level audit of the full v1.1.2 → v1.2.0 theme delta (templates, parts and theme.json byte-identical; every hook overlap reviewed — zero conflicts found) plus live verification on a production-replica site running Newsprint v1.2.0, where the guest comment chain passed at the form-render → submit → pending-moderation → receipt layer. The two sides also complement each other at the script level: the theme's comment-form script explicitly tolerates third-party submit interception (it re-checks defaultPrevented before arming the form), pairing with this plugin's no-button auto-resubmission, whose requestSubmit re-entry keeps the listener chain intact.
 
 == Changelog ==
 

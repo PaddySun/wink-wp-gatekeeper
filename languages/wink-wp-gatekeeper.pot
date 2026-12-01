@@ -1,42 +1,47 @@
-# Copyright (C) 2026 Wink
+# Copyright (C) 2026 PaddySun
 # This file is distributed under the GPL-2.0-or-later.
 msgid ""
 msgstr ""
-"Project-Id-Version: Wink WP Gatekeeper 0.9.6\n"
+"Project-Id-Version: Wink WP Gatekeeper 0.9.8\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/wink-wp-gatekeeper\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-11-21T10:48:03+00:00\n"
+"POT-Creation-Date: 2026-12-01T07:26:46+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: wink-wp-gatekeeper\n"
 
 #. Plugin Name of the plugin
 #: wink-wp-gatekeeper.php
-#: includes/Bootstrap.php:1195
-#: includes/Bootstrap.php:1196
+#: includes/Bootstrap.php:1211
+#: includes/Bootstrap.php:1212
 #: includes/intercept/DiePage.php:60
 #: includes/intercept/DiePage.php:102
-#: includes/settings/SettingsPage.php:658
+#: includes/settings/SettingsPage.php:673
 msgid "Wink WP Gatekeeper"
 msgstr ""
 
 #. Plugin URI of the plugin
 #: wink-wp-gatekeeper.php
-msgid "https://github.com/wink/wink-wp-gatekeeper"
+msgid "https://github.com/PaddySun/wink-wp-gatekeeper"
 msgstr ""
 
 #. Description of the plugin
 #: wink-wp-gatekeeper.php
-msgid "It winks at real visitors and keeps its eyes open for bots — comment verification, login verification, and content filtering in one, with pluggable captcha and cloud moderation drivers."
+msgid "It winks at real visitors and keeps its eyes open for bots — comment verification, login verification, and content filtering in one, with pluggable captcha and cloud moderation drivers. Deep compatibility with the Paddysun Newsprint theme (v1.2.0+)."
 msgstr ""
 
 #. Author of the plugin
 #: wink-wp-gatekeeper.php
-msgid "Wink"
+msgid "PaddySun"
+msgstr ""
+
+#. Author URI of the plugin
+#: wink-wp-gatekeeper.php
+msgid "https://www.paddysun.top/"
 msgstr ""
 
 #: includes/audit/ExistingAuditCli.php:61
@@ -111,7 +116,7 @@ msgstr ""
 #: includes/audit/ExistingAuditCli.php:142
 #: includes/settings/CaptchaTabSpec.php:124
 #: includes/settings/DriverConfigSpec.php:136
-#: includes/settings/SettingsPage.php:6924
+#: includes/settings/SettingsPage.php:7036
 #: includes/stats/Labels.php:397
 msgid "Not configured"
 msgstr ""
@@ -127,349 +132,349 @@ msgstr ""
 msgid "(no reason given)"
 msgstr ""
 
-#: includes/Bootstrap.php:250
+#: includes/Bootstrap.php:266
 msgid "Every 5 minutes (wink existing-audit worker)"
 msgstr ""
 
-#: includes/Bootstrap.php:1098
+#: includes/Bootstrap.php:1114
 #: includes/drivers/captcha/AliyunCaptchaDriver.php:407
 #: includes/drivers/captcha/TencentCaptchaDriver.php:452
 msgid "Complete human verification"
 msgstr ""
 
-#: includes/Bootstrap.php:1099
+#: includes/Bootstrap.php:1115
 msgid "Loading captcha…"
 msgstr ""
 
-#: includes/Bootstrap.php:1100
+#: includes/Bootstrap.php:1116
 msgid "Verifying…"
 msgstr ""
 
-#: includes/Bootstrap.php:1101
+#: includes/Bootstrap.php:1117
 msgid "Verification passed"
 msgstr ""
 
-#: includes/Bootstrap.php:1102
+#: includes/Bootstrap.php:1118
 msgid "Verification incomplete — click to retry"
 msgstr ""
 
-#: includes/Bootstrap.php:1103
+#: includes/Bootstrap.php:1119
 msgid "Captcha failed to load — click to retry"
 msgstr ""
 
-#: includes/Bootstrap.php:1104
+#: includes/Bootstrap.php:1120
 msgid "The verification widget failed to load. Please refresh the page and try again."
 msgstr ""
 
-#: includes/Bootstrap.php:1105
+#: includes/Bootstrap.php:1121
 msgid "The verification widget failed to initialize — refresh to retry"
 msgstr ""
 
-#: includes/Bootstrap.php:1107
+#: includes/Bootstrap.php:1123
 msgid "Weak network — please retry later or contact the site owner"
 msgstr ""
 
-#: includes/Bootstrap.php:1108
+#: includes/Bootstrap.php:1124
 msgid "Captcha is not configured. Please contact the site owner."
 msgstr ""
 
-#: includes/Bootstrap.php:1110
+#: includes/Bootstrap.php:1126
 msgid "Verification expired — please verify again"
 msgstr ""
 
-#: includes/Bootstrap.php:1112
+#: includes/Bootstrap.php:1128
 msgid "Please complete human verification first"
 msgstr ""
 
-#: includes/Bootstrap.php:1114
+#: includes/Bootstrap.php:1130
 msgid "Checking…"
 msgstr ""
 
-#: includes/Bootstrap.php:1117
+#: includes/Bootstrap.php:1133
 msgid "Old friend, no verification needed"
 msgstr ""
 
-#: includes/Bootstrap.php:1120
-#: includes/Bootstrap.php:1123
-#: includes/Bootstrap.php:1126
-#: includes/Bootstrap.php:1129
+#: includes/Bootstrap.php:1136
+#: includes/Bootstrap.php:1139
+#: includes/Bootstrap.php:1142
+#: includes/Bootstrap.php:1145
 msgid "Your comment is being checked, please wait…"
 msgstr ""
 
-#: includes/Bootstrap.php:1132
+#: includes/Bootstrap.php:1148
 msgid "Please complete human verification before submitting"
 msgstr ""
 
-#: includes/Bootstrap.php:1133
+#: includes/Bootstrap.php:1149
 msgid "Human verification incomplete — click submit once more to retry"
 msgstr ""
 
-#: includes/Bootstrap.php:1148
+#: includes/Bootstrap.php:1164
 msgid "Reset done."
 msgstr ""
 
-#: includes/Bootstrap.php:1149
+#: includes/Bootstrap.php:1165
 msgid "Reset failed."
 msgstr ""
 
-#: includes/Bootstrap.php:1150
+#: includes/Bootstrap.php:1166
 msgid "Reset failed (network error)."
 msgstr ""
 
-#: includes/Bootstrap.php:1151
+#: includes/Bootstrap.php:1167
 msgid "Driver “"
 msgstr ""
 
-#: includes/Bootstrap.php:1152
+#: includes/Bootstrap.php:1168
 msgid "” is missing: "
 msgstr ""
 
-#: includes/Bootstrap.php:1153
+#: includes/Bootstrap.php:1169
 msgid " — fill it in before saving (blocked this time; clicking save again force-submits and the server treats the driver as not configured)."
 msgstr ""
 
-#: includes/Bootstrap.php:1154
-#: includes/settings/SettingsPage.php:809
+#: includes/Bootstrap.php:1170
+#: includes/settings/SettingsPage.php:826
 msgid "Connected · credentials work"
 msgstr ""
 
-#: includes/Bootstrap.php:1155
-#: includes/settings/SettingsPage.php:810
+#: includes/Bootstrap.php:1171
+#: includes/settings/SettingsPage.php:827
 msgid "Incomplete · required fields missing"
 msgstr ""
 
-#: includes/Bootstrap.php:1156
-#: includes/settings/SettingsPage.php:811
+#: includes/Bootstrap.php:1172
+#: includes/settings/SettingsPage.php:828
 msgid "Rejected · key error"
 msgstr ""
 
-#: includes/Bootstrap.php:1157
-#: includes/settings/SettingsPage.php:812
+#: includes/Bootstrap.php:1173
+#: includes/settings/SettingsPage.php:829
 msgid "Contract mismatch · status unknown"
 msgstr ""
 
-#: includes/Bootstrap.php:1158
-#: includes/settings/SettingsPage.php:890
+#: includes/Bootstrap.php:1174
+#: includes/settings/SettingsPage.php:907
 msgid "Connected"
 msgstr ""
 
-#: includes/Bootstrap.php:1159
-#: includes/settings/SettingsPage.php:891
+#: includes/Bootstrap.php:1175
+#: includes/settings/SettingsPage.php:908
 msgid "Incomplete"
 msgstr ""
 
-#: includes/Bootstrap.php:1160
-#: includes/settings/SettingsPage.php:892
+#: includes/Bootstrap.php:1176
+#: includes/settings/SettingsPage.php:909
 msgid "Rejected"
 msgstr ""
 
-#: includes/Bootstrap.php:1161
-#: includes/settings/SettingsPage.php:893
+#: includes/Bootstrap.php:1177
+#: includes/settings/SettingsPage.php:910
 msgid "Contract mismatch"
 msgstr ""
 
-#: includes/Bootstrap.php:1162
+#: includes/Bootstrap.php:1178
 #: includes/stats/OverviewRoster.php:286
 msgid "-"
 msgstr ""
 
-#: includes/Bootstrap.php:1163
+#: includes/Bootstrap.php:1179
 #: includes/stats/OverviewRoster.php:286
 msgid " "
 msgstr ""
 
-#: includes/Bootstrap.php:1164
+#: includes/Bootstrap.php:1180
 msgid "Last test: "
 msgstr ""
 
-#: includes/Bootstrap.php:1165
+#: includes/Bootstrap.php:1181
 msgid "Testing…"
 msgstr ""
 
-#: includes/Bootstrap.php:1166
-#: includes/settings/SettingsPage.php:7551
+#: includes/Bootstrap.php:1182
+#: includes/settings/SettingsPage.php:7663
 msgid "Test failed."
 msgstr ""
 
-#: includes/Bootstrap.php:1167
+#: includes/Bootstrap.php:1183
 msgid "Test failed (network error)."
 msgstr ""
 
-#: includes/Bootstrap.php:1168
+#: includes/Bootstrap.php:1184
 msgid "AbuseIPDB (threat group)"
 msgstr ""
 
-#: includes/Bootstrap.php:1169
+#: includes/Bootstrap.php:1185
 msgid "StopForumSpam (threat group)"
 msgstr ""
 
-#: includes/Bootstrap.php:1170
+#: includes/Bootstrap.php:1186
 msgid "ip.nc.gy (threat group)"
 msgstr ""
 
-#: includes/Bootstrap.php:1171
+#: includes/Bootstrap.php:1187
 msgid "ip.sb (geo group)"
 msgstr ""
 
-#: includes/Bootstrap.php:1172
+#: includes/Bootstrap.php:1188
 msgid "The lookup failed."
 msgstr ""
 
-#: includes/Bootstrap.php:1173
+#: includes/Bootstrap.php:1189
 msgid "Enter an IP to look up first."
 msgstr ""
 
-#: includes/Bootstrap.php:1174
+#: includes/Bootstrap.php:1190
 msgid "Looking up… (3s timeout per source, up to ~12s total)"
 msgstr ""
 
-#: includes/Bootstrap.php:1175
+#: includes/Bootstrap.php:1191
 msgid "Done: "
 msgstr ""
 
-#: includes/Bootstrap.php:1176
+#: includes/Bootstrap.php:1192
 msgid "The lookup failed (network error)."
 msgstr ""
 
-#: includes/Bootstrap.php:1177
+#: includes/Bootstrap.php:1193
 msgid "All "
 msgstr ""
 
-#: includes/Bootstrap.php:1178
+#: includes/Bootstrap.php:1194
 msgid " lines are valid."
 msgstr ""
 
-#: includes/Bootstrap.php:1179
+#: includes/Bootstrap.php:1195
 msgid "Found "
 msgstr ""
 
-#: includes/Bootstrap.php:1180
+#: includes/Bootstrap.php:1196
 msgid " lines are not valid CIDR/IP: "
 msgstr ""
 
-#: includes/Bootstrap.php:1181
+#: includes/Bootstrap.php:1197
 msgid " etc."
 msgstr ""
 
-#: includes/Bootstrap.php:1236
+#: includes/Bootstrap.php:1252
 msgid "Wink WP Gatekeeper · Today's status"
 msgstr ""
 
-#: includes/Bootstrap.php:1300
-#: includes/settings/SettingsPage.php:1122
+#: includes/Bootstrap.php:1316
+#: includes/settings/SettingsPage.php:1139
 msgid "AbuseIPDB (reporting)"
 msgstr ""
 
-#: includes/Bootstrap.php:1341
+#: includes/Bootstrap.php:1357
 msgid "Proxy forwarding headers detected but the IP source is direct — per-IP defenses (rate limiting / login thresholds / reputation attribution) may fail entirely; choose an IP source that matches your deployment topology in the network settings."
 msgstr ""
 
-#: includes/Bootstrap.php:1342
+#: includes/Bootstrap.php:1358
 msgid "Go check"
 msgstr ""
 
-#: includes/Bootstrap.php:1347
+#: includes/Bootstrap.php:1363
 msgid "System health"
 msgstr ""
 
-#: includes/Bootstrap.php:1358
+#: includes/Bootstrap.php:1374
 #: includes/settings/CaptchaTabSpec.php:123
 #: includes/settings/DriverConfigSpec.php:135
 msgid "Configured"
 msgstr ""
 
-#: includes/Bootstrap.php:1358
+#: includes/Bootstrap.php:1374
 msgid "Not configured — the captcha stage is skipped entirely"
 msgstr ""
 
-#: includes/Bootstrap.php:1371
+#: includes/Bootstrap.php:1387
 msgid "Daily maintenance task"
 msgstr ""
 
-#: includes/Bootstrap.php:1372
+#: includes/Bootstrap.php:1388
 msgid "Scheduled"
 msgstr ""
 
-#: includes/Bootstrap.php:1372
+#: includes/Bootstrap.php:1388
 msgid "Missing — event cleanup has stalled"
 msgstr ""
 
-#: includes/Bootstrap.php:1374
+#: includes/Bootstrap.php:1390
 msgid "Reactivate"
 msgstr ""
 
-#: includes/Bootstrap.php:1378
+#: includes/Bootstrap.php:1394
 msgid "Overview details"
 msgstr ""
 
-#: includes/Bootstrap.php:1386
+#: includes/Bootstrap.php:1402
 msgid "Third-party calls (today)"
 msgstr ""
 
-#: includes/Bootstrap.php:1388
-#: includes/settings/SettingsPage.php:920
+#: includes/Bootstrap.php:1404
+#: includes/settings/SettingsPage.php:937
 msgid "No outbound calls today."
 msgstr ""
 
-#: includes/Bootstrap.php:1400
-#: includes/settings/SettingsPage.php:946
+#: includes/Bootstrap.php:1416
+#: includes/settings/SettingsPage.php:963
 msgid "— quota reached, paused for today"
 msgstr ""
 
-#: includes/Bootstrap.php:1402
-#: includes/Bootstrap.php:1410
-#: includes/Bootstrap.php:1415
-#: includes/settings/SettingsPage.php:955
+#: includes/Bootstrap.php:1418
+#: includes/Bootstrap.php:1426
+#: includes/Bootstrap.php:1431
+#: includes/settings/SettingsPage.php:972
 msgid " times"
 msgstr ""
 
-#: includes/Bootstrap.php:1409
+#: includes/Bootstrap.php:1425
 msgid "Site outbound calls today"
 msgstr ""
 
-#: includes/Bootstrap.php:1414
-#: includes/settings/SettingsPage.php:955
+#: includes/Bootstrap.php:1430
+#: includes/settings/SettingsPage.php:972
 msgid "Failover passes today"
 msgstr ""
 
-#: includes/Bootstrap.php:1415
-#: includes/settings/SettingsPage.php:955
+#: includes/Bootstrap.php:1431
+#: includes/settings/SettingsPage.php:972
 msgid "— a barometer of captcha service instability"
 msgstr ""
 
-#: includes/Bootstrap.php:1418
+#: includes/Bootstrap.php:1434
 msgid "View call details"
 msgstr ""
 
-#: includes/Bootstrap.php:1425
+#: includes/Bootstrap.php:1441
 msgid "Today: blocked"
 msgstr ""
 
-#: includes/Bootstrap.php:1427
+#: includes/Bootstrap.php:1443
 msgid "| pending"
 msgstr ""
 
-#: includes/Bootstrap.php:1429
+#: includes/Bootstrap.php:1445
 msgid "| driver errors"
 msgstr ""
 
-#: includes/Bootstrap.php:1433
+#: includes/Bootstrap.php:1449
 msgid "View details"
 msgstr ""
 
-#: includes/Bootstrap.php:1453
-#: includes/settings/SettingsPage.php:1272
-#: includes/settings/SettingsPage.php:1291
-#: includes/settings/SettingsPage.php:5099
-#: includes/settings/SettingsPage.php:5306
-#: includes/settings/SettingsPage.php:5676
-#: includes/settings/SettingsPage.php:5693
-#: includes/settings/SettingsPage.php:5718
-#: includes/settings/SettingsPage.php:6470
+#: includes/Bootstrap.php:1469
+#: includes/settings/SettingsPage.php:1289
+#: includes/settings/SettingsPage.php:1308
+#: includes/settings/SettingsPage.php:5211
+#: includes/settings/SettingsPage.php:5418
+#: includes/settings/SettingsPage.php:5788
+#: includes/settings/SettingsPage.php:5805
+#: includes/settings/SettingsPage.php:5830
+#: includes/settings/SettingsPage.php:6582
 msgid "Insufficient permissions."
 msgstr ""
 
-#: includes/Bootstrap.php:1544
+#: includes/Bootstrap.php:1560
 msgid "Wink captcha drill mode is active — site-wide human verification bypassed (auto-expires in 24h)"
 msgstr ""
 
@@ -540,15 +545,15 @@ msgstr ""
 #: includes/drivers/captcha/AliyunCaptchaDriver.php:173
 #: includes/drivers/captcha/AliyunCaptchaDriver.php:220
 #: includes/settings/CaptchaTabSpec.php:161
-#: includes/settings/SettingsPage.php:1379
-#: includes/settings/SettingsPage.php:2724
+#: includes/settings/SettingsPage.php:1406
+#: includes/settings/SettingsPage.php:2836
 msgid "Aliyun Captcha 2.0"
 msgstr ""
 
 #: includes/drivers/captcha/AliyunCaptchaDriver.php:190
 #: includes/settings/CaptchaTabSpec.php:64
-#: includes/settings/SettingsPage.php:2769
-#: includes/settings/SettingsPage.php:2773
+#: includes/settings/SettingsPage.php:2881
+#: includes/settings/SettingsPage.php:2885
 msgid "prefix (identity tag)"
 msgstr ""
 
@@ -588,14 +593,14 @@ msgstr ""
 #: includes/drivers/captcha/TencentCaptchaDriver.php:184
 #: includes/drivers/captcha/TencentCaptchaDriver.php:230
 #: includes/settings/CaptchaTabSpec.php:161
-#: includes/settings/SettingsPage.php:2612
+#: includes/settings/SettingsPage.php:2724
 msgid "Tencent Tianyu Captcha 2.0"
 msgstr ""
 
 #: includes/drivers/captcha/TencentCaptchaDriver.php:200
 #: includes/settings/CaptchaTabSpec.php:33
-#: includes/settings/SettingsPage.php:2657
-#: includes/settings/SettingsPage.php:2659
+#: includes/settings/SettingsPage.php:2769
+#: includes/settings/SettingsPage.php:2771
 msgid "AppSecretKey (captcha console)"
 msgstr ""
 
@@ -604,17 +609,17 @@ msgid "Verification already took effect once — within 10 minutes: press the br
 msgstr ""
 
 #: includes/drivers/review/AliyunGreenPlusDriver.php:151
-#: includes/settings/SettingsPage.php:3550
+#: includes/settings/SettingsPage.php:3662
 msgid "Aliyun Content Security · Text Moderation Plus"
 msgstr ""
 
 #: includes/drivers/review/AliyunGreenPlusDriver.php:160
-#: includes/settings/SettingsPage.php:3704
+#: includes/settings/SettingsPage.php:3816
 msgid "Nickname service name"
 msgstr ""
 
 #: includes/drivers/review/AliyunGreenPlusDriver.php:161
-#: includes/settings/SettingsPage.php:3712
+#: includes/settings/SettingsPage.php:3824
 msgid "Body service name"
 msgstr ""
 
@@ -632,10 +637,10 @@ msgstr ""
 #: includes/drivers/review/DeepSeekReviewDriver.php:81
 #: includes/drivers/review/OpenAiCustomReviewDriver.php:89
 #: includes/drivers/review/TencentTmsDriver.php:148
-#: includes/settings/SettingsPage.php:3627
-#: includes/settings/SettingsPage.php:3749
-#: includes/settings/SettingsPage.php:3843
-#: includes/settings/SettingsPage.php:4464
+#: includes/settings/SettingsPage.php:3739
+#: includes/settings/SettingsPage.php:3861
+#: includes/settings/SettingsPage.php:3955
+#: includes/settings/SettingsPage.php:4576
 msgid "Daily quota"
 msgstr ""
 
@@ -644,9 +649,9 @@ msgstr ""
 #: includes/drivers/review/DeepSeekReviewDriver.php:82
 #: includes/drivers/review/OpenAiCustomReviewDriver.php:90
 #: includes/drivers/review/TencentTmsDriver.php:149
-#: includes/settings/SettingsPage.php:3635
-#: includes/settings/SettingsPage.php:3757
-#: includes/settings/SettingsPage.php:3851
+#: includes/settings/SettingsPage.php:3747
+#: includes/settings/SettingsPage.php:3869
+#: includes/settings/SettingsPage.php:3963
 msgid "Failure fallback"
 msgstr ""
 
@@ -731,8 +736,8 @@ msgid "Low-quality flooding"
 msgstr ""
 
 #: includes/drivers/review/BaiduTextModerationDriver.php:206
-#: includes/settings/SettingsPage.php:1550
-#: includes/settings/SettingsPage.php:3552
+#: includes/settings/SettingsPage.php:1577
+#: includes/settings/SettingsPage.php:3664
 msgid "Baidu Text Moderation"
 msgstr ""
 
@@ -754,15 +759,15 @@ msgstr ""
 
 #: includes/drivers/review/DeepSeekReviewDriver.php:78
 #: includes/drivers/review/OpenAiCustomReviewDriver.php:86
-#: includes/settings/SettingsPage.php:3915
-#: includes/settings/SettingsPage.php:4039
+#: includes/settings/SettingsPage.php:4027
+#: includes/settings/SettingsPage.php:4151
 msgid "Endpoint URL"
 msgstr ""
 
 #: includes/drivers/review/DeepSeekReviewDriver.php:79
 #: includes/drivers/review/OpenAiCustomReviewDriver.php:87
-#: includes/settings/SettingsPage.php:3922
-#: includes/settings/SettingsPage.php:4048
+#: includes/settings/SettingsPage.php:4034
+#: includes/settings/SettingsPage.php:4160
 msgid "Verdict model"
 msgstr ""
 
@@ -800,8 +805,8 @@ msgid "Output caught by content filtering (non-retryable inconclusive)"
 msgstr ""
 
 #: includes/drivers/review/OpenAiCustomReviewDriver.php:78
-#: includes/settings/SettingsPage.php:1571
-#: includes/settings/SettingsPage.php:4008
+#: includes/settings/SettingsPage.php:1598
+#: includes/settings/SettingsPage.php:4120
 msgid "Custom OpenAI-compatible endpoint"
 msgstr ""
 
@@ -826,17 +831,17 @@ msgid "4. Reachability and compliance are on you: data goes to the jurisdiction 
 msgstr ""
 
 #: includes/drivers/review/TencentTmsDriver.php:137
-#: includes/settings/SettingsPage.php:3548
+#: includes/settings/SettingsPage.php:3660
 msgid "Tencent Cloud TMS Text Moderation"
 msgstr ""
 
 #: includes/drivers/review/TencentTmsDriver.php:146
-#: includes/settings/SettingsPage.php:3591
+#: includes/settings/SettingsPage.php:3703
 msgid "BizType (policy ID)"
 msgstr ""
 
 #: includes/drivers/review/TencentTmsDriver.php:150
-#: includes/settings/SettingsPage.php:3610
+#: includes/settings/SettingsPage.php:3722
 msgid "Direct-block score threshold"
 msgstr ""
 
@@ -862,10 +867,10 @@ msgstr ""
 #: includes/gates/CommentGate.php:1221
 #: includes/gates/CommentGate.php:1475
 #: includes/gates/CommentGate.php:1835
-#: includes/settings/SettingsPage.php:5081
-#: includes/settings/SettingsPage.php:6255
-#: includes/settings/SettingsPage.php:6344
-#: includes/settings/SettingsPage.php:6712
+#: includes/settings/SettingsPage.php:5193
+#: includes/settings/SettingsPage.php:6367
+#: includes/settings/SettingsPage.php:6456
+#: includes/settings/SettingsPage.php:6824
 msgid "Event No."
 msgstr ""
 
@@ -877,7 +882,7 @@ msgstr ""
 #: includes/gates/CommentGate.php:1837
 #: includes/gates/ResponseDispatcher.php:206
 #: includes/gates/ResponseDispatcher.php:207
-#: includes/settings/SettingsPage.php:5082
+#: includes/settings/SettingsPage.php:5194
 msgid "Matched rule"
 msgstr ""
 
@@ -889,10 +894,10 @@ msgstr ""
 #: includes/gates/CommentGate.php:1480
 #: includes/gates/CommentGate.php:1485
 #: includes/gates/CommentGate.php:1839
-#: includes/settings/SettingsPage.php:5083
-#: includes/settings/SettingsPage.php:6251
-#: includes/settings/SettingsPage.php:6343
-#: includes/settings/SettingsPage.php:6711
+#: includes/settings/SettingsPage.php:5195
+#: includes/settings/SettingsPage.php:6363
+#: includes/settings/SettingsPage.php:6455
+#: includes/settings/SettingsPage.php:6823
 msgid "Time"
 msgstr ""
 
@@ -1175,7 +1180,7 @@ msgid "Back to the previous page"
 msgstr ""
 
 #: includes/ip/AbuseIpdbService.php:435
-#: includes/settings/SettingsPage.php:4386
+#: includes/settings/SettingsPage.php:4498
 msgid "AbuseIPDB (IP reputation lookup)"
 msgstr ""
 
@@ -1396,7 +1401,7 @@ msgstr ""
 #: includes/settings/CredentialProbe.php:402
 #: includes/settings/CredentialProbe.php:507
 #: includes/settings/CredentialProbe.php:894
-#: includes/settings/SettingsPage.php:3090
+#: includes/settings/SettingsPage.php:3202
 msgid "Required fields missing: "
 msgstr ""
 
@@ -1405,7 +1410,7 @@ msgstr ""
 #: includes/settings/CredentialProbe.php:402
 #: includes/settings/CredentialProbe.php:507
 #: includes/settings/CredentialProbe.php:894
-#: includes/settings/SettingsPage.php:3090
+#: includes/settings/SettingsPage.php:3202
 msgid " — fill them in and test again."
 msgstr ""
 
@@ -1912,2230 +1917,2230 @@ msgstr ""
 msgid "Overseas reputation database — data leaves the country"
 msgstr ""
 
-#: includes/settings/SettingsPage.php:638
-#: includes/settings/SettingsPage.php:2947
-#: includes/settings/SettingsPage.php:2996
-#: includes/settings/SettingsPage.php:3061
-#: includes/settings/SettingsPage.php:3128
-#: includes/settings/SettingsPage.php:3193
-#: includes/settings/SettingsPage.php:4947
-#: includes/settings/SettingsPage.php:5012
-#: includes/settings/SettingsPage.php:5143
-#: includes/settings/SettingsPage.php:5190
-#: includes/settings/SettingsPage.php:5247
-#: includes/settings/SettingsPage.php:6760
-#: includes/settings/SettingsPage.php:7497
+#: includes/settings/SettingsPage.php:653
+#: includes/settings/SettingsPage.php:3059
+#: includes/settings/SettingsPage.php:3108
+#: includes/settings/SettingsPage.php:3173
+#: includes/settings/SettingsPage.php:3240
+#: includes/settings/SettingsPage.php:3305
+#: includes/settings/SettingsPage.php:5059
+#: includes/settings/SettingsPage.php:5124
+#: includes/settings/SettingsPage.php:5255
+#: includes/settings/SettingsPage.php:5302
+#: includes/settings/SettingsPage.php:5359
+#: includes/settings/SettingsPage.php:6872
+#: includes/settings/SettingsPage.php:7609
 msgid "Insufficient permissions: manage_options required."
 msgstr ""
 
-#: includes/settings/SettingsPage.php:661
-#: includes/settings/SettingsPage.php:1335
+#: includes/settings/SettingsPage.php:676
+#: includes/settings/SettingsPage.php:1352
 msgid "Gatekeeper"
 msgstr ""
 
-#: includes/settings/SettingsPage.php:662
+#: includes/settings/SettingsPage.php:677
 msgid "It winks at real visitors and keeps its eyes open for bots."
 msgstr ""
 
 #. translators: %s: 今日拦截数
-#: includes/settings/SettingsPage.php:665
+#: includes/settings/SettingsPage.php:680
 #, php-format
 msgid "Blocked today: %s"
 msgstr ""
 
 #. translators: %s: 版本号
-#: includes/settings/SettingsPage.php:666
+#: includes/settings/SettingsPage.php:683
 #, php-format
 msgid "v%s"
 msgstr ""
 
-#: includes/settings/SettingsPage.php:673
+#: includes/settings/SettingsPage.php:690
 msgid "Wink WP Gatekeeper settings sections"
 msgstr ""
 
-#: includes/settings/SettingsPage.php:693
+#: includes/settings/SettingsPage.php:710
 msgid "Save settings"
 msgstr ""
 
-#: includes/settings/SettingsPage.php:808
+#: includes/settings/SettingsPage.php:825
 msgid "Not tested"
 msgstr ""
 
 #. translators: %s: date and time of the last verification test
-#: includes/settings/SettingsPage.php:819
+#: includes/settings/SettingsPage.php:836
 #, php-format
 msgid "Last test: %s"
 msgstr ""
 
-#: includes/settings/SettingsPage.php:897
+#: includes/settings/SettingsPage.php:914
 msgid "M j, H:i"
 msgstr ""
 
-#: includes/settings/SettingsPage.php:918
+#: includes/settings/SettingsPage.php:935
 msgid "API calls today"
 msgstr ""
 
 #. translators: %d: 站点今日总外呼次数
-#: includes/settings/SettingsPage.php:918
+#: includes/settings/SettingsPage.php:935
 #, php-format
 msgid "Total site outbound calls: %d"
 msgstr ""
 
 #. translators: %d: 调用次数
-#: includes/settings/SettingsPage.php:948
+#: includes/settings/SettingsPage.php:965
 #, php-format
 msgctxt "call-count"
 msgid "%d calls"
 msgstr ""
 
-#: includes/settings/SettingsPage.php:1169
+#: includes/settings/SettingsPage.php:1186
 msgid "Start protection in three steps"
 msgstr ""
 
-#: includes/settings/SettingsPage.php:1170
+#: includes/settings/SettingsPage.php:1187
 msgid "Pick a captcha (Tab 2: Captcha)"
 msgstr ""
 
-#: includes/settings/SettingsPage.php:1171
+#: includes/settings/SettingsPage.php:1188
 msgid "Add cloud moderation / IP reputation (Tab 3: Content moderation / Tab 4: IP reputation)"
 msgstr ""
 
-#: includes/settings/SettingsPage.php:1172
+#: includes/settings/SettingsPage.php:1189
 msgid "Use “Test credentials” on each provider card to verify connectivity."
 msgstr ""
 
-#: includes/settings/SettingsPage.php:1173
+#: includes/settings/SettingsPage.php:1190
 msgid "This notice disappears once any provider is configured."
 msgstr ""
 
-#: includes/settings/SettingsPage.php:1174
+#: includes/settings/SettingsPage.php:1191
 msgid "Start from step 1 →"
 msgstr ""
 
-#: includes/settings/SettingsPage.php:1178
+#: includes/settings/SettingsPage.php:1195
 msgid "Protection is on duty. To add captcha, cloud moderation, or IP reputation later, rerun the setup wizard at any time (or fine-tune things directly on each tab)."
 msgstr ""
 
-#: includes/settings/SettingsPage.php:1179
+#: includes/settings/SettingsPage.php:1196
 msgid "Continue setup (wizard) →"
 msgstr ""
 
-#: includes/settings/SettingsPage.php:1336
+#: includes/settings/SettingsPage.php:1353
 msgid "First day on duty"
 msgstr ""
 
-#: includes/settings/SettingsPage.php:1340
+#: includes/settings/SettingsPage.php:1367
 msgid "Welcome"
 msgstr ""
 
-#: includes/settings/SettingsPage.php:1341
+#: includes/settings/SettingsPage.php:1368
 #: includes/stats/DashboardDigest.php:193
 #: includes/stats/Labels.php:38
 #: includes/stats/Labels.php:144
 msgid "Human verification"
 msgstr ""
 
-#: includes/settings/SettingsPage.php:1342
+#: includes/settings/SettingsPage.php:1369
 #: includes/stats/Labels.php:145
 msgid "Content moderation"
 msgstr ""
 
-#: includes/settings/SettingsPage.php:1343
+#: includes/settings/SettingsPage.php:1370
 msgid "Done"
 msgstr ""
 
-#: includes/settings/SettingsPage.php:1352
+#: includes/settings/SettingsPage.php:1379
 msgid "On duty in three steps, five minutes"
 msgstr ""
 
-#: includes/settings/SettingsPage.php:1353
+#: includes/settings/SettingsPage.php:1380
 msgid "Wink WP Gatekeeper stands at your blog's door: it blocks spam comments, stops credential-stuffing logins, and routes suspicious content to manual review. This wizard walks you through the two most important keys — you can skip any step and come back later; skipped parts keep fallback protection, so you are never left exposed."
 msgstr ""
 
-#: includes/settings/SettingsPage.php:1355
+#: includes/settings/SettingsPage.php:1382
 msgid "STEP 1 Human verification — pick a captcha provider to keep bots out. Real visitors barely notice it."
 msgstr ""
 
-#: includes/settings/SettingsPage.php:1356
+#: includes/settings/SettingsPage.php:1383
 msgid "STEP 2 Content moderation — the built-in rules are free and already on duty; add a cloud moderation provider so machine-crafted wording cannot slip through either."
 msgstr ""
 
-#: includes/settings/SettingsPage.php:1357
+#: includes/settings/SettingsPage.php:1384
 msgid "STEP 3 Test your credentials — click “Test credentials” after configuring each provider; green means on duty."
 msgstr ""
 
-#: includes/settings/SettingsPage.php:1363
+#: includes/settings/SettingsPage.php:1390
 msgid "The built-in rules alone are enough — cloud moderation is an enhancement layer that leaves basic protection untouched; when enabled, comments the built-in rules do not block get one more round of cloud review."
 msgstr ""
 
-#: includes/settings/SettingsPage.php:1367
+#: includes/settings/SettingsPage.php:1394
 msgid "Not now — go straight to settings (skip everything) →"
 msgstr ""
 
-#: includes/settings/SettingsPage.php:1368
+#: includes/settings/SettingsPage.php:1395
 msgid "Start step 1 →"
 msgstr ""
 
-#: includes/settings/SettingsPage.php:1374
+#: includes/settings/SettingsPage.php:1401
 msgid "Step 1 · Human verification"
 msgstr ""
 
-#: includes/settings/SettingsPage.php:1375
+#: includes/settings/SettingsPage.php:1402
 msgid "Pick a captcha provider. For sites serving visitors in mainland China the default is recommended — it loads fastest there."
 msgstr ""
 
-#: includes/settings/SettingsPage.php:1380
-#: includes/settings/SettingsPage.php:1476
-#: includes/settings/SettingsPage.php:1551
+#: includes/settings/SettingsPage.php:1407
+#: includes/settings/SettingsPage.php:1503
+#: includes/settings/SettingsPage.php:1578
 msgid "Recommended · Default"
 msgstr ""
 
-#: includes/settings/SettingsPage.php:1381
+#: includes/settings/SettingsPage.php:1408
 msgid "Fast mainland direct connection · generous free tier · smart verification that leaves humans alone."
 msgstr ""
 
-#: includes/settings/SettingsPage.php:1385
+#: includes/settings/SettingsPage.php:1412
 msgid "Tencent Tianyu 2.0"
 msgstr ""
 
-#: includes/settings/SettingsPage.php:1386
+#: includes/settings/SettingsPage.php:1413
 msgid "Retired as default: the account plan has been discontinued and it is no longer recommended — sites already configured can keep using it."
 msgstr ""
 
-#: includes/settings/SettingsPage.php:1390
-#: includes/settings/SettingsPage.php:1576
+#: includes/settings/SettingsPage.php:1417
+#: includes/settings/SettingsPage.php:1603
 msgid "Not now"
 msgstr ""
 
-#: includes/settings/SettingsPage.php:1391
+#: includes/settings/SettingsPage.php:1418
 msgid "The comment gate keeps its four built-in rule defenses; you can configure a captcha later on the “2: Captcha” tab."
 msgstr ""
 
-#: includes/settings/SettingsPage.php:1397
-#: includes/settings/SettingsPage.php:1613
+#: includes/settings/SettingsPage.php:1424
+#: includes/settings/SettingsPage.php:1640
 msgid "AccessKeyId / AccessKeySecret (Aliyun RAM)"
 msgstr ""
 
-#: includes/settings/SettingsPage.php:1400
+#: includes/settings/SettingsPage.php:1427
 msgid "SceneId (scene ID · required)"
 msgstr ""
 
-#: includes/settings/SettingsPage.php:1402
+#: includes/settings/SettingsPage.php:1429
 msgid "prefix (front-end identity tag · required)"
 msgstr ""
 
-#: includes/settings/SettingsPage.php:1404
+#: includes/settings/SettingsPage.php:1431
 msgid "Where to get them: Aliyun console → Captcha 2.0 → Scene management. Create a scene and copy the SceneId and prefix over together; the RAM key needs the AliyunYundunAFSFullAccess policy. After pasting, click “Test credentials” below: green = credentials work, yellow = required fields missing, red = key rejected."
 msgstr ""
 
-#: includes/settings/SettingsPage.php:1410
-#: includes/settings/SettingsPage.php:1460
-#: includes/settings/SettingsPage.php:1593
-#: includes/settings/SettingsPage.php:1607
-#: includes/settings/SettingsPage.php:1622
-#: includes/settings/SettingsPage.php:1637
-#: includes/settings/SettingsPage.php:1653
-#: includes/settings/SettingsPage.php:1784
-#: includes/settings/SettingsPage.php:1792
-#: includes/settings/SettingsPage.php:2704
-#: includes/settings/SettingsPage.php:2857
-#: includes/settings/SettingsPage.php:3660
-#: includes/settings/SettingsPage.php:3782
-#: includes/settings/SettingsPage.php:3876
-#: includes/settings/SettingsPage.php:3994
-#: includes/settings/SettingsPage.php:4124
-#: includes/settings/SettingsPage.php:4512
-#: includes/settings/SettingsPage.php:5503
+#: includes/settings/SettingsPage.php:1437
+#: includes/settings/SettingsPage.php:1487
+#: includes/settings/SettingsPage.php:1620
+#: includes/settings/SettingsPage.php:1634
+#: includes/settings/SettingsPage.php:1649
+#: includes/settings/SettingsPage.php:1664
+#: includes/settings/SettingsPage.php:1680
+#: includes/settings/SettingsPage.php:1896
+#: includes/settings/SettingsPage.php:1904
+#: includes/settings/SettingsPage.php:2816
+#: includes/settings/SettingsPage.php:2969
+#: includes/settings/SettingsPage.php:3772
+#: includes/settings/SettingsPage.php:3894
+#: includes/settings/SettingsPage.php:3988
+#: includes/settings/SettingsPage.php:4106
+#: includes/settings/SettingsPage.php:4236
+#: includes/settings/SettingsPage.php:4624
+#: includes/settings/SettingsPage.php:5615
 msgid "Test credentials"
 msgstr ""
 
-#: includes/settings/SettingsPage.php:1420
+#: includes/settings/SettingsPage.php:1447
 msgid "Tianyu is retired as default (existing setups still work) — its settings live on the “2: Captcha” tab; it stays here only as a choice."
 msgstr ""
 
-#: includes/settings/SettingsPage.php:1429
+#: includes/settings/SettingsPage.php:1456
 msgid "“Not now” selected — the comment gate relies on the built-in rules alone and the captcha stage is skipped entirely. The overview page keeps a yellow banner reminding you to come back."
 msgstr ""
 
-#: includes/settings/SettingsPage.php:1438
+#: includes/settings/SettingsPage.php:1465
 msgid "IP reputation (AbuseIPDB) · optional — add it once your captcha is set up"
 msgstr ""
 
-#: includes/settings/SettingsPage.php:1443
+#: includes/settings/SettingsPage.php:1470
 msgid "Treat suspicious visitors strictly based on their IP record (force human verification before letting them through) — shared by the comment and login gates; skipping it does not affect any protection above, and you can fine-tune later on the “4: IP reputation” tab (threshold / soft cap / daily quota all live under ⚙ Advanced there)."
 msgstr ""
 
-#: includes/settings/SettingsPage.php:1448
+#: includes/settings/SettingsPage.php:1475
 msgid "Enable IP reputation lookups"
 msgstr ""
 
-#: includes/settings/SettingsPage.php:1449
+#: includes/settings/SettingsPage.php:1476
 msgid "It only takes effect with a key filled in; when off or empty, the trust chain skips this item. When enabled, visitor IPs are sent to an overseas service for lookup — see Tab 4 for the data-transfer notice."
 msgstr ""
 
-#: includes/settings/SettingsPage.php:1452
+#: includes/settings/SettingsPage.php:1479
 msgid "AbuseIPDB API Key"
 msgstr ""
 
-#: includes/settings/SettingsPage.php:1454
+#: includes/settings/SettingsPage.php:1481
 msgid "Free tier: 1,000 lookups/day (agreed baseline). Register at abuseipdb.com; lookups count against the quota, and the soft cap / daily quota limits are tuned under ⚙ Advanced on Tab 4."
 msgstr ""
 
-#: includes/settings/SettingsPage.php:1469
-#: includes/settings/SettingsPage.php:2543
+#: includes/settings/SettingsPage.php:1496
+#: includes/settings/SettingsPage.php:2655
 msgid "Submit-trigger flow"
 msgstr ""
 
-#: includes/settings/SettingsPage.php:1470
+#: includes/settings/SettingsPage.php:1497
 msgid "How visitors get challenged — two flows, compared in the two recordings below (real captures from v0.9.1)."
 msgstr ""
 
-#: includes/settings/SettingsPage.php:1475
-#: includes/settings/SettingsPage.php:1755
+#: includes/settings/SettingsPage.php:1502
+#: includes/settings/SettingsPage.php:1867
 msgid "No-button mode"
 msgstr ""
 
-#: includes/settings/SettingsPage.php:1477
+#: includes/settings/SettingsPage.php:1504
 msgid "No separate verify button — clicking the native “Post Comment / Log In” runs the check, and the form resubmits automatically afterwards."
 msgstr ""
 
-#: includes/settings/SettingsPage.php:1481
+#: includes/settings/SettingsPage.php:1508
 msgid "Dedicated verify button (classic)"
 msgstr ""
 
-#: includes/settings/SettingsPage.php:1482
+#: includes/settings/SettingsPage.php:1509
 msgid "Click “Complete human verification” in the form first, then submit — the behavior up to 0.8.3."
 msgstr ""
 
-#: includes/settings/SettingsPage.php:1493
-#: includes/settings/SettingsPage.php:1496
+#: includes/settings/SettingsPage.php:1520
+#: includes/settings/SettingsPage.php:1523
 msgid "No-button mode (current default)"
 msgstr ""
 
-#: includes/settings/SettingsPage.php:1500
-#: includes/settings/SettingsPage.php:1503
+#: includes/settings/SettingsPage.php:1527
+#: includes/settings/SettingsPage.php:1530
 msgid "Classic button mode"
 msgstr ""
 
-#: includes/settings/SettingsPage.php:1525
-#: includes/settings/SettingsPage.php:1669
+#: includes/settings/SettingsPage.php:1552
+#: includes/settings/SettingsPage.php:1696
 msgid "Skip this step for now →"
 msgstr ""
 
-#: includes/settings/SettingsPage.php:1527
-#: includes/settings/SettingsPage.php:1671
+#: includes/settings/SettingsPage.php:1554
+#: includes/settings/SettingsPage.php:1698
 msgid "← Back"
 msgstr ""
 
-#: includes/settings/SettingsPage.php:1528
+#: includes/settings/SettingsPage.php:1555
 msgid "Next · Content moderation →"
 msgstr ""
 
-#: includes/settings/SettingsPage.php:1535
+#: includes/settings/SettingsPage.php:1562
 msgid "Step 2 · Content moderation"
 msgstr ""
 
-#: includes/settings/SettingsPage.php:1536
+#: includes/settings/SettingsPage.php:1563
 msgid "The built-in rules (length / no-Chinese / keywords) are free and already on duty. For more strength, add a cloud moderation provider — it polices wording and ad variants. Choosing “Not now” does not affect existing protection at all."
 msgstr ""
 
-#: includes/settings/SettingsPage.php:1542
-#: includes/settings/SettingsPage.php:3491
+#: includes/settings/SettingsPage.php:1569
+#: includes/settings/SettingsPage.php:3603
 msgid "Enable cloud moderation"
 msgstr ""
 
-#: includes/settings/SettingsPage.php:1543
+#: includes/settings/SettingsPage.php:1570
 msgid "When on, submissions run through “local rules → selected cloud driver” in series; local rules always stay first in the chain and cannot be turned off."
 msgstr ""
 
-#: includes/settings/SettingsPage.php:1552
+#: includes/settings/SettingsPage.php:1579
 msgid "Recommended · mainland direct connection / pay-as-you-go — the lowest barrier to entry."
 msgstr ""
 
-#: includes/settings/SettingsPage.php:1556
+#: includes/settings/SettingsPage.php:1583
 msgid "DeepSeek (LLM moderation)"
 msgstr ""
 
-#: includes/settings/SettingsPage.php:1557
+#: includes/settings/SettingsPage.php:1584
 msgid "Second choice — moderation that actually “reads” the text, with stronger verdicts; submissions leave the country."
 msgstr ""
 
-#: includes/settings/SettingsPage.php:1561
+#: includes/settings/SettingsPage.php:1588
 msgid "Aliyun text moderation PLUS"
 msgstr ""
 
-#: includes/settings/SettingsPage.php:1562
+#: includes/settings/SettingsPage.php:1589
 msgid "Mainland · dual-channel submission (nickname and body sent separately) · shares an account with Aliyun Captcha."
 msgstr ""
 
-#: includes/settings/SettingsPage.php:1566
+#: includes/settings/SettingsPage.php:1593
 msgid "Tencent TMS text moderation"
 msgstr ""
 
-#: includes/settings/SettingsPage.php:1567
+#: includes/settings/SettingsPage.php:1594
 msgid "Mainland · fits the Tencent Cloud ecosystem (pick it if you already have Tencent Cloud keys)."
 msgstr ""
 
-#: includes/settings/SettingsPage.php:1572
+#: includes/settings/SettingsPage.php:1599
 msgid "For relays / self-hosted gateways — endpoint and model name are entered manually."
 msgstr ""
 
-#: includes/settings/SettingsPage.php:1577
+#: includes/settings/SettingsPage.php:1604
 msgid "Built-in rules only — perfectly usable; add a provider later on the “3: Content moderation” tab."
 msgstr ""
 
-#: includes/settings/SettingsPage.php:1584
+#: includes/settings/SettingsPage.php:1611
 msgid "API Key / Secret Key (Baidu AI Cloud app)"
 msgstr ""
 
-#: includes/settings/SettingsPage.php:1587
+#: includes/settings/SettingsPage.php:1614
 msgid "Why it is the default recommendation = lowest barrier to entry: Baidu AI Cloud is free to enable, pay-as-you-go, and connects directly within the mainland — with both keys in hand you are ready to go. After pasting, click “Test credentials” (a real call with a benign sample): green = credentials work, yellow = required fields missing (listed per field), red = key rejected."
 msgstr ""
 
-#: includes/settings/SettingsPage.php:1599
+#: includes/settings/SettingsPage.php:1626
 msgid "API Key (DeepSeek platform)"
 msgstr ""
 
-#: includes/settings/SettingsPage.php:1601
+#: includes/settings/SettingsPage.php:1628
 msgid "Note: LLM moderation sends the comment body abroad (DeepSeek platform); commenter IPs are not sent. Pay-as-you-go — past the daily quota, items go to pending review first, so the bill cannot explode."
 msgstr ""
 
-#: includes/settings/SettingsPage.php:1616
+#: includes/settings/SettingsPage.php:1643
 msgid "Already picked Aliyun Captcha in step 1? You can share the same RAM user (two product lines, one account). Dual-service submission: nickname and email+body each go through their own channel (OR, stricter wins). Grant the extra content-safety enhanced permission."
 msgstr ""
 
-#: includes/settings/SettingsPage.php:1628
+#: includes/settings/SettingsPage.php:1655
 msgid "SecretId / SecretKey (Tencent Cloud CAM)"
 msgstr ""
 
-#: includes/settings/SettingsPage.php:1631
+#: includes/settings/SettingsPage.php:1658
 msgid "Mainland, per-call billing with a free tier; fits the Tencent Cloud ecosystem. When enabled, comment nicknames, emails, and bodies are sent to a third party (Tencent Cloud, in the mainland) — this notice is always shown."
 msgstr ""
 
-#: includes/settings/SettingsPage.php:1643
+#: includes/settings/SettingsPage.php:1670
 msgid "Endpoint / API Key / model name (manual entry)"
 msgstr ""
 
-#: includes/settings/SettingsPage.php:1646
+#: includes/settings/SettingsPage.php:1673
 msgid "The model name must match the endpoint (“Test credentials” can check the /models list)"
 msgstr ""
 
-#: includes/settings/SettingsPage.php:1647
+#: includes/settings/SettingsPage.php:1674
 msgid "The jurisdiction of the endpoint is unknown — the generic data-transfer notice is always shown; assess compliance yourself. Path prefix trap: for the official OpenAI family, fill up to …/v1 (this plugin appends /chat/completions)."
 msgstr ""
 
-#: includes/settings/SettingsPage.php:1663
+#: includes/settings/SettingsPage.php:1690
 msgid "Good choice — the built-in rules stay on duty at zero cost and zero outbound calls. The overview page will not flag this one."
 msgstr ""
 
-#: includes/settings/SettingsPage.php:1672
+#: includes/settings/SettingsPage.php:1699
 msgid "Finish setup →"
 msgstr ""
 
-#: includes/settings/SettingsPage.php:1679
+#: includes/settings/SettingsPage.php:1706
 msgid "On-duty checklist"
 msgstr ""
 
-#: includes/settings/SettingsPage.php:1680
+#: includes/settings/SettingsPage.php:1707
 msgid "Whatever you finished counts — below is your current protection checklist; missing items can be added later on the settings page."
 msgstr ""
 
-#: includes/settings/SettingsPage.php:1683
+#: includes/settings/SettingsPage.php:1710
 msgid "Rerun the wizard"
 msgstr ""
 
-#: includes/settings/SettingsPage.php:1685
+#: includes/settings/SettingsPage.php:1712
 msgid "Open the Copy Workshop to give the block page your own voice"
 msgstr ""
 
-#: includes/settings/SettingsPage.php:1686
+#: includes/settings/SettingsPage.php:1713
 msgid "Go to overview →"
 msgstr ""
 
-#: includes/settings/SettingsPage.php:1692
+#: includes/settings/SettingsPage.php:1719
 msgid "Each “Next” step saves what you have filled in so far; "
 msgstr ""
 
-#: includes/settings/SettingsPage.php:1692
+#: includes/settings/SettingsPage.php:1719
 msgid "Skip everything and go straight to settings →"
 msgstr ""
 
-#: includes/settings/SettingsPage.php:1712
-#: includes/settings/SettingsPage.php:3456
+#: includes/settings/SettingsPage.php:1824
+#: includes/settings/SettingsPage.php:3568
 msgid "Enabled"
 msgstr ""
 
-#: includes/settings/SettingsPage.php:1712
-#: includes/settings/SettingsPage.php:2302
-#: includes/settings/SettingsPage.php:3457
+#: includes/settings/SettingsPage.php:1824
+#: includes/settings/SettingsPage.php:2414
+#: includes/settings/SettingsPage.php:3569
 msgid "Disabled"
 msgstr ""
 
-#: includes/settings/SettingsPage.php:1716
+#: includes/settings/SettingsPage.php:1828
 msgid "A WordPress native moderation switch is on"
 msgstr ""
 
 #. translators: 1: 手动批准状态 2: 先前已批准状态
-#: includes/settings/SettingsPage.php:1719
+#: includes/settings/SettingsPage.php:1831
 #, php-format
 msgid "— Comments still require manual approval after passing the captcha (this is not a malfunction). “Comment must be manually approved”: %1$s; “Comment author must have a previously approved comment”: %2$s."
 msgstr ""
 
-#: includes/settings/SettingsPage.php:1723
+#: includes/settings/SettingsPage.php:1835
 msgid "Adjust in Discussion Settings"
 msgstr ""
 
-#: includes/settings/SettingsPage.php:1737
+#: includes/settings/SettingsPage.php:1849
 msgid "Not configured — the comment captcha stage is skipped"
 msgstr ""
 
 #. translators: %s: 提交触发形态（经典按钮 / 无按钮模式）
-#: includes/settings/SettingsPage.php:1754
+#: includes/settings/SettingsPage.php:1866
 #, php-format
 msgid "Aliyun Captcha 2.0 · all four keys set (submit-trigger flow=%s)"
 msgstr ""
 
-#: includes/settings/SettingsPage.php:1755
+#: includes/settings/SettingsPage.php:1867
 msgid "Classic button"
 msgstr ""
 
-#: includes/settings/SettingsPage.php:1757
+#: includes/settings/SettingsPage.php:1869
 msgid "Aliyun Captcha 2.0 · four keys incomplete"
 msgstr ""
 
-#: includes/settings/SettingsPage.php:1759
+#: includes/settings/SettingsPage.php:1871
 msgid "Tencent Tianyu 2.0 · credentials set (existing setups still work)"
 msgstr ""
 
-#: includes/settings/SettingsPage.php:1759
+#: includes/settings/SettingsPage.php:1871
 msgid "Tencent Tianyu 2.0 · credentials incomplete"
 msgstr ""
 
-#: includes/settings/SettingsPage.php:1771
+#: includes/settings/SettingsPage.php:1883
 msgid "Four built-in rule defenses · on duty (length / no-Chinese / keywords / regex — free, zero outbound calls, always on)"
 msgstr ""
 
 #. translators: %s: 人机验证状态句
-#: includes/settings/SettingsPage.php:1772
+#: includes/settings/SettingsPage.php:1884
 #, php-format
 msgid "Human verification · %s"
 msgstr ""
 
 #. translators: %s: 人机验证状态句
-#: includes/settings/SettingsPage.php:1773
+#: includes/settings/SettingsPage.php:1885
 msgid "Cloud moderation · enabled (provider credentials count as good when “Test credentials” shows green)"
 msgstr ""
 
 #. translators: %s: 人机验证状态句
-#: includes/settings/SettingsPage.php:1773
+#: includes/settings/SettingsPage.php:1885
 msgid "Cloud moderation · disabled (the built-in rules keep watch as usual)"
 msgstr ""
 
-#: includes/settings/SettingsPage.php:1774
+#: includes/settings/SettingsPage.php:1886
 msgid "IP reputation (AbuseIPDB) · enabled (credentials count as good when “Test credentials” shows green)"
 msgstr ""
 
-#: includes/settings/SettingsPage.php:1774
+#: includes/settings/SettingsPage.php:1886
 msgid "IP reputation (AbuseIPDB) · optional enhancement — skipping it does not affect the protections above"
 msgstr ""
 
-#: includes/settings/SettingsPage.php:1777
+#: includes/settings/SettingsPage.php:1889
 msgid "Last step: click “Test credentials” — green means on duty."
 msgstr ""
 
-#: includes/settings/SettingsPage.php:1797
+#: includes/settings/SettingsPage.php:1909
 msgid "The “Test credentials” buttons for cloud moderation and IP reputation live on their cards / on the “3: Content moderation” and “4: IP reputation” tabs; each button's status badge and “last test” time are persisted (N1)."
 msgstr ""
 
 #. translators: 1: processed 2: total
-#: includes/settings/SettingsPage.php:1827
+#: includes/settings/SettingsPage.php:1939
 #, php-format
 msgid "Existing comment audit in progress (%1$d of %2$d processed)"
 msgstr ""
 
-#: includes/settings/SettingsPage.php:1831
-#: includes/settings/SettingsPage.php:6821
+#: includes/settings/SettingsPage.php:1943
+#: includes/settings/SettingsPage.php:6933
 msgid "Pause"
 msgstr ""
 
-#: includes/settings/SettingsPage.php:1832
-#: includes/settings/SettingsPage.php:1846
+#: includes/settings/SettingsPage.php:1944
+#: includes/settings/SettingsPage.php:1958
 msgid "View report →"
 msgstr ""
 
-#: includes/settings/SettingsPage.php:1845
+#: includes/settings/SettingsPage.php:1957
 msgid "Existing URL check in progress… advances automatically within the daily quota (violations go to Spam, unclear ones to pending — both recoverable by hand)."
 msgstr ""
 
-#: includes/settings/SettingsPage.php:1862
+#: includes/settings/SettingsPage.php:1974
 msgid "Active (enabled today at "
 msgstr ""
 
-#: includes/settings/SettingsPage.php:1862
+#: includes/settings/SettingsPage.php:1974
 msgid ", about "
 msgstr ""
 
 #. translators: %d: 剩余小时数
-#: includes/settings/SettingsPage.php:1862
+#: includes/settings/SettingsPage.php:1974
 msgid " hour)"
 msgid_plural " hours)"
 msgstr[0] ""
 msgstr[1] ""
 
 #. translators: %d: 剩余小时数
-#: includes/settings/SettingsPage.php:1863
+#: includes/settings/SettingsPage.php:1975
 msgid "Site-wide human verification is temporarily bypassed for pipeline drills only; it ends automatically after 24 hours (bypassed events are tagged drill and excluded from statistics)."
 msgstr ""
 
-#: includes/settings/SettingsPage.php:1864
+#: includes/settings/SettingsPage.php:1976
 msgid "Turn it off now"
 msgstr ""
 
-#: includes/settings/SettingsPage.php:1875
+#: includes/settings/SettingsPage.php:1987
 msgid "Statistics counting is disabled"
 msgstr ""
 
-#: includes/settings/SettingsPage.php:1876
+#: includes/settings/SettingsPage.php:1988
 msgid "The report below keeps no counts; event records still land as usual (Tab 6 is authoritative)."
 msgstr ""
 
-#: includes/settings/SettingsPage.php:1877
+#: includes/settings/SettingsPage.php:1989
 msgid "Turn on"
 msgstr ""
 
-#: includes/settings/SettingsPage.php:1887
-#: includes/settings/SettingsPage.php:2379
+#: includes/settings/SettingsPage.php:1999
+#: includes/settings/SettingsPage.php:2491
 msgid "No captcha provider selected yet"
 msgstr ""
 
-#: includes/settings/SettingsPage.php:1888
+#: includes/settings/SettingsPage.php:2000
 msgid "Bots are not stopped by the challenge; comments are still screened by the built-in rules."
 msgstr ""
 
-#: includes/settings/SettingsPage.php:1889
-#: includes/settings/SettingsPage.php:1902
-#: includes/settings/SettingsPage.php:3366
-#: includes/settings/SettingsPage.php:6635
+#: includes/settings/SettingsPage.php:2001
+#: includes/settings/SettingsPage.php:2014
+#: includes/settings/SettingsPage.php:3478
+#: includes/settings/SettingsPage.php:6747
 msgid "Configure"
 msgstr ""
 
-#: includes/settings/SettingsPage.php:1900
+#: includes/settings/SettingsPage.php:2012
 msgid "Content moderation is enabled, but no moderation provider is configured yet"
 msgstr ""
 
-#: includes/settings/SettingsPage.php:1901
+#: includes/settings/SettingsPage.php:2013
 msgid "Comments currently rely on the built-in rules alone."
 msgstr ""
 
-#: includes/settings/SettingsPage.php:1913
+#: includes/settings/SettingsPage.php:2025
 msgid "Suspicious: a sudden spike in IP report requests today"
 msgstr ""
 
-#: includes/settings/SettingsPage.php:1914
+#: includes/settings/SettingsPage.php:2026
 msgid "A script forging captchas may be triggering reports in bulk, or someone may be abusing your site as a false-report weapon. Blocking still works, and reporting has cooldown and quota guardrails; if it persists, temporarily disable the trigger under IP reputation → Reporting."
 msgstr ""
 
-#: includes/settings/SettingsPage.php:1915
+#: includes/settings/SettingsPage.php:2027
 msgid "Open reporting settings"
 msgstr ""
 
-#: includes/settings/SettingsPage.php:1988
+#: includes/settings/SettingsPage.php:2100
 msgid "M j"
 msgstr ""
 
 #. translators: %s: 日期（n月j日）.
-#: includes/settings/SettingsPage.php:1994
+#: includes/settings/SettingsPage.php:2106
 #, php-format
 msgid "Today's report (%s)"
 msgstr ""
 
-#: includes/settings/SettingsPage.php:1997
+#: includes/settings/SettingsPage.php:2109
 msgid "Statistics: enabled"
 msgstr ""
 
-#: includes/settings/SettingsPage.php:1997
+#: includes/settings/SettingsPage.php:2109
 msgid "Statistics: disabled"
 msgstr ""
 
-#: includes/settings/SettingsPage.php:2000
-#: includes/settings/SettingsPage.php:2008
+#: includes/settings/SettingsPage.php:2112
+#: includes/settings/SettingsPage.php:2120
 msgid "Comment gate"
 msgstr ""
 
-#: includes/settings/SettingsPage.php:2000
-#: includes/settings/SettingsPage.php:2019
+#: includes/settings/SettingsPage.php:2112
+#: includes/settings/SettingsPage.php:2131
 msgid "Login gate"
 msgstr ""
 
-#: includes/settings/SettingsPage.php:2000
-#: includes/settings/SettingsPage.php:2034
+#: includes/settings/SettingsPage.php:2112
+#: includes/settings/SettingsPage.php:2146
 msgid "Registration & recovery gate"
 msgstr ""
 
-#: includes/settings/SettingsPage.php:2003
+#: includes/settings/SettingsPage.php:2115
 msgid "Statistics are disabled, so nothing was counted today (events are still recorded)"
 msgstr ""
 
-#: includes/settings/SettingsPage.php:2014
+#: includes/settings/SettingsPage.php:2126
 msgid "No suspicious comments"
 msgstr ""
 
 #. translators: %d: 密码输错次数.
-#: includes/settings/SettingsPage.php:2026
+#: includes/settings/SettingsPage.php:2138
 #, php-format
 msgid "%d wrong passwords, stopped by a captcha"
 msgstr ""
 
-#: includes/settings/SettingsPage.php:2029
+#: includes/settings/SettingsPage.php:2141
 msgid "Nobody tried to pick the locks"
 msgstr ""
 
-#: includes/settings/SettingsPage.php:2036
+#: includes/settings/SettingsPage.php:2148
 msgid "No abnormal registrations or recoveries"
 msgstr ""
 
 #. translators: 1: 待你过目. 2: 条数.
-#: includes/settings/SettingsPage.php:2044
+#: includes/settings/SettingsPage.php:2156
 #, php-format
 msgid "Comments by %1$s: %2$d →"
 msgstr ""
 
-#: includes/settings/SettingsPage.php:2048
+#: includes/settings/SettingsPage.php:2160
 msgid "Review them"
 msgstr ""
 
 #. translators: %d: IP 信誉强制验证码次数.
-#: includes/settings/SettingsPage.php:2053
+#: includes/settings/SettingsPage.php:2165
 #, php-format
 msgid "Plus %d captcha challenges enforced by IP reputation (counted separately — not included in the figures above)"
 msgstr ""
 
 #. translators: 1: 垃圾箱存档. 2: 条数.
-#: includes/settings/SettingsPage.php:2061
+#: includes/settings/SettingsPage.php:2173
 #, php-format
 msgid "%1$s: %2$d →"
 msgstr ""
 
-#: includes/settings/SettingsPage.php:2065
+#: includes/settings/SettingsPage.php:2177
 msgid "Take a look (time for a cleanup)"
 msgstr ""
 
-#: includes/settings/SettingsPage.php:2065
+#: includes/settings/SettingsPage.php:2177
 msgid "Take a look"
 msgstr ""
 
 #. translators: %d: 服务商数.
-#: includes/settings/SettingsPage.php:2113
+#: includes/settings/SettingsPage.php:2225
 #, php-format
 msgid "Provider roster (%d)"
 msgstr ""
 
-#: includes/settings/SettingsPage.php:2116
+#: includes/settings/SettingsPage.php:2228
 msgid "Even the error-free get called each day, so you can tell at a glance"
 msgstr ""
 
 #. translators: %s: 未配置服务商人话名清单.
-#: includes/settings/SettingsPage.php:2124
+#: includes/settings/SettingsPage.php:2236
 #, php-format
 msgid "Unconfigured providers: %s"
 msgstr ""
 
-#: includes/settings/SettingsPage.php:2127
+#: includes/settings/SettingsPage.php:2239
 msgid "Configure →"
 msgstr ""
 
-#: includes/settings/SettingsPage.php:2255
+#: includes/settings/SettingsPage.php:2367
 msgid "Recent incidents"
 msgstr ""
 
 #. translators: %d: 条数.
-#: includes/settings/SettingsPage.php:2258
+#: includes/settings/SettingsPage.php:2370
 #, php-format
 msgid "(last %d)"
 msgstr ""
 
-#: includes/settings/SettingsPage.php:2262
+#: includes/settings/SettingsPage.php:2374
 msgid "Full records → Statistics"
 msgstr ""
 
-#: includes/settings/SettingsPage.php:2264
+#: includes/settings/SettingsPage.php:2376
 msgid "All quiet for the last 7 days."
 msgstr ""
 
 #. translators: 1: 统计计数态. 2: 演练模式态. 3: 当前事件行数. 4: 容量上限.
-#: includes/settings/SettingsPage.php:2299
+#: includes/settings/SettingsPage.php:2411
 #, php-format
 msgid "Statistics counting %1$s · %2$s %3$s · event records %4$d / %5$d"
 msgstr ""
 
-#: includes/settings/SettingsPage.php:2300
+#: includes/settings/SettingsPage.php:2412
 msgid "On"
 msgstr ""
 
-#: includes/settings/SettingsPage.php:2300
+#: includes/settings/SettingsPage.php:2412
 msgid "Off"
 msgstr ""
 
-#: includes/settings/SettingsPage.php:2302
+#: includes/settings/SettingsPage.php:2414
 msgctxt "drill-active"
 msgid "Active"
 msgstr ""
 
-#: includes/settings/SettingsPage.php:2380
+#: includes/settings/SettingsPage.php:2492
 msgid "Bots are not stopped by the challenge; comments are still screened by the built-in rules — pick a provider under “Provider” below."
 msgstr ""
 
-#: includes/settings/SettingsPage.php:2397
+#: includes/settings/SettingsPage.php:2509
 msgid "Gate switches"
 msgstr ""
 
-#: includes/settings/SettingsPage.php:2403
+#: includes/settings/SettingsPage.php:2515
 msgid "Comment gate · Enable comment protection"
 msgstr ""
 
-#: includes/settings/SettingsPage.php:2404
+#: includes/settings/SettingsPage.php:2516
 msgid "= master switch for the four local rule gates plus the captcha and IP reputation stages; to disable only the captcha, set the provider to “Not configured”. When off, the comment form has zero DOM changes and submissions are not verified."
 msgstr ""
 
-#: includes/settings/SettingsPage.php:2415
+#: includes/settings/SettingsPage.php:2527
 msgid "Comment protection · trusted-visitor waiver (pre-check without a captcha)"
 msgstr ""
 
-#: includes/settings/SettingsPage.php:2418
+#: includes/settings/SettingsPage.php:2530
 msgid "Trusted-visitor waiver"
 msgstr ""
 
-#: includes/settings/SettingsPage.php:2424
+#: includes/settings/SettingsPage.php:2536
 msgid "When “Complete human verification” is clicked, a pre-check runs first (four local gates + IP reputation + track record); passing everything skips the real captcha"
 msgstr ""
 
-#: includes/settings/SettingsPage.php:2426
+#: includes/settings/SettingsPage.php:2538
 msgid "The pre-check is a UX rehearsal — at submission time the four gates / cloud moderation still run the full chain; only the captcha challenge itself is waived."
 msgstr ""
 
-#: includes/settings/SettingsPage.php:2430
+#: includes/settings/SettingsPage.php:2542
 msgid "Approved-comments threshold N"
 msgstr ""
 
-#: includes/settings/SettingsPage.php:2433
+#: includes/settings/SettingsPage.php:2545
 msgid "Visitors (same nickname + email) or logged-in users with N approved comments are waived; the comparable WP core precedent is 1, and because a captcha waiver is stronger, the default is tightened to 3."
 msgstr ""
 
-#: includes/settings/SettingsPage.php:2437
+#: includes/settings/SettingsPage.php:2549
 msgid "Trust voucher validity (minutes)"
 msgstr ""
 
-#: includes/settings/SettingsPage.php:2440
+#: includes/settings/SettingsPage.php:2552
 msgid "Passing the pre-check issues a trust voucher (bound to IP + form + identity, not content — editing and resubmitting does not invalidate it); same width as the short verification cache window."
 msgstr ""
 
-#: includes/settings/SettingsPage.php:2444
+#: includes/settings/SettingsPage.php:2556
 msgid "Trust cache (minutes)"
 msgstr ""
 
-#: includes/settings/SettingsPage.php:2447
+#: includes/settings/SettingsPage.php:2559
 msgid "Boolean cache TTL for track-record checks (0 = query the database on every click); approving a new comment invalidates the cache immediately."
 msgstr ""
 
-#: includes/settings/SettingsPage.php:2451
+#: includes/settings/SettingsPage.php:2563
 msgid "Pre-check rate limit (per hour per IP)"
 msgstr ""
 
-#: includes/settings/SettingsPage.php:2454
+#: includes/settings/SettingsPage.php:2566
 msgid "Blocks scripts hammering the keyword-list / email-trust probes; real humans click the button single-digit times per hour, and 30 leaves room for edits and retries. Over the limit it always degrades to showing a captcha."
 msgstr ""
 
-#: includes/settings/SettingsPage.php:2463
-#: includes/settings/SettingsPage.php:2925
+#: includes/settings/SettingsPage.php:2575
+#: includes/settings/SettingsPage.php:3037
 msgid "Three IP reputation states:"
 msgstr ""
 
-#: includes/settings/SettingsPage.php:2465
-#: includes/settings/SettingsPage.php:2927
+#: includes/settings/SettingsPage.php:2577
+#: includes/settings/SettingsPage.php:3039
 msgid "When IP reputation is disabled the trust chain skips it, leaving waiver eligibility and login counts untouched; when enabled, any misconfiguration / timeout / error / over-threshold is judged strictly (treated as a fail and a captcha is shown outright) — configuring IP reputation is recommended for stronger protection."
 msgstr ""
 
-#: includes/settings/SettingsPage.php:2466
-#: includes/settings/SettingsPage.php:2928
+#: includes/settings/SettingsPage.php:2578
+#: includes/settings/SettingsPage.php:3040
 msgid "→ Configure IP reputation (Tab 4)"
 msgstr ""
 
-#: includes/settings/SettingsPage.php:2470
+#: includes/settings/SettingsPage.php:2582
 msgid "Full-page cache note: keep the cache cycle under 12 hours — a stale nonce silently degrades the waiver into always-show-a-captcha (fail-safe, submissions still work)."
 msgstr ""
 
-#: includes/settings/SettingsPage.php:2476
+#: includes/settings/SettingsPage.php:2588
 msgid "Login gate · Enable login verification"
 msgstr ""
 
-#: includes/settings/SettingsPage.php:2477
+#: includes/settings/SettingsPage.php:2589
 msgid "Mode levels are in the dropdown on the right; thresholds / windows and other details are in the separate “Login protection” card below."
 msgstr ""
 
-#: includes/settings/SettingsPage.php:2479
+#: includes/settings/SettingsPage.php:2591
 msgid "When login verification appears"
 msgstr ""
 
-#: includes/settings/SettingsPage.php:2480
+#: includes/settings/SettingsPage.php:2592
 msgid "Never"
 msgstr ""
 
-#: includes/settings/SettingsPage.php:2480
+#: includes/settings/SettingsPage.php:2592
 msgid "Adaptive (default)"
 msgstr ""
 
-#: includes/settings/SettingsPage.php:2480
+#: includes/settings/SettingsPage.php:2592
 msgid "Always"
 msgstr ""
 
 #. translators: 1: 同用户名失败阈值 2: 同 IP 聚合阈值（均随当前配置值渲染）
-#: includes/settings/SettingsPage.php:2488
+#: includes/settings/SettingsPage.php:2600
 #, php-format
 msgid "Adaptive: the login captcha appears only after %1$d cumulative wrong passwords for one account across IPs (only accounts that actually exist are counted), %2$d aggregated for one IP, or a site-level account alert trips — zero bother otherwise; Always: verify before every login. Failure counting also applies to XML-RPC; with no captcha provider configured, going over the threshold still does not block."
 msgstr ""
 
-#: includes/settings/SettingsPage.php:2499
+#: includes/settings/SettingsPage.php:2611
 msgid "Registration gate"
 msgstr ""
 
-#: includes/settings/SettingsPage.php:2499
+#: includes/settings/SettingsPage.php:2611
 msgid "The registration form (wp-login.php?action=register) always shows a captcha; ticketless registrations are rejected and no user is created."
 msgstr ""
 
-#: includes/settings/SettingsPage.php:2500
+#: includes/settings/SettingsPage.php:2612
 msgid "Password recovery gate"
 msgstr ""
 
-#: includes/settings/SettingsPage.php:2500
+#: includes/settings/SettingsPage.php:2612
 msgid "The lost-password form always shows a captcha; ticketless submissions are rejected and no reset email is sent (including submissions for nonexistent users — anti-enumeration)."
 msgstr ""
 
-#: includes/settings/SettingsPage.php:2506
+#: includes/settings/SettingsPage.php:2618
 msgid "Enable (always — the captcha shows as soon as the page loads)"
 msgstr ""
 
-#: includes/settings/SettingsPage.php:2507
+#: includes/settings/SettingsPage.php:2619
 msgid "With no captcha provider configured, nothing renders and nothing blocks; if “Settings → General” disallows registration, the signup form is unreachable (an idle switch is harmless); multisite signups go through wp-signup.php, which this gate does not cover."
 msgstr ""
 
-#: includes/settings/SettingsPage.php:2514
+#: includes/settings/SettingsPage.php:2626
 msgid "Provider selection"
 msgstr ""
 
-#: includes/settings/SettingsPage.php:2515
+#: includes/settings/SettingsPage.php:2627
 msgid "Captcha provider"
 msgstr ""
 
-#: includes/settings/SettingsPage.php:2531
+#: includes/settings/SettingsPage.php:2643
 msgid "Selecting a vendor shows its settings below; switching vendors does not clear filled fields (each saves independently). “Not configured” = the captcha stage is skipped entirely."
 msgstr ""
 
-#: includes/settings/SettingsPage.php:2547
+#: includes/settings/SettingsPage.php:2659
 msgid "No-button mode (default) — no separate verify button; visitors click “Post Comment / Log In” directly, human verification triggers, and the submission goes through once cleared"
 msgstr ""
 
-#: includes/settings/SettingsPage.php:2551
+#: includes/settings/SettingsPage.php:2663
 msgid "Dedicated verify button (classic) — click “Complete human verification” in the form first, then submit (the behavior up to 0.8.3)"
 msgstr ""
 
-#: includes/settings/SettingsPage.php:2553
+#: includes/settings/SettingsPage.php:2665
 msgid "Since 0.8.4 the default is no-button mode (across the board — upgraded sites switch front-end flow on update); with no JS or a broken widget it falls back to the classic button, and server-side verification always has your back. All four forms — comment / login / registration / recovery — behave the same."
 msgstr ""
 
-#: includes/settings/SettingsPage.php:2568
+#: includes/settings/SettingsPage.php:2680
 msgid "Drill mode (bypass human verification)"
 msgstr ""
 
-#: includes/settings/SettingsPage.php:2569
+#: includes/settings/SettingsPage.php:2681
 msgid "When enabled, site-wide human verification is bypassed — for pipeline drills only."
 msgstr ""
 
-#: includes/settings/SettingsPage.php:2570
+#: includes/settings/SettingsPage.php:2682
 msgid "Once enabled it expires automatically after 24 hours; bypassed events are tagged drill (excluded from statistics) and never write the short verification cache; the content / cloud / IP stages still run the full chain."
 msgstr ""
 
-#: includes/settings/SettingsPage.php:2576
+#: includes/settings/SettingsPage.php:2688
 msgid "Enable drill mode"
 msgstr ""
 
-#: includes/settings/SettingsPage.php:2580
+#: includes/settings/SettingsPage.php:2692
 msgid "I confirm I want to bypass site-wide human verification (double confirmation)"
 msgstr ""
 
-#: includes/settings/SettingsPage.php:2604
+#: includes/settings/SettingsPage.php:2716
 msgid "Tencent Tianyu Captcha 2.0 · Configuration"
 msgstr ""
 
-#: includes/settings/SettingsPage.php:2605
+#: includes/settings/SettingsPage.php:2717
 msgid "Retired · usable if configured"
 msgstr ""
 
-#: includes/settings/SettingsPage.php:2606
+#: includes/settings/SettingsPage.php:2718
 msgid "Retired as default (the factory default switched to Aliyun Captcha 2.0 — H-3 breaking): selecting this card still lets you maintain existing credentials; all four keys keep working."
 msgstr ""
 
-#: includes/settings/SettingsPage.php:2619
 #: includes/settings/SettingsPage.php:2731
-#: includes/settings/SettingsPage.php:3565
-#: includes/settings/SettingsPage.php:3678
-#: includes/settings/SettingsPage.php:3799
-#: includes/settings/SettingsPage.php:3896
-#: includes/settings/SettingsPage.php:4021
+#: includes/settings/SettingsPage.php:2843
+#: includes/settings/SettingsPage.php:3677
+#: includes/settings/SettingsPage.php:3790
+#: includes/settings/SettingsPage.php:3911
+#: includes/settings/SettingsPage.php:4008
+#: includes/settings/SettingsPage.php:4133
 msgid "Setup guide (expand on first configuration)"
 msgstr ""
 
-#: includes/settings/SettingsPage.php:2626
 #: includes/settings/SettingsPage.php:2738
+#: includes/settings/SettingsPage.php:2850
 msgid "Captcha console"
 msgstr ""
 
-#: includes/settings/SettingsPage.php:2627
+#: includes/settings/SettingsPage.php:2739
 msgid "Ticket verification API documentation"
 msgstr ""
 
-#: includes/settings/SettingsPage.php:2634
-#: includes/settings/SettingsPage.php:2638
+#: includes/settings/SettingsPage.php:2746
+#: includes/settings/SettingsPage.php:2750
 msgid "CaptchaAppId"
 msgstr ""
 
-#: includes/settings/SettingsPage.php:2639
+#: includes/settings/SettingsPage.php:2751
 msgid "Captcha console → Verification management → Keys column (public level, used by the front-end widget)."
 msgstr ""
 
-#: includes/settings/SettingsPage.php:2643
-#: includes/settings/SettingsPage.php:3577
+#: includes/settings/SettingsPage.php:2755
+#: includes/settings/SettingsPage.php:3689
 msgid "SecretId（CAM）"
 msgstr ""
 
-#: includes/settings/SettingsPage.php:2646
+#: includes/settings/SettingsPage.php:2758
 msgid "Cloud API key (for TC3 signing, Access Management → API Key Management). Separate from the captcha console's AppSecretKey — two different credential systems."
 msgstr ""
 
-#: includes/settings/SettingsPage.php:2650
-#: includes/settings/SettingsPage.php:3584
+#: includes/settings/SettingsPage.php:2762
+#: includes/settings/SettingsPage.php:3696
 msgid "SecretKey（CAM）"
 msgstr ""
 
-#: includes/settings/SettingsPage.php:2653
+#: includes/settings/SettingsPage.php:2765
 msgid "The CAM key paired with the SecretId; used only for server-side TC3 signing and never exposed to the front end."
 msgstr ""
 
-#: includes/settings/SettingsPage.php:2660
+#: includes/settings/SettingsPage.php:2772
 msgid "The key on the same captcha console page as the CaptchaAppId — a required body parameter of the verification request (enforced by server-side online checks, confirmed by live testing on 2026-11-09). Server-side only."
 msgstr ""
 
-#: includes/settings/SettingsPage.php:2671
+#: includes/settings/SettingsPage.php:2783
 msgid "Bot-score threshold (min_score)"
 msgstr ""
 
-#: includes/settings/SettingsPage.php:2676
+#: includes/settings/SettingsPage.php:2788
 msgid "Score-based providers only: the bot score is normalized to (0,1] and anything below the threshold is blocked as a fail (the server clamps to 0.1–1.0 so 0 is not a free pass and 1.5 is not an always-reject). Event meta records score + threshold so you can inspect the gap."
 msgstr ""
 
-#: includes/settings/SettingsPage.php:2681
+#: includes/settings/SettingsPage.php:2793
 msgid "Failover tickets (pass on bad networks)"
 msgstr ""
 
-#: includes/settings/SettingsPage.php:2686
+#: includes/settings/SettingsPage.php:2798
 msgid "Pass on bad networks (default) — front-end failover tickets count as passed, limited to 5 per IP per hour, events tagged trerror"
 msgstr ""
 
-#: includes/settings/SettingsPage.php:2690
+#: includes/settings/SettingsPage.php:2802
 msgid "Block (safety first) — switch temporarily during attacks; failover tickets are never accepted"
 msgstr ""
 
-#: includes/settings/SettingsPage.php:2692
+#: includes/settings/SettingsPage.php:2804
 msgid "Official semantics: users on weak networks may receive failover tickets (trerror prefix); blocking them by default would hit real humans — rate limiting guards against abuse."
 msgstr ""
 
-#: includes/settings/SettingsPage.php:2708
+#: includes/settings/SettingsPage.php:2820
 msgid "Sends one full-parameter fake-ticket verification: green = credentials work; red = wrong CAM keys (SecretId/SecretKey); yellow = required parameters missing. The last test status and time are recorded."
 msgstr ""
 
-#: includes/settings/SettingsPage.php:2720
+#: includes/settings/SettingsPage.php:2832
 msgid "Aliyun Captcha 2.0 · Configuration"
 msgstr ""
 
-#: includes/settings/SettingsPage.php:2739
+#: includes/settings/SettingsPage.php:2851
 msgid "VerifyIntelligentCaptcha API documentation"
 msgstr ""
 
-#: includes/settings/SettingsPage.php:2746
-#: includes/settings/SettingsPage.php:3690
+#: includes/settings/SettingsPage.php:2858
+#: includes/settings/SettingsPage.php:3802
 msgid "AccessKeyId"
 msgstr ""
 
-#: includes/settings/SettingsPage.php:2749
+#: includes/settings/SettingsPage.php:2861
 msgid "RAM AccessKey (primary-account AKs forbidden — for ACS3 V3 signing, Access Management → RAM). Server-side only, never exposed to the front end."
 msgstr ""
 
-#: includes/settings/SettingsPage.php:2753
-#: includes/settings/SettingsPage.php:3697
+#: includes/settings/SettingsPage.php:2865
+#: includes/settings/SettingsPage.php:3809
 msgid "AccessKeySecret"
 msgstr ""
 
-#: includes/settings/SettingsPage.php:2756
+#: includes/settings/SettingsPage.php:2868
 msgid "The RAM key paired with the AccessKeyId (the raw HMAC signing key). Server-side only. The RAM user needs the AliyunYundunAFSFullAccess policy."
 msgstr ""
 
-#: includes/settings/SettingsPage.php:2760
-#: includes/settings/SettingsPage.php:2764
+#: includes/settings/SettingsPage.php:2872
+#: includes/settings/SettingsPage.php:2876
 msgid "SceneId"
 msgstr ""
 
-#: includes/settings/SettingsPage.php:2765
+#: includes/settings/SettingsPage.php:2877
 msgid "Captcha console → Scene management (required — the server re-sends it so the front end cannot tamper with the scene; a mismatch returns F012)."
 msgstr ""
 
-#: includes/settings/SettingsPage.php:2774
+#: includes/settings/SettingsPage.php:2886
 msgid "Get it from the console overview page — used by the front-end AliyunCaptchaConfig global config (a public front-end parameter, not a server-side API credential)."
 msgstr ""
 
-#: includes/settings/SettingsPage.php:2778
+#: includes/settings/SettingsPage.php:2890
 msgid "Front-end style (mode)"
 msgstr ""
 
-#: includes/settings/SettingsPage.php:2784
+#: includes/settings/SettingsPage.php:2896
 msgid "Popup (default) — zero footprint: clicking “Post Comment / Log In” opens the interactive popup directly (the primary no-button flow)"
 msgstr ""
 
-#: includes/settings/SettingsPage.php:2788
+#: includes/settings/SettingsPage.php:2900
 msgid "Embedded trigger bar — renders a “click to start verification” bar in the page; clicking it opens the puzzle / image-restore popup (the default up to 0.8.4)"
 msgstr ""
 
-#: includes/settings/SettingsPage.php:2790
+#: includes/settings/SettingsPage.php:2902
 msgid "Slider width follows the official 320px minimum; switching mode does not affect server-side verification (ticket checking uses the same API). The recommended level already shifted (embed → popup) — upgraded sites with credentials keep the embedded style as an explicit choice; without credentials the new popup default applies. Once you pick the embedded bar again and save, it never shifts back."
 msgstr ""
 
-#: includes/settings/SettingsPage.php:2799
+#: includes/settings/SettingsPage.php:2911
 msgid "Advanced (region / failure handling)"
 msgstr ""
 
-#: includes/settings/SettingsPage.php:2804
+#: includes/settings/SettingsPage.php:2916
 msgid "What to do on failure"
 msgstr ""
 
-#: includes/settings/SettingsPage.php:2811
+#: includes/settings/SettingsPage.php:2923
 msgid "Block on failure (default) — when the captcha service misbehaves, prefer not to let things through (safety first)"
 msgstr ""
 
-#: includes/settings/SettingsPage.php:2812
+#: includes/settings/SettingsPage.php:2924
 msgid "Limited pass — transport failures only, plus a 5-per-IP-per-hour pass limit"
 msgstr ""
 
-#: includes/settings/SettingsPage.php:2814
+#: includes/settings/SettingsPage.php:2926
 msgid "Shared by both providers (top-level captcha key); past the rate limit it tightens back to “block on failure”."
 msgstr ""
 
-#: includes/settings/SettingsPage.php:2818
+#: includes/settings/SettingsPage.php:2930
 msgid "Region"
 msgstr ""
 
-#: includes/settings/SettingsPage.php:2824
+#: includes/settings/SettingsPage.php:2936
 msgid "Mainland China (cn · default) — endpoint captcha.cn-shanghai.aliyuncs.com"
 msgstr ""
 
-#: includes/settings/SettingsPage.php:2828
+#: includes/settings/SettingsPage.php:2940
 msgid "International (sgp) — endpoint captcha.ap-southeast-1.aliyuncs.com (not verified on a live site)"
 msgstr ""
 
-#: includes/settings/SettingsPage.php:2830
+#: includes/settings/SettingsPage.php:2942
 msgid "region must match the server side — the front-end SDK and the server endpoint are linked, and a mismatch errors out; after switching, run “Test credentials” once. The sgp endpoint is a static inference (not verified on a live site; the level will be disabled if live re-verification fails)."
 msgstr ""
 
-#: includes/settings/SettingsPage.php:2843
+#: includes/settings/SettingsPage.php:2955
 msgid "Daily verification quota"
 msgstr ""
 
-#: includes/settings/SettingsPage.php:2843
-#: includes/settings/SettingsPage.php:7253
-#: includes/settings/SettingsPage.php:7257
-#: includes/settings/SettingsPage.php:7261
-#: includes/settings/SettingsPage.php:7302
-#: includes/settings/SettingsPage.php:7320
-#: includes/settings/SettingsPage.php:7337
-#: includes/settings/SettingsPage.php:7342
+#: includes/settings/SettingsPage.php:2955
+#: includes/settings/SettingsPage.php:7365
+#: includes/settings/SettingsPage.php:7369
+#: includes/settings/SettingsPage.php:7373
+#: includes/settings/SettingsPage.php:7414
+#: includes/settings/SettingsPage.php:7432
+#: includes/settings/SettingsPage.php:7449
+#: includes/settings/SettingsPage.php:7454
 msgid "Planned · not yet built"
 msgstr ""
 
-#: includes/settings/SettingsPage.php:2844
+#: includes/settings/SettingsPage.php:2956
 msgid "Planned behavior: when the quota runs out it stops for the day and self-heals the next. The captcha service currently sets no daily cap (no settings on this row yet) — it becomes a live card once implemented."
 msgstr ""
 
-#: includes/settings/SettingsPage.php:2861
+#: includes/settings/SettingsPage.php:2973
 msgid "Makes one real call with fake parameters (VerifyIntelligentCaptcha): green = credentials work; red = wrong AccessKey / signature / permissions (including RAM-not-authorized hints); yellow = required parameters missing. The last test status and time are recorded."
 msgstr ""
 
-#: includes/settings/SettingsPage.php:2870
+#: includes/settings/SettingsPage.php:2982
 msgid "Login protection"
 msgstr ""
 
-#: includes/settings/SettingsPage.php:2871
+#: includes/settings/SettingsPage.php:2983
 msgid "Captcha over threshold — no account locks, no collateral damage to real users: crossing the threshold within the window only adds a captcha challenge, never locking accounts or IPs (to avoid locking out office egress IPs / home NAT users; Wordfence-style hard lockouts are deliberately not done)."
 msgstr ""
 
-#: includes/settings/SettingsPage.php:2874
+#: includes/settings/SettingsPage.php:2986
 msgid "Per-username failure threshold"
 msgstr ""
 
-#: includes/settings/SettingsPage.php:2878
+#: includes/settings/SettingsPage.php:2990
 msgid "N cumulative wrong passwords for one account across IPs triggers a captcha — distributed brute force still trips it; only accounts that actually exist are counted."
 msgstr ""
 
-#: includes/settings/SettingsPage.php:2882
+#: includes/settings/SettingsPage.php:2994
 msgid "Counting window (minutes)"
 msgstr ""
 
-#: includes/settings/SettingsPage.php:2885
+#: includes/settings/SettingsPage.php:2997
 msgid "Fixed window for failure counting: counts reset naturally once the window passes (a successful login resets immediately)."
 msgstr ""
 
-#: includes/settings/SettingsPage.php:2889
+#: includes/settings/SettingsPage.php:3001
 msgid "Per-IP failure threshold"
 msgstr ""
 
-#: includes/settings/SettingsPage.php:2892
+#: includes/settings/SettingsPage.php:3004
 msgid "Aggregate threshold for username spraying from one IP: however the username changes, this many cumulative failures triggers it."
 msgstr ""
 
-#: includes/settings/SettingsPage.php:2896
+#: includes/settings/SettingsPage.php:3008
 msgid "IP reputation tie-in"
 msgstr ""
 
-#: includes/settings/SettingsPage.php:2902
+#: includes/settings/SettingsPage.php:3014
 msgid "When enabled, the three IP reputation states take part in deciding when to show the login captcha"
 msgstr ""
 
-#: includes/settings/SettingsPage.php:2904
+#: includes/settings/SettingsPage.php:3016
 msgid "Without IP reputation the trust chain skips it and login counts are unaffected; when enabled, any misconfiguration / timeout / error / over-threshold is judged strictly (a captcha is shown outright)."
 msgstr ""
 
-#: includes/settings/SettingsPage.php:2908
+#: includes/settings/SettingsPage.php:3020
 msgid "Disable XML-RPC logins"
 msgstr ""
 
-#: includes/settings/SettingsPage.php:2915
+#: includes/settings/SettingsPage.php:3027
 msgid "Completely disable XML-RPC logins (recommended hardening)"
 msgstr ""
 
-#: includes/settings/SettingsPage.php:2917
+#: includes/settings/SettingsPage.php:3029
 msgid "Off by default (since 0.4.5): publishers using XML-RPC tools (blog clients) should untick this and save to re-enable; upgraded sites that had it on are unaffected. When ticked, login-type XML-RPC methods (wp.getUsersBlogs, credentials carried by system.multicall, etc.) get an across-the-board 405; read-only methods such as system.listMethods are unaffected. While on, over-threshold counting also rejects XML-RPC authentication attempt by attempt (a captcha cannot be presented inside XML-RPC)."
 msgstr ""
 
-#: includes/settings/SettingsPage.php:3261
+#: includes/settings/SettingsPage.php:3373
 msgid "Configured ✓ (save with it blank to keep it unchanged)"
 msgstr ""
 
-#: includes/settings/SettingsPage.php:3268
+#: includes/settings/SettingsPage.php:3380
 msgid "Clear this credential"
 msgstr ""
 
-#: includes/settings/SettingsPage.php:3364
+#: includes/settings/SettingsPage.php:3476
 msgid "Cloud moderation is neither configured nor enabled"
 msgstr ""
 
-#: includes/settings/SettingsPage.php:3365
+#: includes/settings/SettingsPage.php:3477
 msgid "Comments currently run the local rule gates only (length / Chinese / banned words); to add cloud review, enable it on the “Cloud moderation” card below and pick a provider."
 msgstr ""
 
-#: includes/settings/SettingsPage.php:3380
-#: includes/settings/SettingsPage.php:3488
+#: includes/settings/SettingsPage.php:3492
+#: includes/settings/SettingsPage.php:3600
 msgid "Cloud moderation"
 msgstr ""
 
-#: includes/settings/SettingsPage.php:3393
+#: includes/settings/SettingsPage.php:3505
 msgid "Local rules (four gates, migrated from upstream)"
 msgstr ""
 
-#: includes/settings/SettingsPage.php:3396
+#: includes/settings/SettingsPage.php:3508
 msgid "Minimum length"
 msgstr ""
 
-#: includes/settings/SettingsPage.php:3399
+#: includes/settings/SettingsPage.php:3511
 msgid "characters (0 = no limit)"
 msgstr ""
 
-#: includes/settings/SettingsPage.php:3403
+#: includes/settings/SettingsPage.php:3515
 msgid "Maximum length"
 msgstr ""
 
-#: includes/settings/SettingsPage.php:3406
+#: includes/settings/SettingsPage.php:3518
 msgid "characters (default 1800)"
 msgstr ""
 
-#: includes/settings/SettingsPage.php:3410
+#: includes/settings/SettingsPage.php:3522
 msgid "Require Chinese"
 msgstr ""
 
-#: includes/settings/SettingsPage.php:3415
+#: includes/settings/SettingsPage.php:3527
 msgid "Block comments without Chinese"
 msgstr ""
 
-#: includes/settings/SettingsPage.php:3417
+#: includes/settings/SettingsPage.php:3529
 msgid "Blocks comments whose body contains no Chinese characters at all (the third of the upstream four gates)"
 msgstr ""
 
-#: includes/settings/SettingsPage.php:3421
+#: includes/settings/SettingsPage.php:3533
 msgid "Custom banned keywords"
 msgstr ""
 
-#: includes/settings/SettingsPage.php:3423
+#: includes/settings/SettingsPage.php:3535
 msgid "One per line; /regex/flags entries match as regular expressions, e.g. /代.{0,3}开发票/i"
 msgstr ""
 
-#: includes/settings/SettingsPage.php:3424
+#: includes/settings/SettingsPage.php:3536
 msgid "Invalid regex lines are skipped automatically and logged as events (other lines are unaffected)."
 msgstr ""
 
-#: includes/settings/SettingsPage.php:3428
+#: includes/settings/SettingsPage.php:3540
 msgid "Merge WordPress discussion keywords"
 msgstr ""
 
-#: includes/settings/SettingsPage.php:3433
+#: includes/settings/SettingsPage.php:3545
 msgid "Merges “Settings → Discussion → Disallowed comment keywords”"
 msgstr ""
 
 #. translators: %s: 关键词数
-#: includes/settings/SettingsPage.php:3438
+#: includes/settings/SettingsPage.php:3550
 #, php-format
 msgid "Currently %s:"
 msgstr ""
 
-#: includes/settings/SettingsPage.php:3442
+#: includes/settings/SettingsPage.php:3554
 msgid "Manage"
 msgstr ""
 
-#: includes/settings/SettingsPage.php:3462
+#: includes/settings/SettingsPage.php:3574
 msgid "Two native WP switches (read-only display)"
 msgstr ""
 
-#: includes/settings/SettingsPage.php:3471
+#: includes/settings/SettingsPage.php:3583
 msgid "“Comment must be manually approved” (Settings → Discussion):"
 msgstr ""
 
-#: includes/settings/SettingsPage.php:3473
+#: includes/settings/SettingsPage.php:3585
 msgid "On: even when the plugin approves a comment, it still stays hidden until you manually approve it in WP."
 msgstr ""
 
-#: includes/settings/SettingsPage.php:3474
+#: includes/settings/SettingsPage.php:3586
 msgid "“Comment author must have a previously approved comment”:"
 msgstr ""
 
-#: includes/settings/SettingsPage.php:3476
+#: includes/settings/SettingsPage.php:3588
 msgid "On: even when the plugin approves a comment, returning authors without an approval record still need manual approval."
 msgstr ""
 
-#: includes/settings/SettingsPage.php:3477
+#: includes/settings/SettingsPage.php:3589
 msgid "This plugin shows them read-only and never changes their behavior; to adjust, go to "
 msgstr ""
 
-#: includes/settings/SettingsPage.php:3478
+#: includes/settings/SettingsPage.php:3590
 msgid "Settings → Discussion"
 msgstr ""
 
-#: includes/settings/SettingsPage.php:3496
+#: includes/settings/SettingsPage.php:3608
 msgid "When on, submissions run through “local rules → selected cloud driver” in series (failover chain)"
 msgstr ""
 
-#: includes/settings/SettingsPage.php:3498
+#: includes/settings/SettingsPage.php:3610
 msgid "Local rules always stay first in the chain and cannot be disabled; a failing driver hands over to the next automatically, and when every cloud driver fails each one's “failure fallback” level applies (default: pending review)."
 msgstr ""
 
-#: includes/settings/SettingsPage.php:3502
+#: includes/settings/SettingsPage.php:3614
 msgid "Current cloud moderation driver"
 msgstr ""
 
-#: includes/settings/SettingsPage.php:3520
+#: includes/settings/SettingsPage.php:3632
 msgid "Cloud moderation driver"
 msgstr ""
 
-#: includes/settings/SettingsPage.php:3534
+#: includes/settings/SettingsPage.php:3646
 msgid "Selecting a driver shows its settings below (each vendor saves independently and switching does not clear fields); “Not configured” = the cloud moderation stage is skipped (enabled + not configured matches Tab 2 semantics). DeepSeek is implemented; Moli is a future milestone driver."
 msgstr ""
 
-#: includes/settings/SettingsPage.php:3555
+#: includes/settings/SettingsPage.php:3667
 msgid "Tencent Cloud TMS text moderation · Configuration"
 msgstr ""
 
-#: includes/settings/SettingsPage.php:3567
+#: includes/settings/SettingsPage.php:3679
 msgid "Enable “Content Security · Text Moderation” in the Tencent Cloud console and purchase/claim a package (TextModeration bills by policy)."
 msgstr ""
 
-#: includes/settings/SettingsPage.php:3568
+#: includes/settings/SettingsPage.php:3680
 msgid "Get the policy ID (BizType) from the Content Security console (e.g. TencentCloudDefault or a custom policy) — preferably one bound to your package."
 msgstr ""
 
-#: includes/settings/SettingsPage.php:3569
+#: includes/settings/SettingsPage.php:3681
 msgid "Prepare a CAM key pair (Access Management → API Key Management; same system as the captcha CAM keys, so you can reuse one pair)."
 msgstr ""
 
-#: includes/settings/SettingsPage.php:3570
+#: includes/settings/SettingsPage.php:3682
 msgid "Paste below → click “Test credentials” (a normal-text live call should return Pass)."
 msgstr ""
 
-#: includes/settings/SettingsPage.php:3572
+#: includes/settings/SettingsPage.php:3684
 msgid "TextModeration API documentation"
 msgstr ""
 
-#: includes/settings/SettingsPage.php:3580
+#: includes/settings/SettingsPage.php:3692
 msgid "Cloud API key (for TC3 signing). Server-side only, never exposed to the front end."
 msgstr ""
 
-#: includes/settings/SettingsPage.php:3587
+#: includes/settings/SettingsPage.php:3699
 msgid "The CAM key paired with the SecretId."
 msgstr ""
 
-#: includes/settings/SettingsPage.php:3595
+#: includes/settings/SettingsPage.php:3707
 msgid "The recognition policy ID from the Content Security console. Officially optional (blank uses the default policy); preferably fill in one bound to your package, otherwise you may get “not authorized for this API”."
 msgstr ""
 
-#: includes/settings/SettingsPage.php:3605
+#: includes/settings/SettingsPage.php:3717
 msgid "Advanced (block threshold / timeout / daily quota / failure handling)"
 msgstr ""
 
-#: includes/settings/SettingsPage.php:3614
+#: includes/settings/SettingsPage.php:3726
 msgid "(0-100, default 80)"
 msgstr ""
 
-#: includes/settings/SettingsPage.php:3615
+#: includes/settings/SettingsPage.php:3727
 msgid "Tencent must judge Block with a score ≥ this value for a direct block; below the threshold it drops to pending review (manual). Real malicious-ad samples scored 99 in testing, so the default 80 leaves a gray-zone buffer."
 msgstr ""
 
-#: includes/settings/SettingsPage.php:3619
-#: includes/settings/SettingsPage.php:3741
-#: includes/settings/SettingsPage.php:3835
+#: includes/settings/SettingsPage.php:3731
+#: includes/settings/SettingsPage.php:3853
+#: includes/settings/SettingsPage.php:3947
 msgid "Timeout"
 msgstr ""
 
-#: includes/settings/SettingsPage.php:3623
-#: includes/settings/SettingsPage.php:3745
-#: includes/settings/SettingsPage.php:3839
+#: includes/settings/SettingsPage.php:3735
+#: includes/settings/SettingsPage.php:3857
+#: includes/settings/SettingsPage.php:3951
 msgid "seconds (default 8)"
 msgstr ""
 
-#: includes/settings/SettingsPage.php:3631
+#: includes/settings/SettingsPage.php:3743
 msgid "calls/day (0 = unlimited) — when reached, disabled for the day and handled per “failure fallback”"
 msgstr ""
 
-#: includes/settings/SettingsPage.php:3640
-#: includes/settings/SettingsPage.php:3762
-#: includes/settings/SettingsPage.php:3856
+#: includes/settings/SettingsPage.php:3752
+#: includes/settings/SettingsPage.php:3874
+#: includes/settings/SettingsPage.php:3968
 msgid "Pending review (default) — on cloud failure or exhausted quota, comments go to the pending queue for you to handle later"
 msgstr ""
 
-#: includes/settings/SettingsPage.php:3644
-#: includes/settings/SettingsPage.php:3766
-#: includes/settings/SettingsPage.php:3860
+#: includes/settings/SettingsPage.php:3756
+#: includes/settings/SettingsPage.php:3878
+#: includes/settings/SettingsPage.php:3972
 msgid "Pass — on failure, neither blocked nor pended (local rules only)"
 msgstr ""
 
-#: includes/settings/SettingsPage.php:3664
+#: includes/settings/SettingsPage.php:3776
 msgid "One live call with normal text: green = credentials work (and the day's pause is lifted); red = wrong keys or no package; yellow = bad parameters. The last test status and time are recorded."
 msgstr ""
 
-#: includes/settings/SettingsPage.php:3668
+#: includes/settings/SettingsPage.php:3780
 msgid "Aliyun Content Security · Text Moderation PLUS · Configuration"
 msgstr ""
 
-#: includes/settings/SettingsPage.php:3680
+#: includes/settings/SettingsPage.php:3792
 msgid "Enable “Content Security · Text Moderation Plus” in the Aliyun console (TextModerationPlus, Green 2022-03-02)."
 msgstr ""
 
-#: includes/settings/SettingsPage.php:3681
+#: includes/settings/SettingsPage.php:3793
 msgid "Prepare a RAM AccessKey pair (shareable with the Captcha 2.0 RAM user) and grant it AliyunYundunGreenWebFullAccess."
 msgstr ""
 
-#: includes/settings/SettingsPage.php:3682
+#: includes/settings/SettingsPage.php:3794
 msgid "Paste below (the dual service names default to nickname/comment_detection_pro and rarely need changes) → click “Test credentials”."
 msgstr ""
 
-#: includes/settings/SettingsPage.php:3683
+#: includes/settings/SettingsPage.php:3795
 msgid "Verdict mapping (not admin-adjustable): RiskLevel none/low → pass, medium → pending review, high → direct block; the band boundaries live in the Aliyun console's rule config. For a medium/low middle band and decimal confidence scores, enable fine-grained detection in the Content Security console rules."
 msgstr ""
 
-#: includes/settings/SettingsPage.php:3685
+#: includes/settings/SettingsPage.php:3797
 msgid "TextModerationPlus API documentation"
 msgstr ""
 
-#: includes/settings/SettingsPage.php:3693
+#: includes/settings/SettingsPage.php:3805
 msgid "RAM AccessKey (for ACS3 signing). Server-side only, never exposed to the front end."
 msgstr ""
 
-#: includes/settings/SettingsPage.php:3700
+#: includes/settings/SettingsPage.php:3812
 msgid "The key paired with the AccessKeyId."
 msgstr ""
 
-#: includes/settings/SettingsPage.php:3708
+#: includes/settings/SettingsPage.php:3820
 msgid "Nickname submission channel (default nickname_detection_pro). The nickname-tuned model catches short ad strings more precisely; rarely needs changes."
 msgstr ""
 
-#: includes/settings/SettingsPage.php:3716
+#: includes/settings/SettingsPage.php:3828
 msgid "Email + body submission channel (default comment_detection_pro)."
 msgstr ""
 
-#: includes/settings/SettingsPage.php:3720
+#: includes/settings/SettingsPage.php:3832
 msgid "Dual-service submission"
 msgstr ""
 
-#: includes/settings/SettingsPage.php:3725
+#: includes/settings/SettingsPage.php:3837
 msgid "One call for the nickname plus one for email/body (default; better accuracy, and the doubled cost is negligible)"
 msgstr ""
 
-#: includes/settings/SettingsPage.php:3727
+#: includes/settings/SettingsPage.php:3839
 msgid "Off = compatibility fallback: one single call with “nickname\\nemail\\nbody” joined (same as the other cloud drivers)."
 msgstr ""
 
-#: includes/settings/SettingsPage.php:3736
-#: includes/settings/SettingsPage.php:3830
+#: includes/settings/SettingsPage.php:3848
+#: includes/settings/SettingsPage.php:3942
 msgid "Advanced (timeout / daily quota / failure handling)"
 msgstr ""
 
-#: includes/settings/SettingsPage.php:3753
+#: includes/settings/SettingsPage.php:3865
 msgid "calls/day (0 = unlimited) — when reached, disabled for the day and handled per “failure fallback”; dual submission counts as two calls"
 msgstr ""
 
-#: includes/settings/SettingsPage.php:3786
+#: includes/settings/SettingsPage.php:3898
 msgid "One live call with a normal short text: green = credentials work (and the day's pause is lifted); red = unauthorized / in arrears / not enabled (Code=408) or wrong key / signature; yellow = bad parameters or missing required fields. The last test status and time are recorded."
 msgstr ""
 
-#: includes/settings/SettingsPage.php:3789
+#: includes/settings/SettingsPage.php:3901
 msgid "Baidu Text Moderation · Configuration"
 msgstr ""
 
-#: includes/settings/SettingsPage.php:3801
+#: includes/settings/SettingsPage.php:3913
 msgid "Enable “Content Moderation · Text Moderation” in the Baidu AI Cloud console (current v2 endpoint, text moderation is pay-as-you-go)."
 msgstr ""
 
-#: includes/settings/SettingsPage.php:3802
+#: includes/settings/SettingsPage.php:3914
 msgid "Create an app under “Application List” in the console to get the API Key and Secret Key (the AppID is just a console label and never appears in requests)."
 msgstr ""
 
-#: includes/settings/SettingsPage.php:3803
+#: includes/settings/SettingsPage.php:3915
 msgid "Paste below → click “Test credentials” (a normal-text live call should return Compliant)."
 msgstr ""
 
-#: includes/settings/SettingsPage.php:3804
+#: includes/settings/SettingsPage.php:3916
 msgid "Verdict mapping (not admin-adjustable): conclusionType 1 compliant → pass, 2 non-compliant → direct block, 3 suspected → pending review; the access_token is cached and reused by the plugin (30-day validity, no manual management)."
 msgstr ""
 
-#: includes/settings/SettingsPage.php:3806
+#: includes/settings/SettingsPage.php:3918
 msgid "Text Moderation v2 API documentation"
 msgstr ""
 
-#: includes/settings/SettingsPage.php:3811
-#: includes/settings/SettingsPage.php:3908
-#: includes/settings/SettingsPage.php:4032
-#: includes/settings/SettingsPage.php:4392
+#: includes/settings/SettingsPage.php:3923
+#: includes/settings/SettingsPage.php:4020
+#: includes/settings/SettingsPage.php:4144
+#: includes/settings/SettingsPage.php:4504
 msgid "API Key"
 msgstr ""
 
-#: includes/settings/SettingsPage.php:3814
+#: includes/settings/SettingsPage.php:3926
 msgid "Baidu AI Cloud app API Key (for client_credentials auth). Server-side only, never exposed to the front end."
 msgstr ""
 
-#: includes/settings/SettingsPage.php:3818
+#: includes/settings/SettingsPage.php:3930
 msgid "Secret Key"
 msgstr ""
 
-#: includes/settings/SettingsPage.php:3821
+#: includes/settings/SettingsPage.php:3933
 msgid "The Secret Key paired with the API Key (the access_token is valid 30 days and cached/reused by the plugin)."
 msgstr ""
 
-#: includes/settings/SettingsPage.php:3847
+#: includes/settings/SettingsPage.php:3959
 msgid "calls/day (0 = unlimited) — when reached, disabled for the day and handled per “failure fallback” (billing guard, project brief §6.4)"
 msgstr ""
 
-#: includes/settings/SettingsPage.php:3880
+#: includes/settings/SettingsPage.php:3992
 msgid "One live call with normal text: green = credentials work (and the day's pause is lifted); red = auth failed (wrong API Key / Secret Key or service not enabled); yellow = bad parameters or missing required fields. The last test status and time are recorded."
 msgstr ""
 
-#: includes/settings/SettingsPage.php:3884
+#: includes/settings/SettingsPage.php:3996
 msgid "DeepSeek (AI verdict) · Configuration"
 msgstr ""
 
-#: includes/settings/SettingsPage.php:3898
+#: includes/settings/SettingsPage.php:4010
 msgid "Create an API Key on the DeepSeek platform (platform.deepseek.com) and top up (pay-as-you-go; one verdict costs roughly a few hundred tokens)."
 msgstr ""
 
-#: includes/settings/SettingsPage.php:3899
+#: includes/settings/SettingsPage.php:4011
 msgid "Paste the API Key below → click “Test credentials” (a zero-cost balance probe — you also get to see the balance)."
 msgstr ""
 
-#: includes/settings/SettingsPage.php:3900
+#: includes/settings/SettingsPage.php:4012
 msgid "“Low-confidence auto-upgrade” is on by default — see the switch row below (once per passage)."
 msgstr ""
 
-#: includes/settings/SettingsPage.php:3901
+#: includes/settings/SettingsPage.php:4013
 msgid "Verdict mapping (not admin-adjustable): confidence ≥0.8 is taken as high confidence, <0.8 always goes to pending review; an AI pass never approves a comment by itself (it only tightens, never loosens)."
 msgstr ""
 
-#: includes/settings/SettingsPage.php:3903
+#: includes/settings/SettingsPage.php:4015
 msgid "DeepSeek API documentation"
 msgstr ""
 
-#: includes/settings/SettingsPage.php:3911
+#: includes/settings/SettingsPage.php:4023
 msgid "Server-side only, never exposed to the front end."
 msgstr ""
 
-#: includes/settings/SettingsPage.php:3918
+#: includes/settings/SettingsPage.php:4030
 msgid "Pre-filled with the official address; rarely needs changing."
 msgstr ""
 
-#: includes/settings/SettingsPage.php:3925
+#: includes/settings/SettingsPage.php:4037
 msgid "Standard (deepseek-flash, cheap and fast)"
 msgstr ""
 
-#: includes/settings/SettingsPage.php:3926
+#: includes/settings/SettingsPage.php:4038
 msgid "Deep-think (deepseek-reasoner, stronger but slower)"
 msgstr ""
 
-#: includes/settings/SettingsPage.php:3931
-#: includes/settings/SettingsPage.php:4057
+#: includes/settings/SettingsPage.php:4043
+#: includes/settings/SettingsPage.php:4169
 msgid "Low-confidence auto-upgrade"
 msgstr ""
 
-#: includes/settings/SettingsPage.php:3936
+#: includes/settings/SettingsPage.php:4048
 msgid "Comments the AI is unsure about are automatically re-judged once by the better “deep-think” model, at most two verdicts per comment"
 msgstr ""
 
-#: includes/settings/SettingsPage.php:3941
-#: includes/settings/SettingsPage.php:4067
+#: includes/settings/SettingsPage.php:4053
+#: includes/settings/SettingsPage.php:4179
 msgid "Upgrade model"
 msgstr ""
 
-#: includes/settings/SettingsPage.php:3944
+#: includes/settings/SettingsPage.php:4056
 msgid "Deep-think (deepseek-reasoner)"
 msgstr ""
 
-#: includes/settings/SettingsPage.php:3945
+#: includes/settings/SettingsPage.php:4057
 msgid "Standard (deepseek-flash)"
 msgstr ""
 
-#: includes/settings/SettingsPage.php:3959
-#: includes/settings/SettingsPage.php:4089
+#: includes/settings/SettingsPage.php:4071
+#: includes/settings/SettingsPage.php:4201
 msgid "Advanced (fallback / today's verdict quota)"
 msgstr ""
 
-#: includes/settings/SettingsPage.php:3964
-#: includes/settings/SettingsPage.php:4094
+#: includes/settings/SettingsPage.php:4076
+#: includes/settings/SettingsPage.php:4206
 msgid "Fallback behavior"
 msgstr ""
 
-#: includes/settings/SettingsPage.php:3967
-#: includes/settings/SettingsPage.php:4097
+#: includes/settings/SettingsPage.php:4079
+#: includes/settings/SettingsPage.php:4209
 msgid "On failure, comments go to pending review (recommended)"
 msgstr ""
 
-#: includes/settings/SettingsPage.php:3968
-#: includes/settings/SettingsPage.php:4098
+#: includes/settings/SettingsPage.php:4080
+#: includes/settings/SettingsPage.php:4210
 msgid "On failure, comments pass as usual (not recommended)"
 msgstr ""
 
-#: includes/settings/SettingsPage.php:3970
+#: includes/settings/SettingsPage.php:4082
 msgid "8-second timeout (guardrail range); the AI verdict only tightens: even a pass never approves a comment."
 msgstr ""
 
-#: includes/settings/SettingsPage.php:3974
-#: includes/settings/SettingsPage.php:4104
+#: includes/settings/SettingsPage.php:4086
+#: includes/settings/SettingsPage.php:4216
 msgid "Today's verdict quota"
 msgstr ""
 
-#: includes/settings/SettingsPage.php:3977
-#: includes/settings/SettingsPage.php:4107
-#: includes/settings/SettingsPage.php:5547
+#: includes/settings/SettingsPage.php:4089
+#: includes/settings/SettingsPage.php:4219
+#: includes/settings/SettingsPage.php:5659
 msgid "verdicts (0 = unlimited)"
 msgstr ""
 
 #. translators: 1: verdicts issued today, 2: remaining daily quota
-#: includes/settings/SettingsPage.php:3979
-#: includes/settings/SettingsPage.php:4109
+#: includes/settings/SettingsPage.php:4091
+#: includes/settings/SettingsPage.php:4221
 #, php-format
 msgid "%1$d verdicts issued today · %2$s left in quota."
 msgstr ""
 
-#: includes/settings/SettingsPage.php:3998
+#: includes/settings/SettingsPage.php:4110
 msgid "Balance probe (zero cost): green = credentials valid and account usable (balance shown); yellow = account temporarily unusable (possibly in arrears); red = invalid key or unreachable; yellow = API Key blank. The last test status and time are recorded. Custom endpoints are probed via the model list (OpenAI-compatible, no standard balance API)."
 msgstr ""
 
-#: includes/settings/SettingsPage.php:4011
+#: includes/settings/SettingsPage.php:4123
 msgid "Custom OpenAI-compatible endpoint (AI verdict) · Configuration"
 msgstr ""
 
-#: includes/settings/SettingsPage.php:4023
+#: includes/settings/SettingsPage.php:4135
 msgid "The endpoint must provide chat/completions (OpenAI-compatible) — relays / self-hosted gateways (LiteLLM-style) / any compatible vendor all work."
 msgstr ""
 
-#: includes/settings/SettingsPage.php:4024
+#: includes/settings/SettingsPage.php:4136
 msgid "Fill in the endpoint URL (mind the path prefix: the plugin appends /chat/completions to what you enter — for the official OpenAI family, stop at …/v1)."
 msgstr ""
 
-#: includes/settings/SettingsPage.php:4025
+#: includes/settings/SettingsPage.php:4137
 msgid "Fill in the API Key and model name → click “Test credentials” (model-list probe, zero tokens — generic endpoints have no standard balance API, so no balance is shown)."
 msgstr ""
 
-#: includes/settings/SettingsPage.php:4026
+#: includes/settings/SettingsPage.php:4138
 msgid "Reachability and compliance are on you: data goes to the jurisdiction of the endpoint you enter (private-network addresses are not supported — the transport-layer private-address refusal red line wins)."
 msgstr ""
 
-#: includes/settings/SettingsPage.php:4035
+#: includes/settings/SettingsPage.php:4147
 msgid "The API Key issued by that endpoint (relays / gateways each issue their own). Server-side only, never exposed to the front end."
 msgstr ""
 
-#: includes/settings/SettingsPage.php:4043
+#: includes/settings/SettingsPage.php:4155
 msgid "https://your-endpoint/v1"
 msgstr ""
 
-#: includes/settings/SettingsPage.php:4044
+#: includes/settings/SettingsPage.php:4156
 msgid "Enter the root URL of your OpenAI-compatible endpoint — the plugin appends /chat/completions to it. For the official OpenAI family stop at https://…/v1; for official DeepSeek use https://api.deepseek.com (without /v1)."
 msgstr ""
 
-#: includes/settings/SettingsPage.php:4052
+#: includes/settings/SettingsPage.php:4164
 msgid "Enter a model name this endpoint supports"
 msgstr ""
 
-#: includes/settings/SettingsPage.php:4053
+#: includes/settings/SettingsPage.php:4165
 msgid "The model name must match the endpoint — “Test credentials” can check it against the available list (it may still work if absent; some endpoints have incomplete lists)."
 msgstr ""
 
-#: includes/settings/SettingsPage.php:4062
+#: includes/settings/SettingsPage.php:4174
 msgid "Comments the AI is unsure about are automatically re-judged once by a stronger model, at most two verdicts per comment"
 msgstr ""
 
-#: includes/settings/SettingsPage.php:4075
+#: includes/settings/SettingsPage.php:4187
 msgid "Enter a stronger model this endpoint supports; blank = no upgrade"
 msgstr ""
 
-#: includes/settings/SettingsPage.php:4076
+#: includes/settings/SettingsPage.php:4188
 msgid "Shares the same key with DeepSeek: an upgrade model name used for DeepSeek lingers here — clear it if you do not want upgrades (blank = no second verdict)."
 msgstr ""
 
-#: includes/settings/SettingsPage.php:4100
+#: includes/settings/SettingsPage.php:4212
 msgid "Timeout defaults to 8 seconds; the AI verdict only tightens: even a pass never approves a comment."
 msgstr ""
 
-#: includes/settings/SettingsPage.php:4128
+#: includes/settings/SettingsPage.php:4240
 msgid "Model-list probe (zero tokens): green = credentials work (if a verdict model is filled in, it is also checked against the list); yellow = model not in the list or required fields missing; red = key rejected by the endpoint; gray = no /models or a transport error. Generic endpoints have no standard balance API, so no balance is shown. The last test status and time are recorded."
 msgstr ""
 
-#: includes/settings/SettingsPage.php:4136
+#: includes/settings/SettingsPage.php:4248
 msgid "Not configured = the cloud moderation stage is skipped (enabled + not configured matches Tab 2 semantics). Selecting a driver shows that vendor's settings below; each saves independently and switching does not clear fields."
 msgstr ""
 
-#: includes/settings/SettingsPage.php:4180
+#: includes/settings/SettingsPage.php:4292
 msgid "Proxy forwarding headers detected but the IP source is direct"
 msgstr ""
 
-#: includes/settings/SettingsPage.php:4181
+#: includes/settings/SettingsPage.php:4293
 msgid "per-IP defenses (rate limiting / login thresholds / reputation attribution) may fail entirely; choose an IP source that matches your deployment topology in the network settings (CDN sites = custom_header, self-hosted reverse proxies = xff/traverse), and verify the parsed result in the diagnostics panel below."
 msgstr ""
 
-#: includes/settings/SettingsPage.php:4215
+#: includes/settings/SettingsPage.php:4327
 msgid "Direct (default)"
 msgstr ""
 
-#: includes/settings/SettingsPage.php:4216
-#: includes/settings/SettingsPage.php:4782
+#: includes/settings/SettingsPage.php:4328
+#: includes/settings/SettingsPage.php:4894
 msgid "XFF trust chain (rightmost only)"
 msgstr ""
 
-#: includes/settings/SettingsPage.php:4217
+#: includes/settings/SettingsPage.php:4329
 msgid "traverse chain walk (multi-level self-hosted proxies)"
 msgstr ""
 
-#: includes/settings/SettingsPage.php:4218
-#: includes/settings/SettingsPage.php:4783
+#: includes/settings/SettingsPage.php:4330
+#: includes/settings/SettingsPage.php:4895
 msgid "custom_header"
 msgstr ""
 
-#: includes/settings/SettingsPage.php:4222
+#: includes/settings/SettingsPage.php:4334
 msgid "Real IP source"
 msgstr ""
 
-#: includes/settings/SettingsPage.php:4223
+#: includes/settings/SettingsPage.php:4335
 msgid "This decides “where a visitor's real IP is read from” — captcha verification, login counting, IP reputation, and reporting all follow it. Confirm the diagnostics panel below parses correctly before configuring further."
 msgstr ""
 
-#: includes/settings/SettingsPage.php:4228
+#: includes/settings/SettingsPage.php:4340
 msgid "Please check whether the current IP matches your actual egress address; if not, expand the configuration."
 msgstr ""
 
-#: includes/settings/SettingsPage.php:4237
+#: includes/settings/SettingsPage.php:4349
 msgid "Advanced (real-IP method / custom header / trusted ranges / allowlist)"
 msgstr ""
 
-#: includes/settings/SettingsPage.php:4242
+#: includes/settings/SettingsPage.php:4354
 msgid "Real-IP retrieval method"
 msgstr ""
 
-#: includes/settings/SettingsPage.php:4250
+#: includes/settings/SettingsPage.php:4362
 msgid "Matching topologies: site directly exposed → direct; behind Cloudflare or another CDN → custom_header (set the header name to CF-Connecting-IP); multi-level self-hosted reverse proxy → traverse, with the proxy egress filled into trusted ranges."
 msgstr ""
 
-#: includes/settings/SettingsPage.php:4251
+#: includes/settings/SettingsPage.php:4363
 msgid "traverse = REMOTE_ADDR must hit a trusted range, then walk the XFF right-to-left skipping trusted proxies and take the first untrusted IP — not the default: on deployments that can reach the origin directly, walking backwards would trust a forged chain."
 msgstr ""
 
-#: includes/settings/SettingsPage.php:4252
+#: includes/settings/SettingsPage.php:4364
 msgid "When REMOTE_ADDR is outside the trusted ranges, forwarding headers are ignored outright (anti-forgery invariant)."
 msgstr ""
 
-#: includes/settings/SettingsPage.php:4258
+#: includes/settings/SettingsPage.php:4370
 msgid "Custom header name"
 msgstr ""
 
-#: includes/settings/SettingsPage.php:4263
+#: includes/settings/SettingsPage.php:4375
 msgid "Takes effect when the real-IP method = custom header (a single-value IP header — Cloudflare's CF-Connecting-IP is the authoritative override header with the smallest forgery surface)."
 msgstr ""
 
-#: includes/settings/SettingsPage.php:4267
+#: includes/settings/SettingsPage.php:4379
 msgid "Trusted ranges"
 msgstr ""
 
 #. translators: 1: 快照核对日期 2: 网段条数
-#: includes/settings/SettingsPage.php:4276
+#: includes/settings/SettingsPage.php:4388
 #, php-format
 msgid "Use the official Cloudflare ranges (%1$s verified, %2$d entries for v4 + v6)"
 msgstr ""
 
-#: includes/settings/SettingsPage.php:4282
+#: includes/settings/SettingsPage.php:4394
 msgid "EdgeOne publishes no official static range list (api.edgeone.ai/ips is dynamic with 3–6 month rotation — shipping an empty preset would mean silent no-protection), so no preset is offered; sites behind EdgeOne should hand-enter the origin ranges published in the official docs below."
 msgstr ""
 
-#: includes/settings/SettingsPage.php:4283
+#: includes/settings/SettingsPage.php:4395
 msgid "Custom trusted ranges"
 msgstr ""
 
-#: includes/settings/SettingsPage.php:4286
+#: includes/settings/SettingsPage.php:4398
 msgid "One CIDR per line (or a bare IP, v4/v6) — usually the egress ranges of your reverse proxy / load balancer."
 msgstr ""
 
-#: includes/settings/SettingsPage.php:4292
+#: includes/settings/SettingsPage.php:4404
 msgid "Allowlist (reputation exemption)"
 msgstr ""
 
-#: includes/settings/SettingsPage.php:4296
+#: includes/settings/SettingsPage.php:4408
 msgid "One IP or CIDR per line (v4/v6) — matches are never reputation-checked and never reported (exempt on both the verdict and reporting channels, zero outbound calls)."
 msgstr ""
 
-#: includes/settings/SettingsPage.php:4297
+#: includes/settings/SettingsPage.php:4409
 msgid "Versus “trusted ranges”: trusted ranges govern the parsing trust chain (whose forwarded headers to believe), while the allowlist governs reputation exemption (who is never checked) — neither substitutes for the other."
 msgstr ""
 
-#: includes/settings/SettingsPage.php:4298
+#: includes/settings/SettingsPage.php:4410
 msgid "False-positive guard: add IPs that reputation databases misjudge, such as search-engine crawlers or office egress addresses — those visitors pass straight through without a forced captcha."
 msgstr ""
 
 #. translators: 1: 非法行数 2: 逗号连接的非法行原文
-#: includes/settings/SettingsPage.php:4305
+#: includes/settings/SettingsPage.php:4417
 #, php-format
 msgid "The allowlist has %1$d invalid lines (ignored on save, no effect): %2$s"
 msgstr ""
 
-#: includes/settings/SettingsPage.php:4313
+#: includes/settings/SettingsPage.php:4425
 msgid "Validate allowlist format"
 msgstr ""
 
-#: includes/settings/SettingsPage.php:4320
+#: includes/settings/SettingsPage.php:4432
 msgid "Validate range format"
 msgstr ""
 
-#: includes/settings/SettingsPage.php:4323
+#: includes/settings/SettingsPage.php:4435
 msgid "Validation is a front-end pre-check; invalid lines are skipped by the parsing layer on save and flagged under “Custom range invalid lines” in the diagnostics panel above (calibration tool: tools/api-smoke/refresh-presets.php)."
 msgstr ""
 
-#: includes/settings/SettingsPage.php:4351
+#: includes/settings/SettingsPage.php:4463
 msgid "Quota exhausted (paused for today — auto-resumes tomorrow)"
 msgstr ""
 
-#: includes/settings/SettingsPage.php:4352
+#: includes/settings/SettingsPage.php:4464
 msgid "Configuration problem (key rejected — paused for today; re-saving the key and getting a green “Test credentials” clears it)"
 msgstr ""
 
-#: includes/settings/SettingsPage.php:4353
+#: includes/settings/SettingsPage.php:4465
 #: includes/stats/InterceptDigest.php:542
 #: includes/stats/Labels.php:410
 msgid "Normal"
 msgstr ""
 
-#: includes/settings/SettingsPage.php:4356
+#: includes/settings/SettingsPage.php:4468
 msgid "IP reputation lookup"
 msgstr ""
 
-#: includes/settings/SettingsPage.php:4357
+#: includes/settings/SettingsPage.php:4469
 msgid "When enabled, before comment and login verdicts the visitor's IP reputation score is looked up at AbuseIPDB — malicious IPs must pass human verification before going through."
 msgstr ""
 
-#: includes/settings/SettingsPage.php:4364
+#: includes/settings/SettingsPage.php:4476
 msgid "Today's lookup quota is exhausted — human verification is temporarily enforced for all visitors today and auto-resumes tomorrow."
 msgstr ""
 
-#: includes/settings/SettingsPage.php:4365
+#: includes/settings/SettingsPage.php:4477
 msgid "Soft-cap protection: once the day's lookup count reaches the soft cap, no more outbound calls and everything is treated strictly as “fail” — the last slice of quota is reserved as a buffer so the reputation layer never goes silent on attackers."
 msgstr ""
 
-#: includes/settings/SettingsPage.php:4372
+#: includes/settings/SettingsPage.php:4484
 msgid "Enable"
 msgstr ""
 
-#: includes/settings/SettingsPage.php:4377
+#: includes/settings/SettingsPage.php:4489
 msgid "Enable IP reputation lookup (strengthens both the comment and login gates — the Tab 2 linked switch is on by default)"
 msgstr ""
 
-#: includes/settings/SettingsPage.php:4379
+#: includes/settings/SettingsPage.php:4491
 msgid "When disabled the trust chain skips it, leaving waiver eligibility and login counts untouched; when enabled, any misconfiguration / timeout / error / over-threshold is judged strictly (treated as a fail — a captcha is shown)."
 msgstr ""
 
-#: includes/settings/SettingsPage.php:4383
+#: includes/settings/SettingsPage.php:4495
 #: includes/stats/Labels.php:93
 msgid "Provider"
 msgstr ""
 
-#: includes/settings/SettingsPage.php:4388
+#: includes/settings/SettingsPage.php:4500
 msgid "IP reputation providers currently available (more vendors in later milestones)."
 msgstr ""
 
-#: includes/settings/SettingsPage.php:4396
+#: includes/settings/SettingsPage.php:4508
 msgid "AbuseIPDB free tier: 1,000 lookups/day (agreed baseline). Register at abuseipdb.com. Server-side only; stored values are not echoed back. Defaults: soft cap 900 / daily quota 950 (a 5% buffer each)."
 msgstr ""
 
-#: includes/settings/SettingsPage.php:4397
+#: includes/settings/SettingsPage.php:4509
 msgid "Get an API Key"
 msgstr ""
 
-#: includes/settings/SettingsPage.php:4402
+#: includes/settings/SettingsPage.php:4514
 msgid "Health status"
 msgstr ""
 
 #. translators: 1: 停转态/正常 2: 装配态标签（未启用/已启用（AbuseIPDB））
-#: includes/settings/SettingsPage.php:4414
+#: includes/settings/SettingsPage.php:4526
 #, php-format
 msgid "%1$s · %2$s"
 msgstr ""
 
-#: includes/settings/SettingsPage.php:4430
+#: includes/settings/SettingsPage.php:4542
 msgid "Advanced (thresholds / soft cap / daily quota / cache / timeout)"
 msgstr ""
 
-#: includes/settings/SettingsPage.php:4435
+#: includes/settings/SettingsPage.php:4547
 msgid "Malicious threshold"
 msgstr ""
 
-#: includes/settings/SettingsPage.php:4441
+#: includes/settings/SettingsPage.php:4553
 msgid "Scores ≥ this value count as malicious (default 85) — such visitors must pass human verification. AbuseIPDB scores aggregate multiple reporters; a single report does not blacklist an IP."
 msgstr ""
 
-#: includes/settings/SettingsPage.php:4445
+#: includes/settings/SettingsPage.php:4557
 msgid "Suspected threshold"
 msgstr ""
 
-#: includes/settings/SettingsPage.php:4451
+#: includes/settings/SettingsPage.php:4563
 msgid "Scores ≥ this value count as suspected (default 60) — the same “fail” band as the malicious threshold, forcing a captcha; the two bands differ only in how events are recorded."
 msgstr ""
 
-#: includes/settings/SettingsPage.php:4455
+#: includes/settings/SettingsPage.php:4567
 msgid "Soft cap"
 msgstr ""
 
-#: includes/settings/SettingsPage.php:4460
+#: includes/settings/SettingsPage.php:4572
 msgid "calls/day (default 900; 0 = unlimited) — once reached, no more outbound calls and everything is treated strictly as “fail” (better strict than silently waved through). The free tier's 1,000/day (agreed baseline) keeps a 5% buffer."
 msgstr ""
 
-#: includes/settings/SettingsPage.php:4469
+#: includes/settings/SettingsPage.php:4581
 msgid "calls/day (default 950) — a 5% buffer under the free tier's 1,000/day (agreed baseline); once reached, paused for the day (triggered by 429, self-heals the next day)."
 msgstr ""
 
-#: includes/settings/SettingsPage.php:4473
+#: includes/settings/SettingsPage.php:4585
 msgid "Clean IP cache"
 msgstr ""
 
-#: includes/settings/SettingsPage.php:4478
+#: includes/settings/SettingsPage.php:4590
 msgid "minutes (default 1440 = 24h) — how long IPs judged “pass” stay cached, saving quota."
 msgstr ""
 
-#: includes/settings/SettingsPage.php:4482
+#: includes/settings/SettingsPage.php:4594
 msgid "Suspicious IP cache"
 msgstr ""
 
-#: includes/settings/SettingsPage.php:4487
+#: includes/settings/SettingsPage.php:4599
 msgid "minutes (default 60 = 1h) — short cache for “suspected/malicious” verdicts, so a malicious IP can be re-checked and downgraded."
 msgstr ""
 
-#: includes/settings/SettingsPage.php:4491
+#: includes/settings/SettingsPage.php:4603
 msgid "Lookup timeout"
 msgstr ""
 
-#: includes/settings/SettingsPage.php:4496
+#: includes/settings/SettingsPage.php:4608
 msgid "seconds (1–5, default 1) — a timeout is treated strictly as “fail” (captcha shown); this one key is shared by login / comment pre-check / submission."
 msgstr ""
 
-#: includes/settings/SettingsPage.php:4516
+#: includes/settings/SettingsPage.php:4628
 msgid "One minimal live lookup (reserved address 127.0.0.2, nearly zero quota): green = HTTP 200 with parseable JSON (credentials work — isPublic:false from the reserved address is still green; it is the credentials being tested, not the IP); red = 401/402 key rejected; yellow = API Key blank. The last test status and time are recorded."
 msgstr ""
 
-#: includes/settings/SettingsPage.php:4544
+#: includes/settings/SettingsPage.php:4656
 msgid "T1 · Captcha ticket verification failed"
 msgstr ""
 
-#: includes/settings/SettingsPage.php:4545
+#: includes/settings/SettingsPage.php:4657
 msgid "Someone submitted a forged or replayed captcha ticket — “report only with a ticket”: submissions without completed verification (no ticket) never trigger it. On by default."
 msgstr ""
 
-#: includes/settings/SettingsPage.php:4554
+#: includes/settings/SettingsPage.php:4666
 msgid "T2 · Cumulative cloud moderation rejections"
 msgstr ""
 
-#: includes/settings/SettingsPage.php:4555
+#: includes/settings/SettingsPage.php:4667
 msgid "The same IP judged “rejected” by cloud moderation N times within 24 hours (content-spammer pattern). Off by default."
 msgstr ""
 
-#: includes/settings/SettingsPage.php:4565
+#: includes/settings/SettingsPage.php:4677
 msgid "T3 · Login brute force (per-IP count saturation)"
 msgstr ""
 
-#: includes/settings/SettingsPage.php:4566
+#: includes/settings/SettingsPage.php:4678
 msgid "Login failures from one IP reach the existing threshold (10/IP — reusing the login gate's own counter, no separate threshold). Off by default."
 msgstr ""
 
-#: includes/settings/SettingsPage.php:4575
+#: includes/settings/SettingsPage.php:4687
 msgid "T4 · Cumulative local rule blocks"
 msgstr ""
 
-#: includes/settings/SettingsPage.php:4576
+#: includes/settings/SettingsPage.php:4688
 msgid "The same IP blocked by the four local rule gates (length / no-Chinese / banned words) N times within 24 hours (both pre-check and submission count). Off by default."
 msgstr ""
 
-#: includes/settings/SettingsPage.php:4588
+#: includes/settings/SettingsPage.php:4700
 msgid "Malicious activity reporting"
 msgstr ""
 
-#: includes/settings/SettingsPage.php:4589
+#: includes/settings/SettingsPage.php:4701
 msgid "Optional capability: report confirmed malicious activity to the AbuseIPDB community reputation database, helping sites worldwide recognize these IPs. All off by default."
 msgstr ""
 
-#: includes/settings/SettingsPage.php:4595
+#: includes/settings/SettingsPage.php:4707
 msgid "When enabled, visitor IPs are submitted to the overseas service AbuseIPDB."
 msgstr ""
 
-#: includes/settings/SettingsPage.php:4596
+#: includes/settings/SettingsPage.php:4708
 msgid "Report details are publicly visible on AbuseIPDB (no comment content); assess cross-border data compliance (PIPL) yourself."
 msgstr ""
 
-#: includes/settings/SettingsPage.php:4603
+#: includes/settings/SettingsPage.php:4715
 msgid "Enablement gate: real-IP self-check passed — reporting is ready to enable."
 msgstr ""
 
-#: includes/settings/SettingsPage.php:4606
+#: includes/settings/SettingsPage.php:4718
 msgid "Reporting has been force-disabled: real-IP resolution is abnormal (NAT / reverse proxy both present)."
 msgstr ""
 
-#: includes/settings/SettingsPage.php:4607
+#: includes/settings/SettingsPage.php:4719
 msgid "The current request comes from a private network / cannot be determined — reporting a shared egress IP would pollute the database; it auto-recovers once a trusted reverse proxy is configured in Section 1 and saved (this gate has no switch; better to under-report)."
 msgstr ""
 
-#: includes/settings/SettingsPage.php:4613
+#: includes/settings/SettingsPage.php:4725
 msgid "Reporting master switch"
 msgstr ""
 
-#: includes/settings/SettingsPage.php:4618
+#: includes/settings/SettingsPage.php:4730
 msgid "Enable malicious activity reporting (sent only when one of the trigger surfaces in Advanced fires)"
 msgstr ""
 
-#: includes/settings/SettingsPage.php:4620
+#: includes/settings/SettingsPage.php:4732
 msgid "Independent of the “IP reputation lookup” switch above — reports only, no lookups; silent send failures never affect blocking."
 msgstr ""
 
-#: includes/settings/SettingsPage.php:4630
+#: includes/settings/SettingsPage.php:4742
 msgid "Advanced (trigger surfaces T1–T4 / notes / rate-limit parameters)"
 msgstr ""
 
-#: includes/settings/SettingsPage.php:4641
+#: includes/settings/SettingsPage.php:4753
 msgid "Enable this trigger surface"
 msgstr ""
 
-#: includes/settings/SettingsPage.php:4646
+#: includes/settings/SettingsPage.php:4758
 msgid "Threshold N (24h window cumulative)"
 msgstr ""
 
-#: includes/settings/SettingsPage.php:4653
+#: includes/settings/SettingsPage.php:4765
 msgid "Report category"
 msgstr ""
 
 #. translators: 1: 默认类目码 2: 默认类目名
-#: includes/settings/SettingsPage.php:4660
+#: includes/settings/SettingsPage.php:4772
 #, php-format
 msgid "Use the default (%1$d %2$s)"
 msgstr ""
 
-#: includes/settings/SettingsPage.php:4672
+#: includes/settings/SettingsPage.php:4784
 msgid "Custom report note"
 msgstr ""
 
-#: includes/settings/SettingsPage.php:4681
+#: includes/settings/SettingsPage.php:4793
 msgid "Report note description (shared by T1–T4)"
 msgstr ""
 
-#: includes/settings/SettingsPage.php:4686
+#: includes/settings/SettingsPage.php:4798
 msgid "A blank note sends that trigger surface's default English phrase (already echoed in each input's placeholder). The [wink-wp-gatekeeper] prefix is added automatically on send (not removable), and over-length notes are truncated (255 characters)."
 msgstr ""
 
-#: includes/settings/SettingsPage.php:4687
+#: includes/settings/SettingsPage.php:4799
 msgid "Do not enter sensitive site information or personal data — AbuseIPDB report details are publicly visible (visitor IPs are submitted to an overseas service; assess cross-border PIPL compliance yourself)."
 msgstr ""
 
-#: includes/settings/SettingsPage.php:4690
+#: includes/settings/SettingsPage.php:4802
 msgid "Placeholders supported: {event_no} (block event number), {category} (the AbuseIPDB category code for this report), {gate} (trigger surface T1/T2/T3/T4). Usage example:"
 msgstr ""
 
-#: includes/settings/SettingsPage.php:4695
+#: includes/settings/SettingsPage.php:4807
 msgid "The official full category table for the dropdown is at "
 msgstr ""
 
-#: includes/settings/SettingsPage.php:4697
+#: includes/settings/SettingsPage.php:4809
 msgid "(AbuseIPDB official categories 1–23; the same table is built into the dropdown)."
 msgstr ""
 
-#: includes/settings/SettingsPage.php:4702
+#: includes/settings/SettingsPage.php:4814
 msgid "Rate-limit parameters (read-only)"
 msgstr ""
 
 #. translators: 1: 冷却分钟 2: 每小时次数 3: 每日上限
-#: includes/settings/SettingsPage.php:4708
+#: includes/settings/SettingsPage.php:4820
 #, php-format
 msgid "Per-IP cooldown %1$d minutes · global rate limit %2$d/hour · daily ceiling %3$d/day (a separate reporting pool that does not eat lookup quota)."
 msgstr ""
 
-#: includes/settings/SettingsPage.php:4714
+#: includes/settings/SettingsPage.php:4826
 msgid "Repeated triggers inside the cooldown window are not re-reported; more than 20 triggers within 10 minutes raises a notice on the overview page (someone may be flooding with forged tickets)."
 msgstr ""
 
-#: includes/settings/SettingsPage.php:4736
+#: includes/settings/SettingsPage.php:4848
 msgid "Three possible verdicts (plain words)"
 msgstr ""
 
-#: includes/settings/SettingsPage.php:4738
+#: includes/settings/SettingsPage.php:4850
 msgid "Skip: IP reputation is disabled, or the lookup happens to be unavailable right now (backoff / paused / private network) — no say in the verdict, verification proceeds as usual, and “old friend” waiver eligibility is unaffected."
 msgstr ""
 
-#: includes/settings/SettingsPage.php:4739
+#: includes/settings/SettingsPage.php:4851
 msgid "Pass: good reputation — through as usual, invisible to the visitor."
 msgstr ""
 
-#: includes/settings/SettingsPage.php:4740
+#: includes/settings/SettingsPage.php:4852
 msgid "Fail: malicious / suspected IP, or misconfiguration, timeout, error, over-threshold — always strict: the visitor must pass human verification first."
 msgstr ""
 
-#: includes/settings/SettingsPage.php:4742
+#: includes/settings/SettingsPage.php:4854
 msgid "Tie-in with the trusted-visitor waiver: when IP reputation says “fail”, even an “old friend” (waiver channel) is asked for one captcha — a fresh verdict outranks the trust voucher, and passage resumes as usual afterwards."
 msgstr ""
 
-#: includes/settings/SettingsPage.php:4743
+#: includes/settings/SettingsPage.php:4855
 msgid "After the day's lookup quota is exhausted, the captcha is temporarily enforced for all visitors — it auto-resumes the next day; not a malfunction."
 msgstr ""
 
-#: includes/settings/SettingsPage.php:4768
+#: includes/settings/SettingsPage.php:4880
 msgid "Trusted"
 msgstr ""
 
-#: includes/settings/SettingsPage.php:4769
+#: includes/settings/SettingsPage.php:4881
 msgid "Public"
 msgstr ""
 
-#: includes/settings/SettingsPage.php:4770
+#: includes/settings/SettingsPage.php:4882
 msgid "Private"
 msgstr ""
 
-#: includes/settings/SettingsPage.php:4771
+#: includes/settings/SettingsPage.php:4883
 msgid "Invalid"
 msgstr ""
 
-#: includes/settings/SettingsPage.php:4774
+#: includes/settings/SettingsPage.php:4886
 msgid "Direct"
 msgstr ""
 
-#: includes/settings/SettingsPage.php:4775
+#: includes/settings/SettingsPage.php:4887
 msgid "XFF chain"
 msgstr ""
 
-#: includes/settings/SettingsPage.php:4776
+#: includes/settings/SettingsPage.php:4888
 msgid "Custom header"
 msgstr ""
 
-#: includes/settings/SettingsPage.php:4777
+#: includes/settings/SettingsPage.php:4889
 msgid "Unresolved (fallback)"
 msgstr ""
 
-#: includes/settings/SettingsPage.php:4778
+#: includes/settings/SettingsPage.php:4890
 msgid "Source untrusted · forwarding headers ignored"
 msgstr ""
 
-#: includes/settings/SettingsPage.php:4781
+#: includes/settings/SettingsPage.php:4893
 msgid "direct"
 msgstr ""
 
-#: includes/settings/SettingsPage.php:4784
+#: includes/settings/SettingsPage.php:4896
 msgid "traverse chain walk"
 msgstr ""
 
-#: includes/settings/SettingsPage.php:4788
+#: includes/settings/SettingsPage.php:4900
 msgid "IP detection diagnostics panel"
 msgstr ""
 
-#: includes/settings/SettingsPage.php:4789
+#: includes/settings/SettingsPage.php:4901
 msgid "This panel shows the parsing of the current page request as it happened; the manual query below sends the entered IP to four providers (AbuseIPDB / StopForumSpam / ip.nc.gy / ip.sb) — results are shown for this request only, never stored, cached, or counted."
 msgstr ""
 
-#: includes/settings/SettingsPage.php:4791
+#: includes/settings/SettingsPage.php:4903
 msgid "Local parsing"
 msgstr ""
 
-#: includes/settings/SettingsPage.php:4794
+#: includes/settings/SettingsPage.php:4906
 msgid "REMOTE_ADDR"
 msgstr ""
 
-#: includes/settings/SettingsPage.php:4796
+#: includes/settings/SettingsPage.php:4908
 msgid "(missing)"
 msgstr ""
 
 #. translators: 1: 作用域标注 2: 受信命中说明
-#: includes/settings/SettingsPage.php:4801
+#: includes/settings/SettingsPage.php:4913
 #, php-format
 msgid "%1$s、%2$s"
 msgstr ""
 
-#: includes/settings/SettingsPage.php:4803
+#: includes/settings/SettingsPage.php:4915
 msgid "In a trusted range"
 msgstr ""
 
-#: includes/settings/SettingsPage.php:4803
+#: includes/settings/SettingsPage.php:4915
 msgid "Not in a trusted range"
 msgstr ""
 
-#: includes/settings/SettingsPage.php:4814
+#: includes/settings/SettingsPage.php:4926
 msgid "(absent in this request)"
 msgstr ""
 
-#: includes/settings/SettingsPage.php:4835
+#: includes/settings/SettingsPage.php:4947
 msgid "Currently in effect"
 msgstr ""
 
-#: includes/settings/SettingsPage.php:4840
+#: includes/settings/SettingsPage.php:4952
 msgid "Allowlist-exempt"
 msgstr ""
 
 #. translators: 1: 五态 ip_src 2: 获取模式
-#: includes/settings/SettingsPage.php:4846
+#: includes/settings/SettingsPage.php:4958
 #, php-format
 msgid "ip_src=%1$s · mode=%2$s"
 msgstr ""
 
 #. translators: %s: 配置的自定义头名
-#: includes/settings/SettingsPage.php:4862
+#: includes/settings/SettingsPage.php:4974
 #, php-format
 msgid "Configuration consistency: custom header “%s” is configured but absent in this request — please check your topology (same warning as Wordfence's “Configured but not valid”)."
 msgstr ""
 
 #. translators: 1: 网段名 2: 条数
-#: includes/settings/SettingsPage.php:4874
+#: includes/settings/SettingsPage.php:4986
 #, php-format
 msgid "%1$s (%2$d range)"
 msgid_plural "%1$s (%2$d ranges)"
@@ -4143,983 +4148,983 @@ msgstr[0] ""
 msgstr[1] ""
 
 #. translators: %s: 快照核对日期
-#: includes/settings/SettingsPage.php:4879
+#: includes/settings/SettingsPage.php:4991
 #, php-format
 msgid "Preset snapshot verified on: %s"
 msgstr ""
 
 #. translators: %s: 受信网段列表
-#: includes/settings/SettingsPage.php:4886
+#: includes/settings/SettingsPage.php:4998
 #, php-format
 msgid "Trusted ranges: %s"
 msgstr ""
 
-#: includes/settings/SettingsPage.php:4889
+#: includes/settings/SettingsPage.php:5001
 msgid "Trusted ranges: (no preset or custom ranges enabled — forwarded headers take no part in parsing)"
 msgstr ""
 
 #. translators: 1: 快照日期 2: 距今天数
-#: includes/settings/SettingsPage.php:4898
+#: includes/settings/SettingsPage.php:5010
 #, php-format
 msgid "The trusted-range snapshot is over 180 days old (last verified %1$s, %2$d days ago) — ranges may be stale; recalibrate (dev tool tools/api-smoke/refresh-presets.php pulls the latest official ranges for a manual diff-and-edit)."
 msgstr ""
 
 #. translators: %s: 非法行列表
-#: includes/settings/SettingsPage.php:4911
+#: includes/settings/SettingsPage.php:5023
 #, php-format
 msgid "Custom range invalid lines (skipped): %s"
 msgstr ""
 
-#: includes/settings/SettingsPage.php:4918
+#: includes/settings/SettingsPage.php:5030
 msgid "Manual aggregate query"
 msgstr ""
 
-#: includes/settings/SettingsPage.php:4920
+#: includes/settings/SettingsPage.php:5032
 msgid "IP address to look up"
 msgstr ""
 
-#: includes/settings/SettingsPage.php:4921
+#: includes/settings/SettingsPage.php:5033
 msgid "8.8.8.8 or 2001:db8::1"
 msgstr ""
 
-#: includes/settings/SettingsPage.php:4922
+#: includes/settings/SettingsPage.php:5034
 msgid "Sources to query"
 msgstr ""
 
-#: includes/settings/SettingsPage.php:4927
+#: includes/settings/SettingsPage.php:5039
 msgid "Threat group: AbuseIPDB (score / usage / ISP / Tor) · StopForumSpam (blacklist hits / frequency) · ip.nc.gy (proxy / VPN / Tor / hosting / CDN / anonymity — six flags); geo group: ip.sb (location / ISP / ASN). 3-second timeout per source; a failing source fails only its own card while the rest still report."
 msgstr ""
 
-#: includes/settings/SettingsPage.php:4955
+#: includes/settings/SettingsPage.php:5067
 msgid "Invalid IP format."
 msgstr ""
 
-#: includes/settings/SettingsPage.php:4973
+#: includes/settings/SettingsPage.php:5085
 msgid "No API Key configured (Tab 4, section 2)"
 msgstr ""
 
-#: includes/settings/SettingsPage.php:5068
-#: includes/settings/SettingsPage.php:5082
+#: includes/settings/SettingsPage.php:5180
+#: includes/settings/SettingsPage.php:5194
 msgid "Sample rule"
 msgstr ""
 
-#: includes/settings/SettingsPage.php:5378
+#: includes/settings/SettingsPage.php:5490
 msgid "URL check (enhancement layer — with it off, comment protection is unchanged, zero behavior difference)"
 msgstr ""
 
-#: includes/settings/SettingsPage.php:5382
+#: includes/settings/SettingsPage.php:5494
 msgid "Enable the URL check"
 msgstr ""
 
-#: includes/settings/SettingsPage.php:5387
+#: includes/settings/SettingsPage.php:5499
 msgid "The website a commenter fills in is first opened for a look, then the AI judges whether the site is problematic (gambling / scams / phishing, etc.)"
 msgstr ""
 
-#: includes/settings/SettingsPage.php:5389
+#: includes/settings/SettingsPage.php:5501
 msgid "Only tightens: a clean URL never approves a comment by itself."
 msgstr ""
 
-#: includes/settings/SettingsPage.php:5393
+#: includes/settings/SettingsPage.php:5505
 msgid "Handling level"
 msgstr ""
 
-#: includes/settings/SettingsPage.php:5396
+#: includes/settings/SettingsPage.php:5508
 msgid "Conservative (default) — violations are not auto-spammed, only reported and flagged; unclear URLs go to pending review for your call"
 msgstr ""
 
-#: includes/settings/SettingsPage.php:5397
+#: includes/settings/SettingsPage.php:5509
 msgid "Balanced (recommended) — clear-cut violations are auto-spammed (one-click undo), the rest go to pending review"
 msgstr ""
 
-#: includes/settings/SettingsPage.php:5398
+#: includes/settings/SettingsPage.php:5510
 msgid "Aggressive — even not-so-sure cases are auto-spammed, unclear ones go to pending review; for emergencies during spam floods, switch back afterwards"
 msgstr ""
 
-#: includes/settings/SettingsPage.php:5400
+#: includes/settings/SettingsPage.php:5512
 msgid "The “clear-cut evidence” bar is system-controlled with no UI knob — it only tightens."
 msgstr ""
 
-#: includes/settings/SettingsPage.php:5411
+#: includes/settings/SettingsPage.php:5523
 msgid "Advanced (collapsed by default)"
 msgstr ""
 
-#: includes/settings/SettingsPage.php:5419
+#: includes/settings/SettingsPage.php:5531
 msgid "Search before checking"
 msgstr ""
 
-#: includes/settings/SettingsPage.php:5424
+#: includes/settings/SettingsPage.php:5536
 msgid "When a page will not open, search results can still serve as clues, reducing “could not tell” cases (off by default)"
 msgstr ""
 
-#: includes/settings/SettingsPage.php:5426
+#: includes/settings/SettingsPage.php:5538
 msgid "Bocha API Key"
 msgstr ""
 
-#: includes/settings/SettingsPage.php:5428
+#: includes/settings/SettingsPage.php:5540
 msgid "Search source"
 msgstr ""
 
-#: includes/settings/SettingsPage.php:5430
+#: includes/settings/SettingsPage.php:5542
 msgid "Bocha web search (default — needs the Bocha key above; per-call billing, metered separately)"
 msgstr ""
 
-#: includes/settings/SettingsPage.php:5431
+#: includes/settings/SettingsPage.php:5543
 msgid "DeepSeek web search (uses the LLM provider's credentials above — billed per success)"
 msgstr ""
 
-#: includes/settings/SettingsPage.php:5434
+#: includes/settings/SettingsPage.php:5546
 msgid "Bocha requires an API Key from the Bocha open platform (bocha.cn; per-call billing, metered separately); DeepSeek follows the LLM provider's credentials above (no extra key, billed per success)."
 msgstr ""
 
-#: includes/settings/SettingsPage.php:5451
+#: includes/settings/SettingsPage.php:5563
 msgid "LLM provider"
 msgstr ""
 
-#: includes/settings/SettingsPage.php:5454
+#: includes/settings/SettingsPage.php:5566
 msgid "Follow cloud moderation (default — when cloud moderation is DeepSeek, verdicts use the same configuration)"
 msgstr ""
 
-#: includes/settings/SettingsPage.php:5455
+#: includes/settings/SettingsPage.php:5567
 msgid "Separate credentials (for the URL check)"
 msgstr ""
 
-#: includes/settings/SettingsPage.php:5457
+#: includes/settings/SettingsPage.php:5569
 msgid "Follow (default): when cloud moderation is DeepSeek, both verdicts and page fetching use DeepSeek (one set of credentials); with another driver, verdicts use its configuration and page fetching does not auto-enable (unconfigured — pick one manually under “Fetch provider” below). Separate: the URL check uses its own DeepSeek credentials (independent of comment cloud moderation; only needed for a different account/quota)."
 msgstr ""
 
-#: includes/settings/SettingsPage.php:5463
+#: includes/settings/SettingsPage.php:5575
 msgid "Separate-credentials API Key"
 msgstr ""
 
-#: includes/settings/SettingsPage.php:5465
+#: includes/settings/SettingsPage.php:5577
 msgid "URL check API Key"
 msgstr ""
 
-#: includes/settings/SettingsPage.php:5466
+#: includes/settings/SettingsPage.php:5578
 msgid "An API Key from the DeepSeek platform (may be a different account from Tab 3 cloud moderation)."
 msgstr ""
 
-#: includes/settings/SettingsPage.php:5470
+#: includes/settings/SettingsPage.php:5582
 msgid "Separate-credentials endpoint"
 msgstr ""
 
-#: includes/settings/SettingsPage.php:5475
+#: includes/settings/SettingsPage.php:5587
 msgid "Leave blank to use the official address (rarely needs changing)."
 msgstr ""
 
-#: includes/settings/SettingsPage.php:5479
+#: includes/settings/SettingsPage.php:5591
 msgid "Separate-credentials verdict model"
 msgstr ""
 
-#: includes/settings/SettingsPage.php:5487
+#: includes/settings/SettingsPage.php:5599
 msgid "Enter the model name manually (for OpenAI-compatible endpoints, one it supports)"
 msgstr ""
 
-#: includes/settings/SettingsPage.php:5488
+#: includes/settings/SettingsPage.php:5600
 msgid "The model name must match the endpoint; blank = Standard (deepseek-flash fallback — DeepSeek endpoints can stay blank)."
 msgstr ""
 
-#: includes/settings/SettingsPage.php:5492
+#: includes/settings/SettingsPage.php:5604
 msgid "Test separate credentials"
 msgstr ""
 
-#: includes/settings/SettingsPage.php:5507
+#: includes/settings/SettingsPage.php:5619
 msgid "Official address = balance probe (zero cost, shows the balance); other addresses = model-list probe (zero tokens). Green = credentials work; red = key rejected or unreachable. The last test status and time are recorded."
 msgstr ""
 
-#: includes/settings/SettingsPage.php:5520
+#: includes/settings/SettingsPage.php:5632
 msgid "Fetch provider"
 msgstr ""
 
-#: includes/settings/SettingsPage.php:5525
+#: includes/settings/SettingsPage.php:5637
 msgid "Follow cloud moderation (default — when cloud moderation is DeepSeek, fetching uses the same configuration; with another driver, fetching is unconfigured and direct fetching from this site does not auto-enable)"
 msgstr ""
 
-#: includes/settings/SettingsPage.php:5526
+#: includes/settings/SettingsPage.php:5638
 msgid "Open directly from this site (free)"
 msgstr ""
 
-#: includes/settings/SettingsPage.php:5527
+#: includes/settings/SettingsPage.php:5639
 msgid "DeepSeek page fetching (pay-per-use ¥5/1,000)"
 msgstr ""
 
-#: includes/settings/SettingsPage.php:5529
+#: includes/settings/SettingsPage.php:5641
 msgid "With DeepSeek fetching, your server no longer opens commenters' URLs itself — DeepSeek fetches the content instead (a much better success rate on blocked / anti-scraping sites, e.g. certain adult or heavily protected sites), billed per success. Direct opening is free but exposes your origin IP and often “cannot tell” on anti-scraping sites — it is never auto-enabled; select it here manually."
 msgstr ""
 
-#: includes/settings/SettingsPage.php:5535
-#: includes/settings/SettingsPage.php:5537
+#: includes/settings/SettingsPage.php:5647
+#: includes/settings/SettingsPage.php:5649
 msgid "DeepSeek key for fetching"
 msgstr ""
 
-#: includes/settings/SettingsPage.php:5538
+#: includes/settings/SettingsPage.php:5650
 msgid "Blank = use the “LLM provider” key above (usually leave it empty). Fill it in only to give page fetching its own DeepSeek account."
 msgstr ""
 
-#: includes/settings/SettingsPage.php:5544
+#: includes/settings/SettingsPage.php:5656
 msgid "Daily allowance"
 msgstr ""
 
-#: includes/settings/SettingsPage.php:5546
+#: includes/settings/SettingsPage.php:5658
 msgid "Batch lane"
 msgstr ""
 
-#: includes/settings/SettingsPage.php:5546
-#: includes/settings/SettingsPage.php:5965
+#: includes/settings/SettingsPage.php:5658
+#: includes/settings/SettingsPage.php:6077
 #: includes/stats/Labels.php:65
 msgid "times"
 msgstr ""
 
-#: includes/settings/SettingsPage.php:5547
+#: includes/settings/SettingsPage.php:5659
 msgid "New-comment lane"
 msgstr ""
 
-#: includes/settings/SettingsPage.php:5548
+#: includes/settings/SettingsPage.php:5660
 msgid "When the quota runs out: the batch lane stops first, new comments stay protected, and everything auto-resumes the next day."
 msgstr ""
 
-#: includes/settings/SettingsPage.php:5552
+#: includes/settings/SettingsPage.php:5664
 msgid "robots disallow rules"
 msgstr ""
 
-#: includes/settings/SettingsPage.php:5554
+#: includes/settings/SettingsPage.php:5666
 msgid "Honor the site's robots disallow rules (off by default — honoring them means more “could not tell” cases)"
 msgstr ""
 
-#: includes/settings/SettingsPage.php:5558
+#: includes/settings/SettingsPage.php:5670
 msgid "Check-record cache"
 msgstr ""
 
-#: includes/settings/SettingsPage.php:5561
+#: includes/settings/SettingsPage.php:5673
 msgid "Clear all URL check records? The next encounter with the same URL will be checked again (uses quota)."
 msgstr ""
 
-#: includes/settings/SettingsPage.php:5561
+#: includes/settings/SettingsPage.php:5673
 msgid "Clear the URL check record cache"
 msgstr ""
 
-#: includes/settings/SettingsPage.php:5578
+#: includes/settings/SettingsPage.php:5690
 msgid "Page fetching is unconfigured — direct fetching from this site is not auto-enabled because it exposes the origin IP; please "
 msgstr ""
 
-#: includes/settings/SettingsPage.php:5579
+#: includes/settings/SettingsPage.php:5691
 msgid "pick one manually under “Fetch provider” in the advanced section"
 msgstr ""
 
 #. translators: %d: consecutive failed page-fetch attempts
-#: includes/settings/SettingsPage.php:5598
+#: includes/settings/SettingsPage.php:5710
 #, php-format
 msgid "DeepSeek page fetching has failed %d times in a row — URL check verdicts may not work properly; check credentials, balance, and endpoint status."
 msgstr ""
 
-#: includes/settings/SettingsPage.php:5614
+#: includes/settings/SettingsPage.php:5726
 msgid "The URL check is enabled but the AI verdict (DeepSeek) is not configured yet — checks cannot reach a verdict."
 msgstr ""
 
-#: includes/settings/SettingsPage.php:5615
+#: includes/settings/SettingsPage.php:5727
 msgid "enter an API Key in the DeepSeek section above"
 msgstr ""
 
-#: includes/settings/SettingsPage.php:5616
+#: includes/settings/SettingsPage.php:5728
 msgid ", or "
 msgstr ""
 
-#: includes/settings/SettingsPage.php:5617
+#: includes/settings/SettingsPage.php:5729
 msgid "set up separate credentials for the URL check under “Advanced” below"
 msgstr ""
 
-#: includes/settings/SettingsPage.php:5631
+#: includes/settings/SettingsPage.php:5743
 msgid "Website-field collection is off — new comments carry no URL to check, so this feature auto-disables for new comments; existing URLs can still be handled via “Existing URL check” on the tools page."
 msgstr ""
 
-#: includes/settings/SettingsPage.php:5739
+#: includes/settings/SettingsPage.php:5851
 msgid "Global: contact email"
 msgstr ""
 
-#: includes/settings/SettingsPage.php:5742
+#: includes/settings/SettingsPage.php:5854
 msgid "Fills the “contact the site owner” spot in default copy such as captcha_failed / ip_malicious (the {contact_email} placeholder)."
 msgstr ""
 
-#: includes/settings/SettingsPage.php:5747
+#: includes/settings/SettingsPage.php:5859
 msgid "Block messages and page titles"
 msgstr ""
 
-#: includes/settings/SettingsPage.php:5751
+#: includes/settings/SettingsPage.php:5863
 msgid "Three tone rules: tease the behavior only / leave a way out / point to the next step."
 msgstr ""
 
-#: includes/settings/SettingsPage.php:5760
+#: includes/settings/SettingsPage.php:5872
 msgid "Advanced (block messages / page titles / placeholder reference)"
 msgstr ""
 
-#: includes/settings/SettingsPage.php:5766
+#: includes/settings/SettingsPage.php:5878
 msgid "The local length gate's actual verdict values (the current “Minimum length / Maximum length” settings on Tab 3)."
 msgstr ""
 
-#: includes/settings/SettingsPage.php:5768
+#: includes/settings/SettingsPage.php:5880
 msgid "The event number of this block — use it to look up details in the Tab 6 event stream."
 msgstr ""
 
-#: includes/settings/SettingsPage.php:5771
+#: includes/settings/SettingsPage.php:5883
 msgid "The human-readable name of the matched rule key (translated by the Labels map; unmapped keys display as-is; the actual keyword hit is visible to admins only in the event stream). Mapping examples:"
 msgstr ""
 
-#: includes/settings/SettingsPage.php:5773
+#: includes/settings/SettingsPage.php:5885
 msgid "remote_semantic → “Provider refused the request (check configuration or billing)” · banned_word → “Keyword blacklist hit”"
 msgstr ""
 
-#: includes/settings/SettingsPage.php:5776
+#: includes/settings/SettingsPage.php:5888
 msgid "When the block happened (site timezone)."
 msgstr ""
 
-#: includes/settings/SettingsPage.php:5778
+#: includes/settings/SettingsPage.php:5890
 msgid "The “contact email” value from above (if blank, the whole sentence with this placeholder is omitted)."
 msgstr ""
 
-#: includes/settings/SettingsPage.php:5780
+#: includes/settings/SettingsPage.php:5892
 msgid "Restore all copy to defaults? Unsaved changes will be lost."
 msgstr ""
 
-#: includes/settings/SettingsPage.php:5781
+#: includes/settings/SettingsPage.php:5893
 msgid "Restore default copy"
 msgstr ""
 
 #. translators: %s: 规则键
-#: includes/settings/SettingsPage.php:5792
+#: includes/settings/SettingsPage.php:5904
 #, php-format
 msgid "%s block message"
 msgstr ""
 
 #. translators: %s: 规则键
-#: includes/settings/SettingsPage.php:5796
+#: includes/settings/SettingsPage.php:5908
 #, php-format
 msgid "%s page title"
 msgstr ""
 
-#: includes/settings/SettingsPage.php:5812
+#: includes/settings/SettingsPage.php:5924
 msgid "Block page customization"
 msgstr ""
 
-#: includes/settings/SettingsPage.php:5816
+#: includes/settings/SettingsPage.php:5928
 msgid "Applies to the title and body of the branded full-page block page (shared by all scenarios). Blank = each scenario's default copy. Placeholders: {event_no} {rule} {time} {contact_email} — {rule} shows the rule key only."
 msgstr ""
 
-#: includes/settings/SettingsPage.php:5819
+#: includes/settings/SettingsPage.php:5931
 msgid "A permanent brand signature line “Wink WP Gatekeeper” at the end of the body — click “Preview” to see it in the live-render preview (landed in W3 batch B)."
 msgstr ""
 
-#: includes/settings/SettingsPage.php:5825
+#: includes/settings/SettingsPage.php:5937
 msgid "Preview"
 msgstr ""
 
-#: includes/settings/SettingsPage.php:5830
+#: includes/settings/SettingsPage.php:5942
 msgid "Block page title"
 msgstr ""
 
-#: includes/settings/SettingsPage.php:5838
+#: includes/settings/SettingsPage.php:5950
 msgid "Block page body"
 msgstr ""
 
-#: includes/settings/SettingsPage.php:5848
+#: includes/settings/SettingsPage.php:5960
 msgid "Cloud label mapping (read-only preview)"
 msgstr ""
 
-#: includes/settings/SettingsPage.php:5853
+#: includes/settings/SettingsPage.php:5965
 msgid "The block page's “matched rule” evidence line maps raw Label,Score from cloud drivers into human-readable form (provider name prefix + translated label + confidence). Unmapped labels display as-is."
 msgstr ""
 
-#: includes/settings/SettingsPage.php:5858
+#: includes/settings/SettingsPage.php:5970
 msgid "One shared table for all cloud drivers: each driver's reason is already normalized to Label,Score form, so one table serves Tencent TMS / Aliyun Green / Baidu alike — no per-driver tables needed."
 msgstr ""
 
-#: includes/settings/SettingsPage.php:5880
+#: includes/settings/SettingsPage.php:5992
 msgid "Length gate: comment too short"
 msgstr ""
 
-#: includes/settings/SettingsPage.php:5881
+#: includes/settings/SettingsPage.php:5993
 msgid "Length gate: comment too long"
 msgstr ""
 
-#: includes/settings/SettingsPage.php:5882
+#: includes/settings/SettingsPage.php:5994
 msgid "Chinese gate: no Chinese present"
 msgstr ""
 
-#: includes/settings/SettingsPage.php:5883
+#: includes/settings/SettingsPage.php:5995
 msgid "Keyword / regex match"
 msgstr ""
 
-#: includes/settings/SettingsPage.php:5884
+#: includes/settings/SettingsPage.php:5996
 msgid "Captcha verification failed"
 msgstr ""
 
-#: includes/settings/SettingsPage.php:5885
+#: includes/settings/SettingsPage.php:5997
 msgid "Submitted without completing verification"
 msgstr ""
 
-#: includes/settings/SettingsPage.php:5886
+#: includes/settings/SettingsPage.php:5998
 msgid "Blocked by malicious IP score"
 msgstr ""
 
-#: includes/settings/SettingsPage.php:5887
+#: includes/settings/SettingsPage.php:5999
 msgid "Cloud moderation failure, sent to pending review"
 msgstr ""
 
-#: includes/settings/SettingsPage.php:5952
+#: includes/settings/SettingsPage.php:6064
 msgid "Today at a glance"
 msgstr ""
 
 #. translators: 1: 今日拦下, 2: 转人工复核, 3: 出错
-#: includes/settings/SettingsPage.php:5958
+#: includes/settings/SettingsPage.php:6070
 #, php-format
 msgid "%1$d blocked today · %2$d to manual review · %3$d errors"
 msgstr ""
 
-#: includes/settings/SettingsPage.php:5967
+#: includes/settings/SettingsPage.php:6079
 msgid "Counting disabled"
 msgstr ""
 
-#: includes/settings/SettingsPage.php:5967
+#: includes/settings/SettingsPage.php:6079
 msgid "— blocks during statistics-off periods are not counted, while the event table still records them (this page is authoritative for block details)."
 msgstr ""
 
 #. translators: 1: 留档条数, 2: 阈值
-#: includes/settings/SettingsPage.php:5977
+#: includes/settings/SettingsPage.php:6089
 #, php-format
 msgid "This plugin's block archive holds %1$s entries (threshold %2$s) — WP's native spam cleanup (30 days by default) handles it automatically, or clear it manually under the Spam category; archiving can also be disabled in settings."
 msgstr ""
 
-#: includes/settings/SettingsPage.php:5982
-#: includes/settings/SettingsPage.php:6746
+#: includes/settings/SettingsPage.php:6094
+#: includes/settings/SettingsPage.php:6858
 msgid "View the Spam category"
 msgstr ""
 
-#: includes/settings/SettingsPage.php:6008
+#: includes/settings/SettingsPage.php:6120
 #: includes/stats/Labels.php:313
 msgid "Comment protection"
 msgstr ""
 
-#: includes/settings/SettingsPage.php:6010
-#: includes/settings/SettingsPage.php:6178
+#: includes/settings/SettingsPage.php:6122
+#: includes/settings/SettingsPage.php:6290
 msgid "Today's overview"
 msgstr ""
 
 #. translators: 1: 拦下, 2: 转人工复核, 3: 出错
-#: includes/settings/SettingsPage.php:6015
+#: includes/settings/SettingsPage.php:6127
 #, php-format
 msgid "%1$d blocked · %2$d to manual review · %3$d errors"
 msgstr ""
 
 #. translators: %s: 累计行（含窗口标注）
-#: includes/settings/SettingsPage.php:6026
+#: includes/settings/SettingsPage.php:6138
 #, php-format
 msgid "“To manual review” means it sits in the pending queue awaiting you. %s"
 msgstr ""
 
-#: includes/settings/SettingsPage.php:6027
+#: includes/settings/SettingsPage.php:6139
 #: includes/stats/Labels.php:65
 msgid "comments"
 msgstr ""
 
 #. translators: %d: IP 风控强制验证码次数
-#: includes/settings/SettingsPage.php:6031
+#: includes/settings/SettingsPage.php:6143
 #, php-format
 msgid "%d IP-reputation-enforced captchas (counted separately — not included in the manual-review figures above)."
 msgstr ""
 
 #. translators: 1: URLs checked today, 2: auto-marked as spam, 3: awaiting your review
-#: includes/settings/SettingsPage.php:6042
+#: includes/settings/SettingsPage.php:6154
 #, php-format
 msgid "URL check: %1$d checked today · %2$d auto-spammed · %3$d awaiting your review (checked = the URL was opened and looked at; auto-spam is undoable)"
 msgstr ""
 
 #. translators: %d: 今日 DeepSeek 搜索成功次数
-#: includes/settings/SettingsPage.php:6060
+#: includes/settings/SettingsPage.php:6172
 #, php-format
 msgid "URL check search (DeepSeek): %1$d today (billed per success; search clues for pages that will not open)"
 msgstr ""
 
 #. translators: %d: 今日 DeepSeek 网页抓取成功次数
-#: includes/settings/SettingsPage.php:6075
+#: includes/settings/SettingsPage.php:6187
 #, php-format
 msgid "Page fetching (DeepSeek opens pages for you): %1$d today (billed per success — with “DeepSeek page fetching” selected, the third party opened and viewed the page)"
 msgstr ""
 
-#: includes/settings/SettingsPage.php:6081
+#: includes/settings/SettingsPage.php:6193
 msgid "Who blocked it (in chain order)"
 msgstr ""
 
-#: includes/settings/SettingsPage.php:6083
+#: includes/settings/SettingsPage.php:6195
 msgid "— length / keyword / Chinese checks, costs nothing"
 msgstr ""
 
-#: includes/settings/SettingsPage.php:6088
+#: includes/settings/SettingsPage.php:6200
 msgid "Human verification line (third party, pay-per-use)"
 msgstr ""
 
-#: includes/settings/SettingsPage.php:6093
+#: includes/settings/SettingsPage.php:6205
 msgid "Cloud moderation line (third party, pay-per-use)"
 msgstr ""
 
-#: includes/settings/SettingsPage.php:6099
+#: includes/settings/SettingsPage.php:6211
 msgid "IP reputation line (third party, pay-per-use)"
 msgstr ""
 
-#: includes/settings/SettingsPage.php:6103
+#: includes/settings/SettingsPage.php:6215
 msgid "Passed = derived figure (today's actions − blocked − manual review − errors)."
 msgstr ""
 
-#: includes/settings/SettingsPage.php:6117
+#: includes/settings/SettingsPage.php:6229
 msgid "Post-publish review line (URL check)"
 msgstr ""
 
-#: includes/settings/SettingsPage.php:6119
+#: includes/settings/SettingsPage.php:6231
 msgid "URL check (review handling)"
 msgstr ""
 
-#: includes/settings/SettingsPage.php:6119
+#: includes/settings/SettingsPage.php:6231
 msgid "— URLs are re-checked after the comment is published; both violations and unclear ones are held for your review"
 msgstr ""
 
 #. translators: 1: spam 2: hold
-#: includes/settings/SettingsPage.php:6123
+#: includes/settings/SettingsPage.php:6235
 #, php-format
 msgid "%1$d sent to Spam today · %2$d to pending review"
 msgstr ""
 
-#: includes/settings/SettingsPage.php:6131
+#: includes/settings/SettingsPage.php:6243
 msgid "Recently blocked comments (last 10)"
 msgstr ""
 
 #. translators: 1: total 2: spam 3: hold
-#: includes/settings/SettingsPage.php:6140
+#: includes/settings/SettingsPage.php:6252
 #, php-format
 msgid "URL check handled %1$d today (Spam %2$d · pending %3$d)"
 msgstr ""
 
-#: includes/settings/SettingsPage.php:6145
+#: includes/settings/SettingsPage.php:6257
 msgid "→ View details"
 msgstr ""
 
-#: includes/settings/SettingsPage.php:6176
+#: includes/settings/SettingsPage.php:6288
 msgid "Login protection (three gates: login / registration / password recovery)"
 msgstr ""
 
 #. translators: 1: 拦下, 2: 验证放行, 3: 密码输错, 4: 窗口分钟
-#: includes/settings/SettingsPage.php:6183
+#: includes/settings/SettingsPage.php:6295
 #, php-format
 msgid "%1$d blocked today · %2$d passed via verification · %3$d wrong passwords (same account within %4$d minutes)"
 msgstr ""
 
 #. translators: 1: 累计拦下, 2: 累计密码输错
-#: includes/settings/SettingsPage.php:6191
+#: includes/settings/SettingsPage.php:6303
 #, php-format
 msgid "%1$d blocked cumulatively · %2$d wrong passwords"
 msgstr ""
 
-#: includes/settings/SettingsPage.php:6193
+#: includes/settings/SettingsPage.php:6305
 msgid "Breakdown by gate"
 msgstr ""
 
-#: includes/settings/SettingsPage.php:6198
+#: includes/settings/SettingsPage.php:6310
 #: includes/stats/InterceptDigest.php:651
 msgid "Blocked today"
 msgstr ""
 
-#: includes/settings/SettingsPage.php:6199
+#: includes/settings/SettingsPage.php:6311
 #: includes/stats/Labels.php:340
 msgid "Blocked cumulatively"
 msgstr ""
 
-#: includes/settings/SettingsPage.php:6200
+#: includes/settings/SettingsPage.php:6312
 msgid "Notes"
 msgstr ""
 
-#: includes/settings/SettingsPage.php:6215
+#: includes/settings/SettingsPage.php:6327
 msgid "Who blocked it (by provider)"
 msgstr ""
 
-#: includes/settings/SettingsPage.php:6220
+#: includes/settings/SettingsPage.php:6332
 msgid "Recently blocked login attempts (last 10)"
 msgstr ""
 
-#: includes/settings/SettingsPage.php:6240
+#: includes/settings/SettingsPage.php:6352
 msgid "Only characteristics and outcomes are shown, never accounts or IPs; outcome = stopped-by-captcha / stopped-without-captcha (passes never enter this table); why blocked = trigger attribution (too many consecutive failures for one account, etc.) or the captcha result."
 msgstr ""
 
-#: includes/settings/SettingsPage.php:6242
+#: includes/settings/SettingsPage.php:6354
 msgid "No login attempts blocked recently — that is a good state."
 msgstr ""
 
-#: includes/settings/SettingsPage.php:6252
+#: includes/settings/SettingsPage.php:6364
 #: includes/stats/Labels.php:107
 msgid "Result"
 msgstr ""
 
-#: includes/settings/SettingsPage.php:6253
+#: includes/settings/SettingsPage.php:6365
 msgid "Gate"
 msgstr ""
 
-#: includes/settings/SettingsPage.php:6254
+#: includes/settings/SettingsPage.php:6366
 msgid "Why blocked"
 msgstr ""
 
-#: includes/settings/SettingsPage.php:6314
+#: includes/settings/SettingsPage.php:6426
 msgid "Error history (things that went wrong with third-party providers)"
 msgstr ""
 
-#: includes/settings/SettingsPage.php:6316
+#: includes/settings/SettingsPage.php:6428
 msgid "Errors today"
 msgstr ""
 
 #. translators: %d: 今日出错次数
-#: includes/settings/SettingsPage.php:6318
+#: includes/settings/SettingsPage.php:6430
 #, php-format
 msgctxt "error-count"
 msgid "%d errors"
 msgstr ""
 
-#: includes/settings/SettingsPage.php:6332
+#: includes/settings/SettingsPage.php:6444
 msgid "No errors today — every line is healthy."
 msgstr ""
 
-#: includes/settings/SettingsPage.php:6335
+#: includes/settings/SettingsPage.php:6447
 msgid "Recent errors (all gates, including provider pauses and recoveries)"
 msgstr ""
 
-#: includes/settings/SettingsPage.php:6336
+#: includes/settings/SettingsPage.php:6448
 msgid "Incidents from all four gates and every provider share one timeline; a provider's same-day pause and next-day recovery are logged here too."
 msgstr ""
 
-#: includes/settings/SettingsPage.php:6338
+#: includes/settings/SettingsPage.php:6450
 msgid "No recent errors — all is well."
 msgstr ""
 
-#: includes/settings/SettingsPage.php:6345
+#: includes/settings/SettingsPage.php:6457
 msgid "Which gate"
 msgstr ""
 
-#: includes/settings/SettingsPage.php:6346
+#: includes/settings/SettingsPage.php:6458
 msgid "Which provider"
 msgstr ""
 
-#: includes/settings/SettingsPage.php:6347
+#: includes/settings/SettingsPage.php:6459
 msgid "What went wrong"
 msgstr ""
 
-#: includes/settings/SettingsPage.php:6348
+#: includes/settings/SettingsPage.php:6460
 msgid "How it was handled"
 msgstr ""
 
-#: includes/settings/SettingsPage.php:6370
+#: includes/settings/SettingsPage.php:6482
 msgid "Expand to see the provider's raw reply (for troubleshooting, redacted)"
 msgstr ""
 
-#: includes/settings/SettingsPage.php:6397
+#: includes/settings/SettingsPage.php:6509
 msgid "Block record ledger (browse all records / export)"
 msgstr ""
 
-#: includes/settings/SettingsPage.php:6399
+#: includes/settings/SettingsPage.php:6511
 msgid "No block records today — no export file was generated; export today's ledger once there are records."
 msgstr ""
 
-#: includes/settings/SettingsPage.php:6401
+#: includes/settings/SettingsPage.php:6513
 msgid "Every block, manual review, and error has a number (e.g. WK-20261112-0042). When a visitor reports a problem, the number pinpoints it."
 msgstr ""
 
-#: includes/settings/SettingsPage.php:6403
+#: includes/settings/SettingsPage.php:6515
 msgid "Export today's block ledger (CSV)"
 msgstr ""
 
-#: includes/settings/SettingsPage.php:6405
+#: includes/settings/SettingsPage.php:6517
 msgid "The export contains only today's blocked records: time / result / gate / reason / event number — no accounts, emails, comment bodies, or IPs (privacy-minimized, same policy as the login ledger)."
 msgstr ""
 
-#: includes/settings/SettingsPage.php:6420
+#: includes/settings/SettingsPage.php:6532
 msgid "Statistics settings · Reset"
 msgstr ""
 
-#: includes/settings/SettingsPage.php:6425
+#: includes/settings/SettingsPage.php:6537
 msgid "Enable statistics counting (turned off, the numbers on this page stop growing while blocking continues)"
 msgstr ""
 
-#: includes/settings/SettingsPage.php:6432
+#: includes/settings/SettingsPage.php:6544
 msgid "Record providers' raw replies (for troubleshooting; stores an extra chunk of the response on errors)"
 msgstr ""
 
-#: includes/settings/SettingsPage.php:6436
+#: includes/settings/SettingsPage.php:6548
 #: includes/stats/Labels.php:289
 msgid "Storage length cap (characters)"
 msgstr ""
 
-#: includes/settings/SettingsPage.php:6438
+#: includes/settings/SettingsPage.php:6550
 msgid "(128–2048, default 512; body and error messages are truncated separately)"
 msgstr ""
 
 #. translators: %s: 清零范围
-#: includes/settings/SettingsPage.php:6441
+#: includes/settings/SettingsPage.php:6553
 #, php-format
 msgid "“Clear all statistics” will wipe %s — unrecoverable."
 msgstr ""
 
-#: includes/settings/SettingsPage.php:6444
+#: includes/settings/SettingsPage.php:6556
 msgid "Confirm the wipe? All statistics and block records will be cleared, unrecoverable."
 msgstr ""
 
-#: includes/settings/SettingsPage.php:6445
+#: includes/settings/SettingsPage.php:6557
 msgid "Clear all statistics"
 msgstr ""
 
-#: includes/settings/SettingsPage.php:6494
+#: includes/settings/SettingsPage.php:6606
 msgid "Failed to open the export stream."
 msgstr ""
 
-#: includes/settings/SettingsPage.php:6704
+#: includes/settings/SettingsPage.php:6816
 msgid "Nicknames/emails are masked here; see the archive link for the originals. Bot probes (fake-submit detection) leave no comment and never enter this table."
 msgstr ""
 
-#: includes/settings/SettingsPage.php:6706
+#: includes/settings/SettingsPage.php:6818
 msgid "No comments blocked recently — that is a good state."
 msgstr ""
 
-#: includes/settings/SettingsPage.php:6713
+#: includes/settings/SettingsPage.php:6825
 msgid "Which line blocked it"
 msgstr ""
 
-#: includes/settings/SettingsPage.php:6714
+#: includes/settings/SettingsPage.php:6826
 msgid "Reason"
 msgstr ""
 
-#: includes/settings/SettingsPage.php:6715
+#: includes/settings/SettingsPage.php:6827
 msgid "Nickname"
 msgstr ""
 
-#: includes/settings/SettingsPage.php:6716
+#: includes/settings/SettingsPage.php:6828
 msgid "Email"
 msgstr ""
 
-#: includes/settings/SettingsPage.php:6717
+#: includes/settings/SettingsPage.php:6829
 msgid "What was said"
 msgstr ""
 
-#: includes/settings/SettingsPage.php:6718
+#: includes/settings/SettingsPage.php:6830
 msgid "Archive"
 msgstr ""
 
-#: includes/settings/SettingsPage.php:6733
+#: includes/settings/SettingsPage.php:6845
 msgid "View archive"
 msgstr ""
 
-#: includes/settings/SettingsPage.php:6735
+#: includes/settings/SettingsPage.php:6847
 msgid "(comment deleted)"
 msgstr ""
 
-#: includes/settings/SettingsPage.php:6737
+#: includes/settings/SettingsPage.php:6849
 msgid "Not archived"
 msgstr ""
 
-#: includes/settings/SettingsPage.php:6765
+#: includes/settings/SettingsPage.php:6877
 msgid "Statistics reset."
 msgstr ""
 
-#: includes/settings/SettingsPage.php:6784
+#: includes/settings/SettingsPage.php:6896
 msgid "Moli System One"
 msgstr ""
 
-#: includes/settings/SettingsPage.php:6795
+#: includes/settings/SettingsPage.php:6907
 msgid "Existing comment audit"
 msgstr ""
 
-#: includes/settings/SettingsPage.php:6812
+#: includes/settings/SettingsPage.php:6924
 msgid "Not configured (no provider configured — submissions cannot be sent for review)"
 msgstr ""
 
 #. translators: 1: processed 2: total 3: driver id
-#: includes/settings/SettingsPage.php:6816
+#: includes/settings/SettingsPage.php:6928
 #, php-format
 msgid "In progress (%1$d / %2$d) · current provider: %3$s"
 msgstr ""
 
-#: includes/settings/SettingsPage.php:6823
+#: includes/settings/SettingsPage.php:6935
 msgid "— today's quota is used up; it auto-resumes tomorrow."
 msgstr ""
 
 #. translators: 1: processed 2: total
-#: includes/settings/SettingsPage.php:6828
+#: includes/settings/SettingsPage.php:6940
 #, php-format
 msgid "Paused (%1$d / %2$d)"
 msgstr ""
 
-#: includes/settings/SettingsPage.php:6832
+#: includes/settings/SettingsPage.php:6944
 msgid "Resume"
 msgstr ""
 
 #. translators: 1: finished time
-#: includes/settings/SettingsPage.php:6836
+#: includes/settings/SettingsPage.php:6948
 #, php-format
 msgid "Last completed on %1$s"
 msgstr ""
 
-#: includes/settings/SettingsPage.php:6839
-#: includes/settings/SettingsPage.php:6899
+#: includes/settings/SettingsPage.php:6951
+#: includes/settings/SettingsPage.php:7011
 msgid "Re-run audit"
 msgstr ""
 
-#: includes/settings/SettingsPage.php:6841
+#: includes/settings/SettingsPage.php:6953
 msgid "No audit run yet"
 msgstr ""
 
-#: includes/settings/SettingsPage.php:6843
+#: includes/settings/SettingsPage.php:6955
 msgid "Start audit"
 msgstr ""
 
-#: includes/settings/SettingsPage.php:6863
+#: includes/settings/SettingsPage.php:6975
 msgid "Cloud moderation is not configured yet — configure and enable a provider on Tab 3 first, then start the audit."
 msgstr ""
 
-#: includes/settings/SettingsPage.php:6875
+#: includes/settings/SettingsPage.php:6987
 msgid "Advanced notes (submission scope / handling)"
 msgstr ""
 
-#: includes/settings/SettingsPage.php:6878
+#: includes/settings/SettingsPage.php:6990
 msgid "Hands all existing comments to the provider for another pass: violations go to Spam, unclear ones to pending review — both recoverable by hand; clean ones are left alone. The report appears just below this card."
 msgstr ""
 
-#: includes/settings/SettingsPage.php:6879
+#: includes/settings/SettingsPage.php:6991
 msgid "Red line: the audit submits “nickname + body” only — emails and URLs never enter the submission (email-exclusion discipline; the URL check is a separate line)."
 msgstr ""
 
-#: includes/settings/SettingsPage.php:6889
+#: includes/settings/SettingsPage.php:7001
 msgid "Submissions go to the currently enabled provider and consume per-call quota — start now? Violations go to Spam, unclear ones to pending review (both recoverable by hand)."
 msgstr ""
 
-#: includes/settings/SettingsPage.php:6891
-#: includes/settings/SettingsPage.php:6899
+#: includes/settings/SettingsPage.php:7003
+#: includes/settings/SettingsPage.php:7011
 msgid "Re-running the audit wipes the previous marks and starts over; processed results are voided — sure?"
 msgstr ""
 
-#: includes/settings/SettingsPage.php:6918
+#: includes/settings/SettingsPage.php:7030
 msgctxt "audit-running"
 msgid "In progress"
 msgstr ""
 
-#: includes/settings/SettingsPage.php:6919
+#: includes/settings/SettingsPage.php:7031
 msgid "Paused"
 msgstr ""
 
-#: includes/settings/SettingsPage.php:6920
+#: includes/settings/SettingsPage.php:7032
 msgid "Paused — today's quota is used up (auto-resumes tomorrow)"
 msgstr ""
 
-#: includes/settings/SettingsPage.php:6921
+#: includes/settings/SettingsPage.php:7033
 msgid "Completed"
 msgstr ""
 
 #. translators: 1: 服务商 2: 发起时间 3: 状态词
-#: includes/settings/SettingsPage.php:6927
+#: includes/settings/SettingsPage.php:7039
 #, php-format
 msgid "Provider: %1$s · started: %2$s · %3$s"
 msgstr ""
 
 #. translators: %s: 完成时间
-#: includes/settings/SettingsPage.php:6935
+#: includes/settings/SettingsPage.php:7047
 #, php-format
 msgid "Completed: %s"
 msgstr ""
 
 #. translators: 1: processed 2: total
-#: includes/settings/SettingsPage.php:6941
+#: includes/settings/SettingsPage.php:7053
 #, php-format
 msgid "%1$d of %2$d comments audited"
 msgstr ""
 
-#: includes/settings/SettingsPage.php:6946
-#: includes/settings/SettingsPage.php:7182
+#: includes/settings/SettingsPage.php:7058
+#: includes/settings/SettingsPage.php:7294
 msgid "Violations go to Spam, unclear ones to pending review — both recoverable by hand."
 msgstr ""
 
 #. translators: 1: 评论已删条数 2: 出错条数
-#: includes/settings/SettingsPage.php:6950
+#: includes/settings/SettingsPage.php:7062
 #, php-format
 msgid "Also: %1$d comments deleted · %2$d errors."
 msgstr ""
 
 #. translators: 1: 原因 2: 条数 3: 去向
-#: includes/settings/SettingsPage.php:6962
+#: includes/settings/SettingsPage.php:7074
 #, php-format
 msgid "“%1$s” %2$d item → %3$s"
 msgid_plural "“%1$s” %2$d items → %3$s"
 msgstr[0] ""
 msgstr[1] ""
 
-#: includes/settings/SettingsPage.php:6965
-#: includes/settings/SettingsPage.php:7216
+#: includes/settings/SettingsPage.php:7077
+#: includes/settings/SettingsPage.php:7328
 msgid "Spam"
 msgstr ""
 
-#: includes/settings/SettingsPage.php:6965
-#: includes/settings/SettingsPage.php:7216
+#: includes/settings/SettingsPage.php:7077
+#: includes/settings/SettingsPage.php:7328
 msgid "Pending review"
 msgstr ""
 
-#: includes/settings/SettingsPage.php:6971
-#: includes/settings/SettingsPage.php:7222
+#: includes/settings/SettingsPage.php:7083
+#: includes/settings/SettingsPage.php:7334
 msgid "No matches"
 msgstr ""
 
-#: includes/settings/SettingsPage.php:6976
+#: includes/settings/SettingsPage.php:7088
 msgid "Existing-comment audit report"
 msgstr ""
 
-#: includes/settings/SettingsPage.php:6978
+#: includes/settings/SettingsPage.php:7090
 msgid "No existing-comment audit yet — click “Start audit” above and the report will appear here."
 msgstr ""
 
-#: includes/settings/SettingsPage.php:6985
-#: includes/settings/SettingsPage.php:7151
+#: includes/settings/SettingsPage.php:7097
+#: includes/settings/SettingsPage.php:7263
 msgid "Clean (pass)"
 msgstr ""
 
 #. translators: %s: 条数
-#: includes/settings/SettingsPage.php:6986
-#: includes/settings/SettingsPage.php:6991
-#: includes/settings/SettingsPage.php:6996
-#: includes/settings/SettingsPage.php:7152
-#: includes/settings/SettingsPage.php:7157
-#: includes/settings/SettingsPage.php:7162
+#: includes/settings/SettingsPage.php:7098
+#: includes/settings/SettingsPage.php:7103
+#: includes/settings/SettingsPage.php:7108
+#: includes/settings/SettingsPage.php:7264
+#: includes/settings/SettingsPage.php:7269
+#: includes/settings/SettingsPage.php:7274
 #, php-format
 msgid "%s items"
 msgstr ""
 
 #. translators: %s: 条数
-#: includes/settings/SettingsPage.php:6987
+#: includes/settings/SettingsPage.php:7099
 msgid "Verified clean — comment status unchanged"
 msgstr ""
 
-#: includes/settings/SettingsPage.php:6990
-#: includes/settings/SettingsPage.php:7156
+#: includes/settings/SettingsPage.php:7102
+#: includes/settings/SettingsPage.php:7268
 msgid "Pending review (could not tell, no verdict)"
 msgstr ""
 
 #. translators: %s: 条数
-#: includes/settings/SettingsPage.php:6992
-#: includes/settings/SettingsPage.php:7158
+#: includes/settings/SettingsPage.php:7104
+#: includes/settings/SettingsPage.php:7270
 msgid "Sitting in the pending queue for your review"
 msgstr ""
 
-#: includes/settings/SettingsPage.php:6995
-#: includes/settings/SettingsPage.php:7161
+#: includes/settings/SettingsPage.php:7107
+#: includes/settings/SettingsPage.php:7273
 msgid "Spam (verdict: violation)"
 msgstr ""
 
 #. translators: %s: 条数
-#: includes/settings/SettingsPage.php:6997
-#: includes/settings/SettingsPage.php:7163
+#: includes/settings/SettingsPage.php:7109
+#: includes/settings/SettingsPage.php:7275
 msgid "Moved to Spam"
 msgstr ""
 
 #. translators: %d: 待审核条数
-#: includes/settings/SettingsPage.php:7003
-#: includes/settings/SettingsPage.php:7170
+#: includes/settings/SettingsPage.php:7115
+#: includes/settings/SettingsPage.php:7282
 #, php-format
 msgid "Handle the pending queue (%d item) →"
 msgid_plural "Handle the pending queue (%d items) →"
@@ -5127,8 +5132,8 @@ msgstr[0] ""
 msgstr[1] ""
 
 #. translators: %d: 垃圾箱条数
-#: includes/settings/SettingsPage.php:7009
-#: includes/settings/SettingsPage.php:7177
+#: includes/settings/SettingsPage.php:7121
+#: includes/settings/SettingsPage.php:7289
 #, php-format
 msgid "View Spam (%d item) →"
 msgid_plural "View Spam (%d items) →"
@@ -5136,364 +5141,364 @@ msgstr[0] ""
 msgstr[1] ""
 
 #. translators: %d: 原因类数
-#: includes/settings/SettingsPage.php:7017
-#: includes/settings/SettingsPage.php:7201
+#: includes/settings/SettingsPage.php:7129
+#: includes/settings/SettingsPage.php:7313
 #, php-format
 msgid "Reason breakdown (%d kinds)"
 msgstr ""
 
-#: includes/settings/SettingsPage.php:7040
+#: includes/settings/SettingsPage.php:7152
 msgid "Existing URL check"
 msgstr ""
 
-#: includes/settings/SettingsPage.php:7047
+#: includes/settings/SettingsPage.php:7159
 msgid "Existing URL check in progress… advances automatically within the daily quota (violations to Spam, unclear ones to pending review, both recoverable by hand); the report appears below when done."
 msgstr ""
 
-#: includes/settings/SettingsPage.php:7059
+#: includes/settings/SettingsPage.php:7171
 msgid "Advanced notes (daily advance quota / re-check policy)"
 msgstr ""
 
-#: includes/settings/SettingsPage.php:7062
+#: includes/settings/SettingsPage.php:7174
 msgid "Hands every website URL in existing comments to the “URL check” for a full re-pass (open the page + AI verdict on whether the site is problematic). The everyday URL check only covers new comments — this button is for digging through history, with predictable cost."
 msgstr ""
 
-#: includes/settings/SettingsPage.php:7063
+#: includes/settings/SettingsPage.php:7175
 msgid "Pauses automatically when the daily quota runs out (continues the next day): violations to Spam, unclear ones to pending review, both recoverable by hand."
 msgstr ""
 
-#: includes/settings/SettingsPage.php:7076
+#: includes/settings/SettingsPage.php:7188
 msgid "The URL check is off — enable “URL check” on the “Cloud moderation” tab first, then come back to start the existing-URL check."
 msgstr ""
 
-#: includes/settings/SettingsPage.php:7085
+#: includes/settings/SettingsPage.php:7197
 msgid "(Once enabled, you can start the existing-URL check here.)"
 msgstr ""
 
 #. translators: %s: 待核查条数
-#: includes/settings/SettingsPage.php:7090
+#: includes/settings/SettingsPage.php:7202
 #, php-format
 msgid "%s URL queued for checking (advances automatically within the daily quota)."
 msgid_plural "%s URLs queued for checking (advances automatically within the daily quota)."
 msgstr[0] ""
 msgstr[1] ""
 
-#: includes/settings/SettingsPage.php:7095
+#: includes/settings/SettingsPage.php:7207
 msgid "No existing URLs waiting — the button below re-queues every approved comment that carries a URL."
 msgstr ""
 
 #. translators: %s: 本次入队条数
-#: includes/settings/SettingsPage.php:7103
+#: includes/settings/SettingsPage.php:7215
 #, php-format
 msgid "%s URL queued · checking starts (advances automatically within the daily quota; you can leave this page)."
 msgid_plural "%s URLs queued · checking starts (advances automatically within the daily quota; you can leave this page)."
 msgstr[0] ""
 msgstr[1] ""
 
-#: includes/settings/SettingsPage.php:7106
+#: includes/settings/SettingsPage.php:7218
 msgid "No newly found existing URLs to check — they may already be queued."
 msgstr ""
 
-#: includes/settings/SettingsPage.php:7113
+#: includes/settings/SettingsPage.php:7225
 msgid "Re-check everything? Historical results are ignored (site content may have changed), approved comments with URLs are re-queued, and checks proceed one by one within the daily quota (consuming quota). Violations go to Spam, unclear ones to pending review (both recoverable by hand)."
 msgstr ""
 
-#: includes/settings/SettingsPage.php:7113
+#: includes/settings/SettingsPage.php:7225
 msgid "Start the existing URL check (re-check everything — historical results ignored, site content may have changed)"
 msgstr ""
 
-#: includes/settings/SettingsPage.php:7125
+#: includes/settings/SettingsPage.php:7237
 msgid "Existing URL check report"
 msgstr ""
 
-#: includes/settings/SettingsPage.php:7127
+#: includes/settings/SettingsPage.php:7239
 msgid "No existing URL check has run yet — click “Start the existing URL check” above and the report will appear here."
 msgstr ""
 
 #. translators: 1: 发起时间 2: 已核查数 3: 共数 4: 队列残留数
-#: includes/settings/SettingsPage.php:7133
+#: includes/settings/SettingsPage.php:7245
 #, php-format
 msgid "Started: %1$s · in progress — %2$d of %3$d checked · %4$d left in queue (advances automatically within the daily quota)"
 msgstr ""
 
 #. translators: 1: 发起时间 2: 完成时间 3: 共数
-#: includes/settings/SettingsPage.php:7142
+#: includes/settings/SettingsPage.php:7254
 #, php-format
 msgid "Started: %1$s · completed: %2$s · %3$d checked in total (this round fully wrapped up)"
 msgstr ""
 
 #. translators: %s: 条数
-#: includes/settings/SettingsPage.php:7153
+#: includes/settings/SettingsPage.php:7265
 msgid "Site verified clean — comment status unchanged"
 msgstr ""
 
 #. translators: %d: 评论已删条数
-#: includes/settings/SettingsPage.php:7186
+#: includes/settings/SettingsPage.php:7298
 #, php-format
 msgid "Also: %d comment deleted."
 msgid_plural "Also: %d comments deleted."
 msgstr[0] ""
 msgstr[1] ""
 
-#: includes/settings/SettingsPage.php:7209
+#: includes/settings/SettingsPage.php:7321
 msgid "URL would not open; judged from search clues"
 msgstr ""
 
-#: includes/settings/SettingsPage.php:7232
+#: includes/settings/SettingsPage.php:7344
 msgid "Grouped by site (URL check violations)"
 msgstr ""
 
-#: includes/settings/SettingsPage.php:7234
+#: includes/settings/SettingsPage.php:7346
 msgid "Website"
 msgstr ""
 
-#: includes/settings/SettingsPage.php:7234
+#: includes/settings/SettingsPage.php:7346
 msgid "Comments hit"
 msgstr ""
 
-#: includes/settings/SettingsPage.php:7234
+#: includes/settings/SettingsPage.php:7346
 msgid "Violation"
 msgstr ""
 
-#: includes/settings/SettingsPage.php:7234
+#: includes/settings/SettingsPage.php:7346
 msgid "Suggestion"
 msgstr ""
 
-#: includes/settings/SettingsPage.php:7242
+#: includes/settings/SettingsPage.php:7354
 msgid "Clear this site's URL check cache and re-check it?"
 msgstr ""
 
-#: includes/settings/SettingsPage.php:7242
+#: includes/settings/SettingsPage.php:7354
 msgid "Re-check this site"
 msgstr ""
 
-#: includes/settings/SettingsPage.php:7253
+#: includes/settings/SettingsPage.php:7365
 msgid "Import/export settings"
 msgstr ""
 
-#: includes/settings/SettingsPage.php:7254
+#: includes/settings/SettingsPage.php:7366
 msgid "JSON export (keys excluded by default) / import validation (schema version check). Implemented in M4 (F27)."
 msgstr ""
 
-#: includes/settings/SettingsPage.php:7257
+#: includes/settings/SettingsPage.php:7369
 msgid "Driver self-check and fallback drills"
 msgstr ""
 
-#: includes/settings/SettingsPage.php:7258
+#: includes/settings/SettingsPage.php:7370
 msgid "Key trial calls, front-end JS reachability probes, real-IP self-check (CIDR validation + parsing preview), fallback drills. Implemented in M3/M4 (F28/F33)."
 msgstr ""
 
-#: includes/settings/SettingsPage.php:7261
+#: includes/settings/SettingsPage.php:7373
 msgid "System info"
 msgstr ""
 
-#: includes/settings/SettingsPage.php:7262
+#: includes/settings/SettingsPage.php:7374
 msgid "PHP/WP version requirement check card (following upstream baby_wp_check_requirements behavior)."
 msgstr ""
 
-#: includes/settings/SettingsPage.php:7302
+#: includes/settings/SettingsPage.php:7414
 msgid "RSS protection"
 msgstr ""
 
-#: includes/settings/SettingsPage.php:7303
+#: includes/settings/SettingsPage.php:7415
 msgid "Feed request controls such as RSS/Atom feed rate limiting and excerpting feeds (full text → excerpt) — all off by default, effective only when enabled. Placeholder: zero controls and zero behavior today; becomes a live card once implemented."
 msgstr ""
 
-#: includes/settings/SettingsPage.php:7307
+#: includes/settings/SettingsPage.php:7419
 msgid "XML-RPC controls"
 msgstr ""
 
-#: includes/settings/SettingsPage.php:7307
+#: includes/settings/SettingsPage.php:7419
 msgid "Current controls moved over and extended from the Tab 2 login protection card"
 msgstr ""
 
-#: includes/settings/SettingsPage.php:7315
+#: includes/settings/SettingsPage.php:7427
 msgid "Fully disable XML-RPC logins"
 msgstr ""
 
-#: includes/settings/SettingsPage.php:7315
+#: includes/settings/SettingsPage.php:7427
 msgid "Recommended hardening"
 msgstr ""
 
-#: includes/settings/SettingsPage.php:7316
+#: includes/settings/SettingsPage.php:7428
 msgid "Login-type XML-RPC methods (wp.getUsersBlogs, credentials carried by system.multicall, etc.) get an across-the-board 405; publishers using blog-client tools should untick and save to re-enable. Same switch as the Tab 2 “Login protection” card (saving in either place takes effect)."
 msgstr ""
 
-#: includes/settings/SettingsPage.php:7320
+#: includes/settings/SettingsPage.php:7432
 msgid "Shut down XML-RPC entirely"
 msgstr ""
 
-#: includes/settings/SettingsPage.php:7321
+#: includes/settings/SettingsPage.php:7433
 msgid "An across-the-board 405 including pingback and every authenticated method — more thorough than disabling logins only, for sites that never use XML-RPC. Placeholder: zero controls and zero behavior today."
 msgstr ""
 
-#: includes/settings/SettingsPage.php:7330
+#: includes/settings/SettingsPage.php:7442
 msgid "Pingback off"
 msgstr ""
 
-#: includes/settings/SettingsPage.php:7330
+#: includes/settings/SettingsPage.php:7442
 msgid "Anti-reflection abuse"
 msgstr ""
 
-#: includes/settings/SettingsPage.php:7330
+#: includes/settings/SettingsPage.php:7442
 msgid "Done at plugin layer"
 msgstr ""
 
-#: includes/settings/SettingsPage.php:7331
+#: includes/settings/SettingsPage.php:7443
 msgid "This plugin removes the pingback.ping and pingback.extensions.getPingbacks XML-RPC methods unconditionally — pingback needs no authentication, so the login switch above does not cover it. Always on with no switch; the anonymous pingback reflection surface is closed at the plugin layer."
 msgstr ""
 
-#: includes/settings/SettingsPage.php:7337
+#: includes/settings/SettingsPage.php:7449
 msgid "REST API controls"
 msgstr ""
 
-#: includes/settings/SettingsPage.php:7338
+#: includes/settings/SettingsPage.php:7450
 msgid "Narrowing controls such as disabling unauthenticated user enumeration (/wp/v2/users) and counting REST attempts in the login gate's failure counter — trade-off statement: narrowing, not shutting down. Placeholder: zero controls and zero behavior today; becomes a live card once implemented."
 msgstr ""
 
-#: includes/settings/SettingsPage.php:7342
+#: includes/settings/SettingsPage.php:7454
 msgid "UA / HTTP header rules"
 msgstr ""
 
-#: includes/settings/SettingsPage.php:7343
+#: includes/settings/SettingsPage.php:7455
 msgid "Custom allow/block rule rows by request headers (UA etc.) — division of labor with the Tab 4 IP reputation allowlist: these rules govern “what the request looks like”, that one governs “who the IP is”. Placeholder: zero controls and zero behavior today; becomes a live card once implemented."
 msgstr ""
 
-#: includes/settings/SettingsPage.php:7347
+#: includes/settings/SettingsPage.php:7459
 msgid "The comment “Website” field"
 msgstr ""
 
-#: includes/settings/SettingsPage.php:7348
+#: includes/settings/SettingsPage.php:7460
 msgid "Commenters may fill in their own website. Whatever the switches below say, the admin comments screen always shows this URL so you can identify visitors; stored URLs are never deleted."
 msgstr ""
 
-#: includes/settings/SettingsPage.php:7352
+#: includes/settings/SettingsPage.php:7464
 msgid "Collect the website field on new comments"
 msgstr ""
 
-#: includes/settings/SettingsPage.php:7357
+#: includes/settings/SettingsPage.php:7469
 msgid "A “Website” field appears on the comment form and new comments store the URL"
 msgstr ""
 
-#: includes/settings/SettingsPage.php:7359
+#: includes/settings/SettingsPage.php:7471
 msgid "Unticked (default): the field never appears and any submitted URL is discarded — keeping spam-submit bots from probing it. Published comments are unaffected."
 msgstr ""
 
-#: includes/settings/SettingsPage.php:7371
+#: includes/settings/SettingsPage.php:7483
 msgid "Website-field collection is off — the URL check auto-disables for new comments; existing URLs can still be handled via “Existing URL check” on the tools page."
 msgstr ""
 
-#: includes/settings/SettingsPage.php:7378
+#: includes/settings/SettingsPage.php:7490
 msgid "Keep commenter names clickable on the front end"
 msgstr ""
 
-#: includes/settings/SettingsPage.php:7383
+#: includes/settings/SettingsPage.php:7495
 msgid "Commenter names in front-end comment areas display as clickable links"
 msgstr ""
 
-#: includes/settings/SettingsPage.php:7385
+#: includes/settings/SettingsPage.php:7497
 msgid "Unticked (default): only the name itself is shown. Names are always clickable for you in the admin."
 msgstr ""
 
-#: includes/settings/SettingsPage.php:7392
+#: includes/settings/SettingsPage.php:7504
 msgid "Commenter avatar source"
 msgstr ""
 
-#: includes/settings/SettingsPage.php:7395
+#: includes/settings/SettingsPage.php:7507
 msgid "Avatar source"
 msgstr ""
 
-#: includes/settings/SettingsPage.php:7398
+#: includes/settings/SettingsPage.php:7510
 msgid "Not configured (WordPress official source)"
 msgstr ""
 
-#: includes/settings/SettingsPage.php:7399
+#: includes/settings/SettingsPage.php:7511
 msgid "Cravatar (mainland mirror, officially compatible)"
 msgstr ""
 
-#: includes/settings/SettingsPage.php:7400
+#: includes/settings/SettingsPage.php:7512
 msgid "WeAvatar (mainland mirror, multi-level matching)"
 msgstr ""
 
-#: includes/settings/SettingsPage.php:7401
+#: includes/settings/SettingsPage.php:7513
 msgid "sep.cc (mainland mirror)"
 msgstr ""
 
-#: includes/settings/SettingsPage.php:7402
-#: includes/settings/SettingsPage.php:7408
+#: includes/settings/SettingsPage.php:7514
+#: includes/settings/SettingsPage.php:7520
 msgid "Custom URL"
 msgstr ""
 
-#: includes/settings/SettingsPage.php:7404
+#: includes/settings/SettingsPage.php:7516
 msgid "The official source may load slowly or fail for mainland visitors; a mainland mirror speeds it up."
 msgstr ""
 
-#: includes/settings/SettingsPage.php:7411
+#: includes/settings/SettingsPage.php:7523
 msgid "Must start with https:// and end with /avatar/ — follow the mirror's instructions; an invalid address leaves the avatar source unchanged (official source used)."
 msgstr ""
 
-#: includes/settings/SettingsPage.php:7415
+#: includes/settings/SettingsPage.php:7527
 msgid "After switching avatar sources, cached old avatars may take a while to refresh — not a malfunction."
 msgstr ""
 
-#: includes/settings/SettingsPage.php:7423
+#: includes/settings/SettingsPage.php:7535
 msgid "Test the current avatar source"
 msgstr ""
 
-#: includes/settings/SettingsPage.php:7431
+#: includes/settings/SettingsPage.php:7543
 msgid "Coexistence with other security plugins"
 msgstr ""
 
-#: includes/settings/SettingsPage.php:7431
+#: includes/settings/SettingsPage.php:7543
 msgid "Detect and yield · no fights"
 msgstr ""
 
-#: includes/settings/SettingsPage.php:7438
+#: includes/settings/SettingsPage.php:7550
 msgid "hCaptcha detected handling comments"
 msgstr ""
 
-#: includes/settings/SettingsPage.php:7438
-#: includes/settings/SettingsPage.php:7445
+#: includes/settings/SettingsPage.php:7550
+#: includes/settings/SettingsPage.php:7557
 msgid "Captcha yields"
 msgstr ""
 
-#: includes/settings/SettingsPage.php:7439
+#: includes/settings/SettingsPage.php:7551
 msgid "When the official hCaptcha plugin takes over comment captchas, this plugin's captcha yields (yellow-banner notice; login / registration / recovery stay guarded by this plugin). On by default."
 msgstr ""
 
-#: includes/settings/SettingsPage.php:7445
+#: includes/settings/SettingsPage.php:7557
 msgid "hCaptcha detected handling logins"
 msgstr ""
 
-#: includes/settings/SettingsPage.php:7446
+#: includes/settings/SettingsPage.php:7558
 msgid "When the official hCaptcha plugin takes over the login captcha, this plugin's login captcha yields. On by default — independent of the comment-yield switch."
 msgstr ""
 
-#: includes/settings/SettingsPage.php:7475
+#: includes/settings/SettingsPage.php:7587
 msgid "Detected · coexists"
 msgstr ""
 
-#: includes/settings/SettingsPage.php:7475
+#: includes/settings/SettingsPage.php:7587
 msgid "Not installed"
 msgstr ""
 
-#: includes/settings/SettingsPage.php:7511
+#: includes/settings/SettingsPage.php:7623
 msgid "Invalid custom URL: it must start with https:// and end with /avatar/."
 msgstr ""
 
 #. translators: %s: 响应耗时秒。
-#: includes/settings/SettingsPage.php:7538
+#: includes/settings/SettingsPage.php:7650
 #, php-format
 msgid "OK (%.1f s)"
 msgstr ""
 
 #. translators: %s: 响应耗时秒。
-#: includes/settings/SettingsPage.php:7543
+#: includes/settings/SettingsPage.php:7655
 #, php-format
 msgid "Works but slow (%.1f s)"
 msgstr ""
 
-#: includes/settings/SettingsPage.php:7546
+#: includes/settings/SettingsPage.php:7658
 msgid "Cannot reach this mirror (or the response is not an image)."
 msgstr ""
 
