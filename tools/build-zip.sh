@@ -15,12 +15,14 @@ php_file="$tmp/wink-wp-gatekeeper/wink-wp-gatekeeper.php"
 [ "$ver" = "$(sed -n 's/^Stable tag: \(.*\)$/\1/p' "$tmp/wink-wp-gatekeeper/readme.txt" | tr -d ' \r')" ] || { echo "ERROR: tag $tag ≠ readme.txt Stable tag"; exit 1; }
 mkdir -p "$root/dist"
 zip_file="$root/dist/wink-wp-gatekeeper-$tag.zip"
-if command -v zip >/dev/null 2>&1; then
-    (cd "$tmp" && zip -qry "$zip_file" wink-wp-gatekeeper)
-elif [ -x /c/Windows/System32/tar.exe ]; then
-    /c/Windows/System32/tar.exe -caf "$zip_file" -C "$tmp" wink-wp-gatekeeper
-else
-    echo "ERROR: 未找到 zip 或 Windows bsdtar（/c/Windows/System32/tar.exe）"; exit 1
+# 发行 zip 主路径=git archive --format=zip（0.9.9 起）：
+#  1) 尺寸纪律实测：同 v0.9.9 树 bsdtar -caf（默认档，本机无 zip 工具；libarchive zip:compression-level=9 实测不生效）=1,104,374B 超 1.1MB 门 4,374B，
+#     git archive zip writer=1,097,047B 达标；core.compression=9 对 git archive zip 不生效（实测同额）——writer 差异即收益；
+#  2) 确定性：同 tag→同字节（commit 时间戳入 zip；bsdtar 版嵌打包时 mtime，md5 不可复现）；
+#  3) export-ignore 原生生效（与上方导出同属性同树）。zip 工具/bsdtar 支已降为回退（仅 git archive 异常时手动使用）。
+git archive --format=zip --prefix="wink-wp-gatekeeper/" "$tag" > "$zip_file"
+if [ ! -s "$zip_file" ]; then
+    echo "ERROR: git archive zip 产出为空"; exit 1
 fi
 # 排除清单验证：发行 zip 内不得出现 tests/.github/tools/vendor（tar/zip 列表逐行核对路径）
 if [ -x /c/Windows/System32/tar.exe ]; then
