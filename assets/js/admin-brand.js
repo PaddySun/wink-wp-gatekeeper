@@ -591,10 +591,17 @@
 		}
 	} );
 
-	var probeButton = document.getElementById( 'wk-tencent-test-credentials' );
-	if ( probeButton ) {
+	/* 【批 T3T4·w3-FIX 登记面】querySelectorAll + forEach 全挂（步四死钮修复）：
+	 * 向导页步二凭据面与步四上岗确认单对同驱动各渲染一份本钮（同 id 锚字面量）——
+	 * getElementById 单 id 窄选择器只挂 DOM 首份=步四钮零 handler。属性选择器形态
+	 * （querySelectorAll 对重复 id 返回全部匹配）+ 每实例结果位就近作用域定位
+	 * （按钮与结果 span 同宿 test_credential_btn 输出的单个 p.cred-test）——步四点击
+	 * 回写步四自己的结果位；Tab 模式单实例行为逐位不变。资产版本缀不加（W6-C 先例：
+	 * 随 0.9.9 链尾进位一次击穿）。 */
+	document.querySelectorAll( '[id="wk-tencent-test-credentials"]' ).forEach( function ( probeButton ) {
 		probeButton.addEventListener( 'click', function () {
-			var result = document.getElementById( 'wk-tencent-test-result' );
+			var scope = probeButton.closest( '.cred-test' );
+			var result = scope ? scope.querySelector( '[id="wk-tencent-test-result"]' ) : null;
 			probeButton.disabled = true;
 			if ( result ) {
 				result.textContent = l10n( 'testing', 'Testing…' );
@@ -643,7 +650,7 @@
 				probeButton.disabled = false;
 			} );
 		} );
-	}
+	} );
 
 	/* -----------------------------------------------------------------
 	 * B3 · Tab② 阿里「测试凭据」（05 §1.2 / DESIGN-D2 §1.4：假参实调
@@ -651,10 +658,12 @@
 	 * 黄必填缺；结果缓存在按钮旁，不落库）。
 	 * ----------------------------------------------------------------- */
 
-	var aliyunProbeButton = document.getElementById( 'wk-aliyun-test-credentials' );
-	if ( aliyunProbeButton ) {
+	/* 【批 T3T4·w3-FIX 登记面】全挂形态与腾讯块同款（步二凭据面+步四上岗确认单
+	 * 重复 id——querySelectorAll 属性选择器两副本全挂 + closest 作用域结果位）。 */
+	document.querySelectorAll( '[id="wk-aliyun-test-credentials"]' ).forEach( function ( aliyunProbeButton ) {
 		aliyunProbeButton.addEventListener( 'click', function () {
-			var result = document.getElementById( 'wk-aliyun-test-result' );
+			var scope = aliyunProbeButton.closest( '.cred-test' );
+			var result = scope ? scope.querySelector( '[id="wk-aliyun-test-result"]' ) : null;
 			aliyunProbeButton.disabled = true;
 			if ( result ) {
 				result.textContent = l10n( 'testing', 'Testing…' );
@@ -703,7 +712,7 @@
 				aliyunProbeButton.disabled = false;
 			} );
 		} );
-	}
+	} );
 
 	/* -----------------------------------------------------------------
 	 * C4 · Tab③ TMS「测试凭据」（03 Tab③ 同款模式：良性样本文本真调用三态；
