@@ -911,10 +911,10 @@ namespace WinkGatekeeper\Tests {
 		public function test_version_four_spot_sync(): void {
 			// 【i18n 批 I-4a 进位 0.8.7→0.9.0 + 批 I-4c 进位 0.9.0→0.9.1（终局修复：PAGE_SLUG 旧 URL 复通 + po 补齐 16 键）】断言值翻转非语义变化。
 		$entry = self::source( 'wink-wp-gatekeeper.php' );
-			self::assertMatchesRegularExpression( '/^ \* Version:\s+0\.9\.8$/m', $entry, '插件头 Version 须为 0.9.8（批 FA-CACHE 链尾进位——0.9.7 收口在前）' );
-			self::assertStringContainsString( "define( 'WINK_GATEKEEPER_VERSION', '0.9.8' )", $entry, '版本常量须为 0.9.8（批 FA-CACHE 链尾进位——0.9.7 收口在前）' );
+			self::assertMatchesRegularExpression( '/^ \* Version:\s+0\.9\.9$/m', $entry, '插件头 Version 须为 0.9.9（批 T3/T4/T2/T5 链尾进位——0.9.8 收口在前）' );
+			self::assertStringContainsString( "define( 'WINK_GATEKEEPER_VERSION', '0.9.9' )", $entry, '版本常量须为 0.9.9（批 T3/T4/T2/T5 链尾进位——0.9.8 收口在前）' );
 			$readme = self::source( 'readme.txt' );
-			self::assertMatchesRegularExpression( '/^Stable tag: 0\.9\.8$/m', $readme, 'readme Stable tag 须为 0.9.8（批 FA-CACHE 链尾进位——0.9.7 收口在前）' );
+			self::assertMatchesRegularExpression( '/^Stable tag: 0\.9\.9$/m', $readme, 'readme Stable tag 须为 0.9.9（批 T3/T4/T2/T5 链尾进位——0.9.8 收口在前）' );
 			self::assertStringContainsString( '= 0.8.0 =', $readme, 'Changelog 须有 0.8.0 条目' );
 		}
 	}

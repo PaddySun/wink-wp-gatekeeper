@@ -4,7 +4,7 @@ Tags: comments, spam, captcha, security, login
 Requires at least: 6.0
 Tested up to: 6.7
 Requires PHP: 8.0
-Stable tag: 0.9.8
+Stable tag: 0.9.9
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -76,6 +76,10 @@ The coexistence yield protocol landed in M4 (when the official plugin takes over
 Deep compatibility with the Paddysun Newsprint block theme (v1.2.0+): the theme renders its comment form through the WordPress core comments block, and the plugin injects its verification container onto the native submit row (a stable type=submit anchor with a stacking fallback) — zero theme-side template or code changes are required. The declaration is evidence-backed: a source-level audit of the full v1.1.2 → v1.2.0 theme delta (templates, parts and theme.json byte-identical; every hook overlap reviewed — zero conflicts found) plus live verification on a production-replica site running Newsprint v1.2.0, where the guest comment chain passed at the form-render → submit → pending-moderation → receipt layer. The two sides also complement each other at the script level: the theme's comment-form script explicitly tolerates third-party submit interception (it re-checks defaultPrevented before arming the form), pairing with this plugin's no-button auto-resubmission, whose requestSubmit re-entry keeps the listener chain intact.
 
 == Changelog ==
+
+= 0.9.9 =
+
+Wizard save-notice dedup, step-4 probe rewire, Newsprint deep-adaptation disclosure, and animated-WebP recording swap (2026-12-01; four-batch chain-end round - reports IMPL-T3T4 / IMPL-T2-Newsprint / IMPL-T5-webp). 1. **The setup wizard save notice appears exactly once and stays visible**: on plugin sub-pages under Settings, WordPress core renders the same "Settings saved." strip the plugin renders, so saves showed two identical strips; worse, a third-party admin-page script that relocates native-looking notices could move both into the hidden step-1 panel (steps 2-4 landings), making the notice vanish exactly when it mattered. The plugin now absorbs the core strip before core renders it (transient stashed and deleted) and emits exactly one strip per save, in the plugin's own notice markup that the relocating script demonstrably does not match, at the same wizard-head position outside every step panel; Tab pages keep the native channel untouched. 2. **The wizard step-4 "test your credentials" buttons work again**: the onboarding checklist renders a second copy of each driver's test button, and the script bound click handlers to the first DOM match only - the step-4 buttons were dead. All matching buttons now bind, and each writes results to its own scoped result line. 3. **Deep compatibility with the Paddysun Newsprint theme (v1.2.0+) is disclosed by name** (user-requested): see the new Compatibility section above - the block theme renders comments through the WP core comments block and the plugin injects its verification container onto the native submit row (zero theme-side template or code changes), evidenced by a full source-level delta audit and live passes on a production-replica site at the form-render -> submit -> pending-moderation -> receipt layer; the zh translation pack carries the same deep-adaptation wording end to end. 4. **The wizard recording demos swap GIF for animated WebP** (W10 tier, 70,600B for the pair): the same two recordings with frame counts and total durations identical to the sources at about one seventh of the bytes (506,516B -> 70,600B); endless-loop and reduced-motion semantics unchanged; the distribution zip shrinks from about 1.52MB to about 1.09MB. i18n: zero new keys. Tests 2457 -> 2479 / assertions 15943 -> 16019 all green (double gate phpunit 12.5.43/12.5.44; phpstan 88E).
 
 = 0.9.8 =
 

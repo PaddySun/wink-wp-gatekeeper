@@ -65,9 +65,9 @@ final class B1aContractTest extends TestCase {
 		$entry = self::source( 'wink-wp-gatekeeper.php' );
 		$readme = self::source( 'readme.txt' );
 
-		$this->assertMatchesRegularExpression( '/^ \* Version:\s+0\.9\.8$/m', $entry, '插件头 Version 须为 0.9.8（批 FA-CACHE 链尾进位——0.9.7 收口在前）' );
-		$this->assertStringContainsString( "define( 'WINK_GATEKEEPER_VERSION', '0.9.8' )", $entry, '版本常量须为 0.9.8（批 FA-CACHE 链尾进位——0.9.7 收口在前）' );
-		$this->assertMatchesRegularExpression( '/^Stable tag: 0\.9\.8$/m', $readme, 'readme Stable tag 须为 0.9.8（批 FA-CACHE 链尾进位——0.9.7 收口在前）' );
+		$this->assertMatchesRegularExpression( '/^ \* Version:\s+0\.9\.9$/m', $entry, '插件头 Version 须为 0.9.9（批 T3/T4/T2/T5 链尾进位——0.9.8 收口在前）' );
+		$this->assertStringContainsString( "define( 'WINK_GATEKEEPER_VERSION', '0.9.9' )", $entry, '版本常量须为 0.9.9（批 T3/T4/T2/T5 链尾进位——0.9.8 收口在前）' );
+		$this->assertMatchesRegularExpression( '/^Stable tag: 0\.9\.9$/m', $readme, 'readme Stable tag 须为 0.9.9（批 T3/T4/T2/T5 链尾进位——0.9.8 收口在前）' );
 		$this->assertStringContainsString( '819 tests / 3657 assertions', $readme, 'Changelog 须含测试数（R1 G7 纪律）' );
 		$this->assertStringContainsString( 'F4-1', $readme, 'Changelog 须含设计锚点' );
 		$this->assertStringContainsString( 'F4-3', $readme, 'Changelog 须含设计锚点' );
