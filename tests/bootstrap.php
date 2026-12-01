@@ -81,7 +81,38 @@ namespace WinkGatekeeper\Settings {
 		 */
 		function delete_transient( string $key ): bool {
 			\WinkGatekeeper\Tests\WpOptionStub::$deleted_transients[] = $key;
+			unset( \WinkGatekeeper\Tests\WpOptionStub::$transients[ $key ] );
 			return true;
+		}
+	}
+
+	if ( ! function_exists( 'WinkGatekeeper\Settings\get_transient' ) ) {
+		/**
+		 * get_transient 命名空间桩（【批 T3T4】向导保存提示条吸收器行为钉承载面——
+		 * 可编程 store 读取，缺键=false 同 WP 语义；store=下方 WpOptionStub::$transients，
+		 * 与 delete_transient 既有桩同键互操作：删后读即 false。记录语义不引入全局
+		 * WP 依赖，与 update_option/delete_transient 桩同约定）。
+		 *
+		 * @param string $transient transient 键。
+		 * @return mixed 有键=存值；缺键=false。
+		 */
+		function get_transient( string $transient ) {
+			$store = \WinkGatekeeper\Tests\WpOptionStub::$transients;
+			return array_key_exists( $transient, $store ) ? $store[ $transient ] : false;
+		}
+	}
+
+	if ( ! function_exists( 'WinkGatekeeper\Settings\wp_kses_post' ) ) {
+		/**
+		 * wp_kses_post 命名空间桩（【批 T3T4】render_wizard_save_notice 提示条文案过滤位
+		 * ——identity：单测无 kses 管线，过滤语义由生产语境 WP 全局函数承载；本桩只保
+		 * 渲染面可执行）。
+		 *
+		 * @param string $content 原文。
+		 * @return string 原文（identity）。
+		 */
+		function wp_kses_post( string $content ): string {
+			return $content;
 		}
 	}
 
@@ -603,6 +634,12 @@ namespace WinkGatekeeper\Settings {
 	 */
 	public static array $deleted_transients = array();
 
+	/**
+	 * @var array<string, mixed> 播种的 transient 值（【批 T3T4】get_transient 桩读取 store
+	 * ——delete_transient 桩删键即清同键，删后读=false）。
+	 */
+	public static array $transients = array();
+
 		/**
 		 * @param string $name    option 名。
 		 * @param mixed  $default 缺省值。
@@ -641,6 +678,7 @@ namespace WinkGatekeeper\Settings {
 		self::$options            = array();
 		self::$now                = 0;
 		self::$deleted_transients = array();
+		self::$transients         = array();
 	}
 	}
 

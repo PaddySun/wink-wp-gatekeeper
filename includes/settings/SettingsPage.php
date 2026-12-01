@@ -62,6 +62,21 @@ final class SettingsPage {
 	 */
 	const OPTION_WIZARD_STATE = 'wink_gatekeeper_wizard_state';
 
+	/**
+	 * 【批 T3T4·w70】WP 核心保存错误 transient 固定键（非本插件命名空间键——options.php
+	 * 落储 set_transient( 'settings_errors', …, 30 ) 与 admin-header.php 尾部 options-head.php
+	 * 的 settings_errors() 渲染读取两侧硬约定同名）。
+	 */
+	const CORE_SETTINGS_ERRORS_TRANSIENT = 'settings_errors';
+
+	/**
+	 * 【批 T3T4·w70】向导保存提示条 stash（absorb_wizard_save_notice 吸收面写入 /
+	 * render_wizard_save_notice 渲染面消费——单请求内传递，零持久化；空数组=无条）。
+	 *
+	 * @var array<int, mixed>
+	 */
+	private static array $wizard_notice_stash = array();
+
 	/** 【W3·批C·R5】向导状态三态闭集（缺省=无记录）。 */
 	const WIZARD_STATE_PENDING = 'pending';
 	const WIZARD_STATE_DONE    = 'done';
@@ -1338,12 +1353,15 @@ final class SettingsPage {
 				<span class="wk-muted">· <?php esc_html_e( 'First day on duty', 'wink-wp-gatekeeper' ); ?></span>
 			</p>
 
-			<?php /* 【批 FA-CACHE·w69】向导模式保存反馈缺口：render_wizard 历史上零
-			 * settings_errors 调用=保存成功/失败零提示（w69 实锤「无反应感」另一半）。
-			 * WP 标准提示条——options.php 302 回跳 settings-updated=true 时渲染
-			 * 「设置已保存」，失败时渲染错误条。位置=容器页头区、表单外上方（DOM
-			 * 结构其余原样——radio 联动/实录卡等 W6-C 面不动）。 */ ?>
-			<?php settings_errors(); ?>
+			<?php /* 【批 T3T4·w70】向导保存提示条=去重收敛件 render_wizard_save_notice()
+			 * （原 FA-CACHE settings_errors 调用退役——w70 真机实锤 ×2：核心 admin-header
+			 * →options-head.php 通道与本调用对同一 transient 双渲染；且实站外部 admin JS
+			 * 搬移面把 WP 原生 notice 形态条搬入 panel-1（hidden 面板）——w70「step=2 深
+			 * 链条在隐藏面板」/w71-02「步 3 落地帧未见条」同源）。本件=同位渲染 .wk-notice
+			 * 形态（搬移面不命中，w70b-10 同帧蓝条原位反证）+ 数据源=absorb_wizard_save_
+			 * notice 吸收的核心 transient（核心通道饥饿=同一回跳恰一条）；位置=容器页头
+			 * 区、表单外上方不变（不随步进面板显隐而消失/隐藏；DOM 其余原样）。 */ ?>
+			<?php self::render_wizard_save_notice(); ?>
 
 			<ol class="wk-stepper">
 				<li data-wk-goto="1"<?php echo 1 === $step ? ' class="on"' : ''; ?>><?php esc_html_e( 'Welcome', 'wink-wp-gatekeeper' ); ?></li>
@@ -1701,6 +1719,91 @@ final class SettingsPage {
 			<p class="wizard-exit wk-muted"><?php esc_html_e( 'Each “Next” step saves what you have filled in so far; ', 'wink-wp-gatekeeper' ); ?><a href="<?php echo esc_url( wp_nonce_url( admin_url( 'admin-post.php?action=' . self::ACTION_WIZARD_SKIP ), self::ACTION_WIZARD_SKIP ) ); ?>"><?php esc_html_e( 'Skip everything and go straight to settings →', 'wink-wp-gatekeeper' ); ?></a></p>
 		</div>
 		<?php
+	}
+
+	/**
+	 * 【批 T3T4·w70】向导保存提示条吸收器（Bootstrap::boot 挂 admin_notices）。
+	 *
+	 * 去重机制（×2 根因面）：本页=add_options_page（Settings 菜单子页），WP 核心
+	 * admin-header.php 尾部 `if ( 'options-general.php' === $parent_file )` 分支 require
+	 * options-head.php → 无条件 settings_errors()；批 FA-CACHE 加进 render_wizard 的
+	 * 显式调用与之并存 = 同一 transient 双渲染（settings_errors 无 render-once 守卫，
+	 * w70b-10 截图双条实锤）。本回调在 do_action( 'admin_notices' ) 内执行——先于核心
+	 * options-head require（admin-header.php 固定顺序：admin_notices → all_admin_notices
+	 * → parent_file 分支）：仅向导形态 + settings-updated=true 回跳时读走核心 transient
+	 * 入 stash 并 delete_transient；随后核心 settings_errors() 的 settings-updated 分支
+	 * 把 global 覆写为 get_transient()（已删→空）→ 核心零渲染，本页只剩 render_wizard_
+	 * save_notice() 单条输出=同一回跳恰一条。Tab 模式零触碰（wizard 门禁——核心通道
+	 * 照旧，Tab② 落地面已证工作）；实站外部 admin JS 搬移面只认 WP 原生 notice 形态
+	 * （w70b-10 同帧 .wk-notice 蓝条原位反证）——渲染侧换 .wk-notice 形态后条不再被
+	 * 搬入 hidden 面板（w70 step=2 深链 / w71-02 步 3 落地未见条同源）。
+	 *
+	 * @return void
+	 */
+	public static function absorb_wizard_save_notice(): void {
+		// phpcs:ignore WordPress.Security.NonceVerification.Recommended -- 只读导航展示参数，无写操作。
+		$page = isset( $_GET['page'] ) ? sanitize_key( wp_unslash( (string) $_GET['page'] ) ) : '';
+		if ( $page !== self::PAGE_SLUG || ! self::wizard_mode_active() ) {
+			return; // 他页/Tab 形态=零吸收零删除（核心通道照旧）。
+		}
+		// phpcs:ignore WordPress.Security.NonceVerification.Recommended -- 只读保存回跳标记，无写操作。
+		if ( ! isset( $_GET['settings-updated'] ) || 'true' !== (string) $_GET['settings-updated'] ) {
+			return; // 非保存 302 回跳=零条现状（条只语义=保存回执）。
+		}
+		$errors = get_transient( self::CORE_SETTINGS_ERRORS_TRANSIENT );
+		if ( ! is_array( $errors ) || array() === $errors ) {
+			return; // 空储（并发消费/30s 过期形态）=零 stash 零删除。
+		}
+		self::$wizard_notice_stash = $errors;
+		delete_transient( self::CORE_SETTINGS_ERRORS_TRANSIENT );
+	}
+
+	/**
+	 * 【批 T3T4·w70】向导保存提示条渲染件（render_wizard 容器页头区原位消费——
+	 * wizard-head 后、stepper 前、form 外上方=FA-CACHE ⑦ 位语义平移）。
+	 *
+	 * 形态=notice_yellow_bar 单源（.wk-notice 四级闭集；success/error/warning/info →
+	 * ok/danger/warn/info，闭集外回落 warn，updated 遗留别名随 success——core 5.3 前形
+	 * 态）；文案=核心 transient 数据（保存时已本地化——「设置已保存」等为 WP 自渲染
+	 * 件文案，零新 i18n 键）经 wp_kses_post 过滤（admin 管理面信息，链接/强调等排版
+	 * 标记保留，脚本类剔除=纵深面）。无 stash=零输出（「有话才出现」纪律）；stash 逐
+	 * 条 1:1 单渲染（标准保存回跳 stash=恰一条 settings_updated——单渲染面即 ×2 闭合）。
+	 *
+	 * @return void
+	 */
+	private static function render_wizard_save_notice(): void {
+		$errors = self::$wizard_notice_stash;
+		if ( array() === $errors ) {
+			return;
+		}
+		foreach ( $errors as $error ) {
+			$message = is_array( $error ) && is_string( $error['message'] ?? null ) ? $error['message'] : '';
+			if ( '' === $message ) {
+				continue; // 空文案条零渲染（防御面——核心形态 message 恒非空串）。
+			}
+			$type = is_array( $error ) && is_string( $error['type'] ?? null ) ? $error['type'] : '';
+			self::notice_yellow_bar( self::notice_level_for_type( $type ), '', wp_kses_post( $message ) );
+		}
+	}
+
+	/**
+	 * 【批 T3T4·w70】核心 settings error type → .wk-notice 四级映射（纯件）。
+	 *
+	 * @param string $type 核心 type（success|error|warning|info|updated 遗留别名；闭集外
+	 *                     回落 warn=「要留意」保底）。
+	 * @return string notice_yellow_bar 级别闭集 warn|danger|ok|info。
+	 */
+	private static function notice_level_for_type( string $type ): string {
+		if ( 'success' === $type || 'updated' === $type ) {
+			return 'ok';
+		}
+		if ( 'error' === $type ) {
+			return 'danger';
+		}
+		if ( 'info' === $type ) {
+			return 'info';
+		}
+		return 'warn';
 	}
 
 	/**

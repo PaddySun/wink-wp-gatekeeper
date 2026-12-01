@@ -188,6 +188,14 @@ final class Bootstrap {
 		// 一次 get_option + 一次 md5（零 delete 零日志零副作用）。
 		OptionCacheVerify::mount();
 
+		// 【批 T3T4·w70】向导保存提示条吸收器（×2 去重面）：本页=add_options_page 子页，
+		// 核心 admin-header.php 尾部 options-head.php 无条件 settings_errors() 与向导渲染
+		// 并存=同一 transient 双渲染（w70b-10 截图实锤）；本回调挂 admin_notices（先于核
+		// 心 options-head require——admin-header.php 固定顺序），仅向导形态+保存回跳时读
+		// 走核心 transient 并删除（核心通道饥饿→零渲染），Tab 模式核心通道照旧。回调自
+		// 带 page/wizard/settings-updated 三重门禁，他页面零触碰。
+		add_action( 'admin_notices', array( SettingsPage::class, 'absorb_wizard_save_notice' ) );
+
 		// 每日维护 cron（04 §3：90 天清理 + 滚动上限）。
 		add_action( EventsTable::HOOK_DAILY, array( EventsTable::class, 'daily_maintenance' ) );
 

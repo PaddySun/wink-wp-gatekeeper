@@ -16,6 +16,10 @@
  *       不符→走清理，语义如实钉）、Bootstrap::boot mount 接线钉（source-scan）。
  *   件2 向导反馈钉——render_wizard 输出含 settings_errors() 调用（source-scan；位置=
  *       容器页头区、form 外上方）。
+ *       【批 T3T4 翻钉注记 2026-12-01】该钉已翻转为去重渲染件钉
+ *       test_render_wizard_renders_dedup_notice_above_form（WP 原生 settings_errors()
+ *       调用退役——w70 实锤 ×2 双渲染根因面，翻钉理由见钉位注记；
+ *       WizardSaveNoticeDedupTest 承载吸收器/渲染新契约）。
  *
  * 桩注记：WinkGatekeeper\Stats 命名空间 get_option/wp_cache_delete/error_log 三桩由
  * tests/bootstrap.php 承载（批 FA-CACHE 新增——M6ADriverMeteringTest 族同款
@@ -235,15 +239,31 @@ namespace WinkGatekeeper\Tests {
 
 		/* ===============================================================
 		 * 件2 · 向导模式保存反馈钉（source-scan）
+		 * 【批 T3T4 翻钉注记 2026-12-01】原钉 test_render_wizard_calls_settings_errors_
+		 * above_form 翻转为下方去重渲染件钉。翻钉理由：w70 真机实锤 ×2 重复——WP 核心
+		 * admin-header.php 尾部 parent_file=options-general.php 分支 require
+		 * options-head.php 无条件 settings_errors()（本页=add_options_page 子页恒命中），
+		 * 与本调用对同一 transient 双渲染（settings_errors 无 render-once 守卫）；且实站
+		 * 外部 admin JS 搬移面把 WP 原生 notice 形态条搬入向导 panel-1（hidden 面板）
+		 * ——w70「step=2 深链条在隐藏面板」/w71-02「步 3 落地帧未见条」同源。位置语义
+		 * （容器页头区、form 外上方）平移保留到新渲染件 render_wizard_save_notice()
+		 * （.wk-notice 形态=搬移面不命中；absorb_wizard_save_notice 吸收核心 transient
+		 * =去重）。机制=替换而非位置迁移，钉体断言随批翻转（WizardSaveNoticeDedupTest
+		 * 承载新行为契约）。
 		 * =============================================================== */
 
-		public function test_render_wizard_calls_settings_errors_above_form(): void {
+		public function test_render_wizard_renders_dedup_notice_above_form(): void {
 			$body = self::body_of( self::settings_page_src(), 'render_wizard' );
 
-			$this->assertStringContainsString(
+			$this->assertStringNotContainsString(
 				'settings_errors()',
 				$body,
-				'向导模式必须渲染 WP 标准保存提示条（options.php 302 回跳 settings-updated=true 时「设置已保存」；失败时错误条）'
+				'【批 T3T4 翻转】WP 原生 settings_errors() 调用退役（×2 双渲染根因面——核心通道与本调用并存，见上翻钉注记）'
+			);
+			$this->assertStringContainsString(
+				'self::render_wizard_save_notice()',
+				$body,
+				'向导容器必须渲染去重提示条件（stash 单次渲染——核心 transient 已被 absorb_wizard_save_notice 吸收删除）'
 			);
 			$this->assertNotFalse(
 				strpos( $body, '<form' ),
@@ -251,8 +271,8 @@ namespace WinkGatekeeper\Tests {
 			);
 			self::assertLessThan(
 				strpos( $body, '<form' ),
-				(int) strpos( $body, 'settings_errors()' ),
-				'提示条位置=容器页头区、表单外上方（settings_errors() 调用必须先于 <form）'
+				(int) strpos( $body, 'self::render_wizard_save_notice()' ),
+				'提示条位置=容器页头区、表单外上方（FA-CACHE ⑦ 位语义平移——不随步进面板显隐而消失/隐藏）'
 			);
 		}
 	}
