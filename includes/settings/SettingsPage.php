@@ -1510,25 +1510,27 @@ final class SettingsPage {
 						</label>
 					</div>
 
-					<?php /* 两形态实录演示卡（【W6-C】用户 2026-11-21 提供 v0.9.1 实录 GIF 入库
+					<?php /* 两形态实录演示卡（【W6-C】用户 2026-11-21 提供 v0.9.1 实录入库
 					 * assets/img/——合成四步文字帧循环退役；引言行/说明行=「真实录屏」语义；
 					 * radio 联动=轻量 JS class 切换零状态语义，初始 .on 服务端按 $submit_flow
 					 * 渲染；img 非 CSS 动画件，减动效语境天然可看（登记不设守卫）；四步文字保留为无按钮卡下说明列表——③自动续提语义/④链路顺序为
-					 * GIF 画面不承载的独立信息。 */ ?>
+					 * 画面不承载的独立信息。【T5 换装 2026-12-01】动图 GIF → WebP（W10 档
+					 * q40×0.45 ⅓帧——zip 预算拍板，loop=0/时长/循环语义不变），width/height
+					 * 同步 W10 实际内在尺寸。 */ ?>
 					<div class="wk-flow-demo" id="wk-flow-demo">
 						<figure class="wk-flow-card<?php echo 'on_submit' === $submit_flow ? ' on' : ''; ?>" data-wk-flow-demo="on_submit">
 							<figcaption class="wk-flow-cap"><?php esc_html_e( 'No-button mode (current default)', 'wink-wp-gatekeeper' ); ?></figcaption>
 							<img class="wk-flow-gif"
-								src="<?php echo esc_url( WINK_GATEKEEPER_URL . 'assets/img/demo-trigger-nobutton.gif' ); ?>"
+								src="<?php echo esc_url( WINK_GATEKEEPER_URL . 'assets/img/demo-trigger-nobutton.webp' ); ?>"
 								alt="<?php echo esc_attr( __( 'No-button mode (current default)', 'wink-wp-gatekeeper' ) ); ?>"
-								loading="lazy" width="968" height="888" />
+								loading="lazy" width="436" height="400" />
 						</figure>
 						<figure class="wk-flow-card<?php echo 'button' === $submit_flow ? ' on' : ''; ?>" data-wk-flow-demo="button">
 							<figcaption class="wk-flow-cap"><?php esc_html_e( 'Classic button mode', 'wink-wp-gatekeeper' ); ?></figcaption>
 							<img class="wk-flow-gif"
-								src="<?php echo esc_url( WINK_GATEKEEPER_URL . 'assets/img/demo-trigger-classic.gif' ); ?>"
+								src="<?php echo esc_url( WINK_GATEKEEPER_URL . 'assets/img/demo-trigger-classic.webp' ); ?>"
 								alt="<?php echo esc_attr( __( 'Classic button mode', 'wink-wp-gatekeeper' ) ); ?>"
-								loading="lazy" width="980" height="738" />
+								loading="lazy" width="441" height="332" />
 						</figure>
 					</div>
 					<script>

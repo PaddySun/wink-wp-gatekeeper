@@ -67,17 +67,21 @@ final class W6CWizardRecordingTest extends TestCase {
 	 * 资产存在钉（MP4 防线：尺寸上限钉）
 	 * =============================================================== */
 
-	public function test_demo_gif_assets_present_and_size_bounded(): void {
-		foreach ( array( 'assets/img/demo-trigger-nobutton.gif', 'assets/img/demo-trigger-classic.gif' ) as $rel ) {
+	/* 【T5 换装 2026-12-01】资产格式 GIF → 动图 WebP（zip 预算拍板 W10 档）：
+	 * 翻钉理由=格式换型落地（同几何参数 WebP 比 GIF 小 ~35-40%，GIF 路线实测底线
+	 * 85.3KB 仍超 zip 预算且视觉先崩——前半 FINDINGS.md §2/§3）；MP4 红线语义不变
+	 * （尺寸上限钉 + 魔数钉换成 RIFF/WEBP；单断言正则一次核两端，断言计数持平）。 */
+	public function test_demo_webp_assets_present_and_size_bounded(): void {
+		foreach ( array( 'assets/img/demo-trigger-nobutton.webp', 'assets/img/demo-trigger-classic.webp' ) as $rel ) {
 			$path = __DIR__ . '/../' . $rel;
-			$this->assertFileExists( $path, "实录素材入库 {$rel}（用户 2026-11-21 提供 v0.9.1 实录）" );
+			$this->assertFileExists( $path, "实录素材入库 {$rel}（用户 2026-11-21 提供 v0.9.1 实录，T5 换装 WebP W10 档）" );
 			$size = (int) filesize( $path );
 			$this->assertGreaterThan( 0, $size, "{$rel} 非空" );
-			$this->assertLessThan( 600 * 1024, $size, "{$rel} 尺寸上限钉（防未来塞 MP4/大件——现值 407,670B 与 98,846B）" );
+			$this->assertLessThan( 600 * 1024, $size, "{$rel} 尺寸上限钉（防未来塞 MP4/大件——现值 33,108B 与 37,492B）" );
 			$handle = fopen( $path, 'rb' );
-			$magic  = (string) fread( $handle, 4 );
+			$magic  = (string) fread( $handle, 12 );
 			fclose( $handle );
-			$this->assertSame( 'GIF8', $magic, "{$rel} 为 GIF 格式（MP4 红线）" );
+			$this->assertMatchesRegularExpression( '/^RIFF.{4}WEBP/s', $magic, "{$rel} 为动图 WebP 格式（RIFF 魔数 + 8-12 字节 WEBP fourcc——MP4 红线语义不变）" );
 		}
 	}
 
@@ -88,8 +92,8 @@ final class W6CWizardRecordingTest extends TestCase {
 	public function test_wizard_renders_both_recording_cards(): void {
 		$wiz = self::body( 'render_wizard' );
 
-		$this->assertStringContainsString( "WINK_GATEKEEPER_URL . 'assets/img/demo-trigger-nobutton.gif'", $wiz, '无按钮实录 GIF 引用（插件 URL 拼接与 logo 同式）' );
-		$this->assertStringContainsString( "WINK_GATEKEEPER_URL . 'assets/img/demo-trigger-classic.gif'", $wiz, '经典按钮实录 GIF 引用' );
+		$this->assertStringContainsString( "WINK_GATEKEEPER_URL . 'assets/img/demo-trigger-nobutton.webp'", $wiz, '无按钮实录 WebP 引用（插件 URL 拼接与 logo 同式）' );
+		$this->assertStringContainsString( "WINK_GATEKEEPER_URL . 'assets/img/demo-trigger-classic.webp'", $wiz, '经典按钮实录 WebP 引用' );
 		$this->assertStringContainsString( 'loading="lazy"', $wiz, '懒加载' );
 		$this->assertStringContainsString( 'data-wk-flow-demo="on_submit"', $wiz, '无按钮卡联动锚' );
 		$this->assertStringContainsString( 'data-wk-flow-demo="button"', $wiz, '经典卡联动锚' );
