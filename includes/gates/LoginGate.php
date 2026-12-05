@@ -719,6 +719,31 @@ final class LoginGate extends AccountFormGate {
 	}
 
 	/**
+	 * wp_authenticate_application_password_errors @ 10：应用密码通道失败计数（【AUDIT-FIX
+	 * 2026-12·M2】）。
+	 *
+	 * 病灶：REST API 携带应用密码（Authorization 头）走 wp_authenticate_application_password，
+	 * 既不触发 wp_authenticate_user 也不经 XML-RPC 分支——应用密码喷洒/爆破此前不在任何
+	 * 计数/限速/IP 信誉覆盖内（WP 核心对该通道亦无速率兜底）。本钩子把该通道失败复用
+	 * wp_login_failed 的双信号计数链（invalid_application_password 落 classify_error_code
+	 * default 档=IP-only——与第三方码兜底口径一致；成功路径不进本钩子）。只计次不改判定，
+	 * 错误对象原样透传。
+	 *
+	 * @param \WP_Error|null      $error   应用密码认证错误（成功时 null/无码）。
+	 * @param \WP_User|false|null $user    已解析用户（失败时多为 false/null）。
+	 * @param array               $request 认证请求参数（未消费）。
+	 * @return \WP_Error|null 原样透传。
+	 */
+	public function hook_app_password_errors( $error, $user = null, $request = array() ) {
+		if ( ! is_wp_error( $error ) || array() === $error->get_error_codes() || ! $this->is_active() ) {
+			return $error;
+		}
+		$username = ( $user instanceof \WP_User ) ? $user->user_login : '';
+		$this->hook_wp_login_failed( $username, $error );
+		return $error;
+	}
+
+	/**
 	 * wp_login_failed @ 10, 2 参：双信号计数（XML-RPC 认证失败经同一动作照常计数）。
 	 *
 	 * @param string     $username 提交用户名。

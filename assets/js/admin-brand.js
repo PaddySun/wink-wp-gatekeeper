@@ -27,14 +27,9 @@
 	'use strict';
 
 	/* 【i18n 批 I-3】admin 侧 L10N 通道（Bootstrap admin_l10n 注入 wkAdminL10n；
-	 * 兜底=en 键文本——与注入值一致，zh 渲染走 po msgstr=原中文）。 */
-	var L10N = window.wkAdminL10n || {};
-	function l10n( key, fallback ) {
-		return L10N[ key ] || fallback;
-	}
-
-	/* 【i18n 批 I-3】admin 侧 L10N 通道（Bootstrap admin_l10n 注入 wkAdminL10n；
-	 * 兜底=en 键文本——与注入值一致，zh 渲染走 po msgstr=原中文）。 */
+	 * 兜底=en 键文本——与注入值一致，zh 渲染走 po msgstr=原中文）。
+	 * 【AUDIT-FIX 2026-12·L10】合并事故残留：本定义块曾逐字重复两份（后者覆盖前者，
+	 * 无功能影响但污染 diff 审查）——收敛为单份。 */
 	var L10N = window.wkAdminL10n || {};
 	function l10n( key, fallback ) {
 		return L10N[ key ] || fallback;

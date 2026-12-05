@@ -553,9 +553,12 @@ DDL;
 		);
 
 		for ( $attempt = 0; $attempt <= self::INSERT_RETRIES; $attempt++ ) {
+			/* 【AUDIT-FIX 2026-12·L5】MAX 改按序号段数值化排序取队头——字典序 MAX 在当日
+			 * 序号进位到 5 位（>9999）后恒回 4 位最大值（'9999'>'10000'），next_from_max
+			 * 恒产已存在编号 → UNIQUE 冲突重试 4 次同值全败（当日事件静默丢失）。 */
 			$max = $wpdb->get_var(
 				$wpdb->prepare(
-					"SELECT MAX(event_no) FROM {$table} WHERE event_no LIKE %s", // phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared
+					"SELECT event_no FROM {$table} WHERE event_no LIKE %s ORDER BY CAST(SUBSTRING_INDEX(event_no, '-', -1) AS UNSIGNED) DESC, event_no DESC LIMIT 1", // phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared
 					'WK-' . $today . '-%'
 				)
 			);

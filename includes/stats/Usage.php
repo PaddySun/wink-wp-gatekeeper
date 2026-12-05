@@ -182,13 +182,16 @@ final class Usage {
 		}
 		$pending           = self::$pending;
 		self::$pending     = array();
-		$usage             = get_option( self::OPTION_NAME, null );
-		foreach ( $pending as $key => $count ) {
-			for ( $i = 0; $i < $count; $i++ ) {
-				$usage = self::bump( is_array( $usage ) ? $usage : self::seed(), current_time( 'Y-m-d' ), $key );
+		/* 【AUDIT-FIX 2026-12·M3】RMW 临界区（RmwLock）——用量树并发丢计数收口。 */
+		RmwLock::run( 'usage', function () use ( $pending ): void {
+			$usage = get_option( self::OPTION_NAME, null );
+			foreach ( $pending as $key => $count ) {
+				for ( $i = 0; $i < $count; $i++ ) {
+					$usage = self::bump( is_array( $usage ) ? $usage : self::seed(), current_time( 'Y-m-d' ), $key );
+				}
 			}
-		}
-		update_option( self::OPTION_NAME, $usage, false );
+			update_option( self::OPTION_NAME, $usage, false );
+		} );
 	}
 
 	/**
@@ -233,8 +236,11 @@ final class Usage {
 	 * @return void
 	 */
 	public static function mark_report_at_option( int $ts ): void {
-		$usage = get_option( self::OPTION_NAME, null );
-		$usage = self::mark_report_at( is_array( $usage ) ? $usage : self::seed(), $ts );
-		update_option( self::OPTION_NAME, $usage, false );
+		/* 【AUDIT-FIX 2026-12·M3】RMW 临界区（RmwLock）——上报时刻标记并发覆盖收口。 */
+		RmwLock::run( 'usage', function () use ( $ts ): void {
+			$usage = get_option( self::OPTION_NAME, null );
+			$usage = self::mark_report_at( is_array( $usage ) ? $usage : self::seed(), $ts );
+			update_option( self::OPTION_NAME, $usage, false );
+		} );
 	}
 }

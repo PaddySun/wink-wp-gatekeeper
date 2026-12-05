@@ -246,13 +246,17 @@ final class StatsCache {
 			return; // 统计开关显式关：不计数（事件表落库口径不受影响——写入矩阵独立）。
 		}
 
-		$cache   = get_option( self::OPTION_NAME, null );
-		$cache   = is_array( $cache ) ? $cache : self::seed();
-		$cache   = self::incr( $cache, current_time( 'Ymd' ), $gate, $driver, $verdict );
-		$updated = update_option( self::OPTION_NAME, $cache, false );
-		if ( false === $updated ) {
-			error_log( '[wink-wp-gatekeeper] 统计计数写入失败（update_option 返回 false）：option=' . self::OPTION_NAME ); // phpcs:ignore WordPress.PHP.DevelopmentFunctions.error_log_error_log
-		}
+		/* 【AUDIT-FIX 2026-12·M3】RMW 临界区（RmwLock）——并发评论下丢计数收口；降级语义
+		 * 见 RmwLock 类注（无持久对象缓存主机维持现行行为）。 */
+		RmwLock::run( 'stats', function () use ( $gate, $driver, $verdict ): void {
+			$cache   = get_option( self::OPTION_NAME, null );
+			$cache   = is_array( $cache ) ? $cache : self::seed();
+			$cache   = self::incr( $cache, current_time( 'Ymd' ), $gate, $driver, $verdict );
+			$updated = update_option( self::OPTION_NAME, $cache, false );
+			if ( false === $updated ) {
+				error_log( '[wink-wp-gatekeeper] 统计计数写入失败（update_option 返回 false）：option=' . self::OPTION_NAME ); // phpcs:ignore WordPress.PHP.DevelopmentFunctions.error_log_error_log
+			}
+		} );
 	}
 
 	/**
@@ -271,13 +275,16 @@ final class StatsCache {
 			return; // 统计开关显式关：不计数（与 record() 同口径）。
 		}
 
-		$cache   = get_option( self::OPTION_NAME, null );
-		$cache   = is_array( $cache ) ? $cache : self::seed();
-		$cache   = self::bump_attempts( $cache, current_time( 'Ymd' ), $gate );
-		$updated = update_option( self::OPTION_NAME, $cache, false );
-		if ( false === $updated ) {
-			error_log( '[wink-wp-gatekeeper] 统计 attempts 写入失败（update_option 返回 false）：option=' . self::OPTION_NAME ); // phpcs:ignore WordPress.PHP.DevelopmentFunctions.error_log_error_log
-		}
+		/* 【AUDIT-FIX 2026-12·M3】RMW 临界区（RmwLock）——attempts 计数同收口。 */
+		RmwLock::run( 'stats', function () use ( $gate ): void {
+			$cache   = get_option( self::OPTION_NAME, null );
+			$cache   = is_array( $cache ) ? $cache : self::seed();
+			$cache   = self::bump_attempts( $cache, current_time( 'Ymd' ), $gate );
+			$updated = update_option( self::OPTION_NAME, $cache, false );
+			if ( false === $updated ) {
+				error_log( '[wink-wp-gatekeeper] 统计 attempts 写入失败（update_option 返回 false）：option=' . self::OPTION_NAME ); // phpcs:ignore WordPress.PHP.DevelopmentFunctions.error_log_error_log
+			}
+		} );
 	}
 
 	/**
