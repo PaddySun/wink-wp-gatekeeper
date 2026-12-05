@@ -9,10 +9,13 @@
 /composer.lock       export-ignore
 /.gitattributes      export-ignore
 /.gitignore          export-ignore
+/docs                export-ignore
 
 # LICENSE 与 readme.txt 随发行包走（GPL §6 要求源码分发携带许可文本；WP.org 发行惯例）。
 # composer.json/composer.lock export-ignore 依据：G5 运行时零 composer 依赖，require-dev
 # 纯工具链，插件运行完全不读取——保留在 zip 内只会误导"需要 vendor/"的使用者。
+# docs = GitHub 展示面（README 插图 docs/img/ + 版本发布说明 docs/release/），仅服务仓库页面，
+# 不入发行 zip——保护发行 zip 约 1.1MB 的尺寸硬门。README.md 保持默认随包（WP 惯例不排除）。
 
 # 行尾规范化（build-zip.sh 必须是 LF，否则 Git Bash 下执行报错）
 *.sh                 text eol=lf
