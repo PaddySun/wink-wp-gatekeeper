@@ -68,12 +68,6 @@ final class TencentCaptchaDriver implements CaptchaDriverInterface {
 	public const DISASTER_POLICY_BLOCK = 'block';
 
 	/**
-	 * 容灾票时间戳最大允许漂移（秒）——【AUDIT-FIX 2026-12·M1】容灾票在前端加载失败时
-	 * 即刻生成，允许日级时钟偏差（前端/服务器时钟不同步的真人容灾窗口）。
-	 */
-	public const DISASTER_TICKET_MAX_DRIFT = 86400;
-
-	/**
 	 * 传输终态拦截文案（02 §5 降级矩阵 captcha 行——不设开关；M4 文案键扩展时迁 Copywork）。
 	 */
 	private const MSG_TRANSPORT = 'The verification service is temporarily unavailable — please try again later, or refresh the page and retry.'; // i18n 批 I-3：值同步 en（消费位字面量 __()，zh 走 po）。
@@ -470,29 +464,6 @@ final class TencentCaptchaDriver implements CaptchaDriverInterface {
 	}
 
 	/**
-	 * 标准容灾票结构校验（【AUDIT-FIX 2026-12·M1】纯函数）。
-	 *
-	 * 官方格式（验证码文档「业务容灾方案」）：trerror_{前端错误码}_{CaptchaAppId}_{时间戳}。
-	 * 校验三段：① 严格正则 trerror_\d{3,6}_\d+_\d{10}；② CaptchaAppId 段与站点配置一致；
-	 * ③ 时间戳为 10 位秒级且与当前漂移 ≤ 86400 秒。
-	 *
-	 * @param string $ticket 票据原文。
-	 * @param int    $app_id 站点 CaptchaAppId。
-	 * @param int    $now    当前时间戳。
-	 * @return bool
-	 */
-	public static function is_wellformed_disaster_ticket( string $ticket, int $app_id, int $now ): bool {
-		if ( ! preg_match( '/^trerror_(\d{3,6})_(\d+)_(\d{10})$/', $ticket, $m ) ) {
-			return false;
-		}
-		if ( (int) $m[2] !== $app_id ) {
-			return false; // CaptchaAppId 段必须与本站配置一致（异源票据=伪造面）。
-		}
-		$ts = (int) $m[3];
-		return abs( $now - $ts ) <= self::DISASTER_TICKET_MAX_DRIFT;
-	}
-
-	/**
 	 * 前端资产入队（WP 边界方法）：适配器脚本由 Bootstrap 注册 handle，此处仅入队。
 	 */
 	public function enqueue_assets(): void {
@@ -506,24 +477,12 @@ final class TencentCaptchaDriver implements CaptchaDriverInterface {
 	/**
 	 * CaptchaCode + Ticket → 判定映射（05 §1.1 错误映射矩阵）。
 	 *
-	 * 【AUDIT-FIX 2026-12·M1】容灾票结构校验：仅前缀探测（strpos 'trerror'）不足以区分
-	 * 真容灾票与伪造票——ticket 是客户端可控的 $_POST 值，攻击者可拼任意 trerror 开头串
-	 * 借 allow 档绕过验证码。官方标准容灾票格式（验证码文档「票据校验返回不同
-	 * CaptchaCode 该如何处理」）= trerror_{前端错误码}_{CaptchaAppId}_{10位时间戳}。
-	 * 调用方传 $app_id/$now 时（生产路径 consume_result_tri）执行：① 严格正则结构；
-	 * ② CaptchaAppId 段必须与站点配置一致；③ 时间戳漂移 ≤ 86400 秒（容灾票在前端
-	 * 加载失败时即刻生成，允许日级时钟偏差）。结构不符 → 按 block 拦（rule=
-	 * CaptchaCode=21/trerror-malformed）。两参缺省（纯函数契约/既有单测形态）保持
-	 * 原前缀语义——生产路径恒传参。
-	 *
 	 * @param int    $code   CaptchaCode。
 	 * @param string $ticket 本次票据（trerror 前缀探测）。
 	 * @param string $policy 容灾策略（allow 默认/block——02 §2.1 disasterPolicy 消费方传入）。
-	 * @param int|null $app_id 站点 CaptchaAppId（生产传入；null=跳过结构校验）。
-	 * @param int|null $now    当前时间戳（生产传入；null=跳过时间窗校验）。
 	 * @return array{pass: bool, copy_key: string, hint: string, hint_kind: string, rule: string, disaster: bool}
 	 */
-	public static function verdict_for( int $code, string $ticket, string $policy = self::DISASTER_POLICY_ALLOW, ?int $app_id = null, ?int $now = null ): array {
+	public static function verdict_for( int $code, string $ticket, string $policy = self::DISASTER_POLICY_ALLOW ): array {
 		// 官方容灾语义：Code 21 + trerror 前缀票据 = 前端自动容灾生成的容灾票。
 		// allow（默认）= 按通过放行（限速在 consume_result 内判——需要 IP）；block = 安全优先直拦。
 		if ( 21 === $code && 0 === strpos( $ticket, 'trerror' ) ) {
@@ -534,20 +493,6 @@ final class TencentCaptchaDriver implements CaptchaDriverInterface {
 					'hint'      => __( 'Refresh the page and try again.', 'wink-wp-gatekeeper' ),
 					'hint_kind' => 'refresh',
 					'rule'      => 'CaptchaCode=21/trerror-blocked',
-					'disaster'  => true,
-				);
-			}
-			/* 【AUDIT-FIX 2026-12·M1】结构校验（生产路径 $app_id/$now 恒传）：
-			 * trerror_{错误码}_{CaptchaAppId}_{时间戳}——app 端不符/时间漂移超窗/格式
-			 * 不符一律视为伪造票按 block 拦（disaster=true 保持——限频器同判记账）。 */
-			if ( null !== $app_id && null !== $now
-				&& ! self::is_wellformed_disaster_ticket( $ticket, $app_id, $now ) ) {
-				return array(
-					'pass'      => false,
-					'copy_key'  => 'captcha_failed',
-					'hint'      => __( 'Refresh the page and try again.', 'wink-wp-gatekeeper' ),
-					'hint_kind' => 'refresh',
-					'rule'      => 'CaptchaCode=21/trerror-malformed',
 					'disaster'  => true,
 				);
 			}
@@ -680,11 +625,7 @@ final class TencentCaptchaDriver implements CaptchaDriverInterface {
 
 		$response = $result->data()['Response'];
 		$code     = (int) ( $response['CaptchaCode'] ?? 0 );
-		$mapped   = self::verdict_for( $code, $ticket, $this->disaster_policy,
-			isset( $this->credentials['app_id'] ) ? (int) $this->credentials['app_id'] : -1,
-			time() );
-		/* 【AUDIT-FIX 2026-12·R2】app_id 缺失（未配置态）传 -1 恒不匹配——容灾分支按
-		 * trerror-malformed 拦，不退化回纯前缀语义（复审 low：缺配置档 fail-closed）。 */
+		$mapped   = self::verdict_for( $code, $ticket, $this->disaster_policy );
 
 		/* 容灾放行限速（C1：allow 档每 IP 每小时 DISASTER_LIMIT 次，超出按 block 拦）——
 		 * 限速器未装配（单测默认/fail-open）时不设限，与 v1.2「恒放行」行为一致。 */

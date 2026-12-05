@@ -346,7 +346,7 @@ class OpenAiCompatibleReviewDriver implements ReviewDriverInterface {
 			return;
 		}
 		// 默认 WP 通道：option 读改写 + 滚动修剪（【AUDIT-FIX 2026-12·M3】RMW 临界区）。
-		RmwLock::run( 'llm_usage', function (): void {
+		RmwLock::run( 'llm_usage', function () use ( $prompt_tokens, $completion_tokens ): void {
 			$usage = get_option( LlmUsage::OPTION_NAME, array() );
 			$usage = is_array( $usage ) ? $usage : array();
 			$usage = LlmUsage::record( $usage, LlmUsage::CALLER_REVIEW, $prompt_tokens, $completion_tokens, ( $this->clock )() );
