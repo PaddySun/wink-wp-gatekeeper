@@ -681,8 +681,10 @@ final class TencentCaptchaDriver implements CaptchaDriverInterface {
 		$response = $result->data()['Response'];
 		$code     = (int) ( $response['CaptchaCode'] ?? 0 );
 		$mapped   = self::verdict_for( $code, $ticket, $this->disaster_policy,
-			isset( $this->credentials['app_id'] ) ? (int) $this->credentials['app_id'] : null,
+			isset( $this->credentials['app_id'] ) ? (int) $this->credentials['app_id'] : -1,
 			time() );
+		/* 【AUDIT-FIX 2026-12·R2】app_id 缺失（未配置态）传 -1 恒不匹配——容灾分支按
+		 * trerror-malformed 拦，不退化回纯前缀语义（复审 low：缺配置档 fail-closed）。 */
 
 		/* 容灾放行限速（C1：allow 档每 IP 每小时 DISASTER_LIMIT 次，超出按 block 拦）——
 		 * 限速器未装配（单测默认/fail-open）时不设限，与 v1.2「恒放行」行为一致。 */
