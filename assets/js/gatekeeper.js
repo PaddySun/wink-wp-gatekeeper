@@ -601,7 +601,25 @@
 					: 'Your comment is being checked, please wait…' );
 				submitControls( submitForm ).forEach( function ( control ) {
 					control.disabled = true; // 防重复提交（本次提交已在途，禁用无碍）。
+					/* 【AUDIT-FIX 2026-12·L7】打标供失败还原：AJAX 评论主题在 submit 时
+					 * preventDefault + fetch 提交，失败不跳转——原实现无还原路径，提交控件
+					 * 永久卡死。打 data-wk-gate-disabled 标志后，本表单的
+					 * wk-gate-verify-failed 监听（下方）即可识别并还原插件自己禁用的控件。 */
+					control.setAttribute( 'data-wk-gate-disabled', '1' );
 				} );
+				/* 【AUDIT-FIX 2026-12·L7】等待期失败还原：容器派发的 wk-gate-verify-failed
+				 * （bubbles=true）冒泡至表单——还原本监听此前禁用且打过标的控件。 */
+				if ( submitForm.getAttribute( 'data-wk-fail-restore' ) !== '1' ) {
+					submitForm.setAttribute( 'data-wk-fail-restore', '1' );
+					submitForm.addEventListener( 'wk-gate-verify-failed', function () {
+						submitControls( submitForm ).forEach( function ( control ) {
+							if ( control.getAttribute( 'data-wk-gate-disabled' ) === '1' ) {
+								control.disabled = false;
+								control.removeAttribute( 'data-wk-gate-disabled' );
+							}
+						} );
+					}, false );
+				}
 			}, false );
 		}
 

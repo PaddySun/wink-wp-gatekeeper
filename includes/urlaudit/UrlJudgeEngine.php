@@ -16,6 +16,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 
 use WinkGatekeeper\Http\RemoteClient;
 use WinkGatekeeper\Stats\LlmUsage;
+use WinkGatekeeper\Stats\RmwLock;
 use WinkGatekeeper\Stats\Usage;
 
 /**
@@ -212,11 +213,14 @@ final class UrlJudgeEngine {
 	 * @return void
 	 */
 	private function record_usage( string $caller, int $prompt_tokens, int $completion_tokens ): void {
-		$usage = get_option( LlmUsage::OPTION_NAME, array() );
-		$usage = is_array( $usage ) ? $usage : array();
-		$now   = time();
-		$usage = LlmUsage::record( $usage, $caller, $prompt_tokens, $completion_tokens, $now );
-		update_option( LlmUsage::OPTION_NAME, LlmUsage::prune( $usage, null, $now ), false );
+		/* 【AUDIT-FIX 2026-12·M3】RMW 临界区（RmwLock）——LLM 用量并发丢计数收口。 */
+		RmwLock::run( 'llm_usage', function () use ( $caller, $prompt_tokens, $completion_tokens ): void {
+			$usage = get_option( LlmUsage::OPTION_NAME, array() );
+			$usage = is_array( $usage ) ? $usage : array();
+			$now   = time();
+			$usage = LlmUsage::record( $usage, $caller, $prompt_tokens, $completion_tokens, $now );
+			update_option( LlmUsage::OPTION_NAME, LlmUsage::prune( $usage, null, $now ), false );
+		} );
 	}
 }
 

@@ -48,6 +48,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 use WinkGatekeeper\Gates\AtomicCounter;
 use WinkGatekeeper\Http\RemoteClient;
 use WinkGatekeeper\Stats\LlmUsage;
+use WinkGatekeeper\Stats\RmwLock;
 use WinkGatekeeper\Stats\Usage;
 use WinkGatekeeper\Verdict;
 
@@ -884,12 +885,15 @@ final class UrlAuditWorker {
 	 * @return void
 	 */
 	public function default_incr_push( int $id ): void {
-		$queue = get_option( self::OPTION_INCR_QUEUE, array() );
-		$queue = is_array( $queue ) ? $queue : array();
-		if ( ! in_array( $id, $queue, true ) ) {
-			$queue[] = $id;
-			update_option( self::OPTION_INCR_QUEUE, $queue, false );
-		}
+		/* 【AUDIT-FIX 2026-12·M3】RMW 临界区（RmwLock）——并发入队丢件收口。 */
+		RmwLock::run( 'url_queue', function () use ( $id ): void {
+			$queue = get_option( self::OPTION_INCR_QUEUE, array() );
+			$queue = is_array( $queue ) ? $queue : array();
+			if ( ! in_array( $id, $queue, true ) ) {
+				$queue[] = $id;
+				update_option( self::OPTION_INCR_QUEUE, $queue, false );
+			}
+		} );
 	}
 
 	/**
@@ -897,13 +901,16 @@ final class UrlAuditWorker {
 	 * @return int[]
 	 */
 	public function default_incr_take( int $limit ): array {
-		$queue = get_option( self::OPTION_INCR_QUEUE, array() );
-		$queue = is_array( $queue ) ? array_map( 'intval', $queue ) : array();
-		$take  = array_slice( $queue, 0, $limit );
-		if ( array() !== $take ) {
-			update_option( self::OPTION_INCR_QUEUE, array_slice( $queue, count( $take ) ), false );
-		}
-		return $take;
+		/* 【AUDIT-FIX 2026-12·M3】RMW 临界区（RmwLock）——take 后整写覆盖丢件收口。 */
+		return RmwLock::run( 'url_queue', function () use ( $limit ): array {
+			$queue = get_option( self::OPTION_INCR_QUEUE, array() );
+			$queue = is_array( $queue ) ? array_map( 'intval', $queue ) : array();
+			$take  = array_slice( $queue, 0, $limit );
+			if ( array() !== $take ) {
+				update_option( self::OPTION_INCR_QUEUE, array_slice( $queue, count( $take ) ), false );
+			}
+			return $take;
+		} );
 	}
 
 	/**
@@ -916,12 +923,15 @@ final class UrlAuditWorker {
 	 * @return int[]
 	 */
 	public function default_batch_ids( int $limit, array $exclude_ids = array() ): array {
-		$queue = $this->batch_queue_read();
-		$take  = array_slice( $queue, 0, max( 0, $limit ) );
-		if ( array() !== $take ) {
-			$this->batch_queue_write( array_slice( $queue, count( $take ) ) );
-		}
-		return array_map( 'intval', $take );
+		/* 【AUDIT-FIX 2026-12·M3】RMW 临界区（RmwLock）——批量车道 take 后整写覆盖丢件收口。 */
+		return RmwLock::run( 'url_queue', function () use ( $limit ): array {
+			$queue = $this->batch_queue_read();
+			$take  = array_slice( $queue, 0, max( 0, $limit ) );
+			if ( array() !== $take ) {
+				$this->batch_queue_write( array_slice( $queue, count( $take ) ) );
+			}
+			return array_map( 'intval', $take );
+		} );
 	}
 
 	/**

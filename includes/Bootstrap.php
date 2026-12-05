@@ -797,6 +797,9 @@ final class Bootstrap {
 			// 计数：失败自增（双信号错误码分类；XML-RPC 认证失败经同一动作照常计数）/成功清零。
 			add_action( 'wp_login_failed', array( $this->login_gate, 'hook_wp_login_failed' ), 10, 2 );
 			add_action( 'wp_login', array( $this->login_gate, 'hook_wp_login' ), 10, 1 );
+			// 【AUDIT-FIX 2026-12·M2】应用密码通道（REST Authorization 头）失败计数——该通道
+			// 此前不在 wp_login_failed 覆盖内（wp_authenticate_application_password 独立路径）。
+			add_filter( 'wp_authenticate_application_password_errors', array( $this->login_gate, 'hook_app_password_errors' ), 10, 3 );
 			// 渲染：login_form 动作（仅 login 表单内触发——v1.4 勘误后判定法）+ login_form_middle filter。
 			add_action( 'login_form', array( $this->login_gate, 'render_login_form' ), 10, 0 );
 			add_filter( 'login_form_middle', array( $this->login_gate, 'filter_login_form_middle' ), 10, 1 );
@@ -1133,15 +1136,8 @@ final class Bootstrap {
 			'wk_trust_hint' => __( 'Old friend, no verification needed', 'wink-wp-gatekeeper' ),
 			// 【i18n 批 I-3】checking_submit 补录（gatekeeper.js 真实提交等待期 Toast 此前读
 			// wkGateL10n.checking_submit 恒缺键走 zh 兜底——本批扩键集，zh msgstr=原兜底原文）。
-			'checking_submit' => __( 'Your comment is being checked, please wait…', 'wink-wp-gatekeeper' ),
-			// 【i18n 批 I-3】checking_submit 补录（gatekeeper.js 真实提交等待期 Toast 此前读
-			// wkGateL10n.checking_submit 恒缺键走 zh 兜底——本批扩键集，zh msgstr=原兜底原文）。
-			'checking_submit' => __( 'Your comment is being checked, please wait…', 'wink-wp-gatekeeper' ),
-			// 【i18n 批 I-3】checking_submit 补录（gatekeeper.js 真实提交等待期 Toast 此前读
-			// wkGateL10n.checking_submit 恒缺键走 zh 兜底——本批扩键集，zh msgstr=原兜底原文）。
-			'checking_submit' => __( 'Your comment is being checked, please wait…', 'wink-wp-gatekeeper' ),
-			// 【i18n 批 I-3】checking_submit 补录（gatekeeper.js 真实提交等待期 Toast 此前读
-			// wkGateL10n.checking_submit 恒缺键走 zh 兜底——本批扩键集，zh msgstr=原兜底原文）。
+			// 【AUDIT-FIX 2026-12·L10】合并事故残留：同键字面量重复 4 次（PHP 取末值无功能影响，
+			// 但 i18n 统计失真且后续编辑易错改非末位条目）——收敛为单条。
 			'checking_submit' => __( 'Your comment is being checked, please wait…', 'wink-wp-gatekeeper' ),
 			// 【W2·无按钮模式】submit-gate 模块文案（0.8.4，gatekeeper.js 消费——Toast 单例播报；
 			// 无按钮语境的「重试」=再点一次提交）。
