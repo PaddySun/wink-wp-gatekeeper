@@ -85,7 +85,7 @@ final class I18nInfraTest extends TestCase {
 		// （Text Domain 翻新为 wink-wp-gatekeeper 后 make-pot 纳入 Name/Description/
 		// PluginURI/Author）+ 1 头部空 msgid；msgctxt 4 条（call-count/error-count/
 		// drill-active/audit-running）各计一行 msgid。
-		self::assertSame( 1382, $count, 'pot ^msgid 行数 === 1382（【0.9.10 批②】+2=百度 reject_types_to_review 待审化新键两串（Tab③ 高级折叠行 label「Review-downgrade hit types」+ description 串——三云审唯一无软化档者的站长侧误杀防线，tencent_tms.reject_score 先例同语义）；此前基线 1380=i18n 批 I-3 收编 1369 后【0.9.3 批 T8】-1 旧占位 +2 新串；【W6-A】+18 新键 -6 退役键（两灰字行）；【W6-A2】fluentcomments status 键换文 -1/+1（计数不变）；【W6-C】向导实录接入 -2/+4=1383 唯一 msgid；【批 N1】−5（向导步 1 五键退役）=1379 行；【批 T2】make-pot 再生成 +1=插件头 Author URI meta 首提=1380 行；_n 18 处 msgid_plural 另计；插件头 5 元数据已英文化）' );
+		self::assertSame( 1385, $count, 'pot ^msgid 行数 === 1385（【0.9.10 批③】+3=IP 解析失真看门黄条三串（设置页顶部黄条 hd+p 两串「Proxy forwarding headers are present but being ignored」+正文 + 诊断面板状态行一串——DIAG 候选 2 看门件；direct 档复用 proxy_header_conflict 单一来源）；【0.9.10 批②】+2=百度 reject_types_to_review 待审化新键两串；此前基线 1380=【0.9.3 批 T8】1379+Author URI meta+1；更早=I-3 收编 1369 后 T8 -1+2、W6-A +18-6、W6-A2 ±1、W6-C -2+4=1383、批 N1 −5=1379；_n 18 处 msgid_plural 另计；插件头 5 元数据已英文化）' );
 	}
 
 	public function test_pot_first_entry_is_empty_translation_template(): void {
@@ -172,7 +172,7 @@ final class I18nInfraTest extends TestCase {
 		// 热修键在内）→ 1346 + 16 = 1362 翻译条 + 头部空 msgid = 1363。
 		// 【0.9.3 批 T8】Tab⑧ pingback 行状态化：-1 旧占位 why 文案 +2 新串（徽标+状态
 		// 说明）→ 1362 - 1 + 2 = 1363 翻译条 + 头部空 msgid = 1364。
-		self::assertSame( 1375, $count, 'zh_CN po ^msgid === 1375（【0.9.10 批②】+2=reject_types_to_review 两新键入 po（label「直拒降待审命中类型」+ description 全译条，zh≠"" 形态）=1374 翻译条 + 头部空 msgid；此前基线 1373=【W6-C】1375 -2 退役 +4 新键=1377；【批 N1】−5=1372 翻译条 + 头部空 msgid；0.9.3 批 T8：1363 翻译条 + 头部空 msgid；【W6-A】+18 新键 -6 退役键（Tab⑧ 两灰字行六键转 retired 旗标不入 po）；【W6-A2】fluentcomments status 键换文 -1/+1）' );
+		self::assertSame( 1378, $count, 'zh_CN po ^msgid === 1378（【0.9.10 批③】+3=IP 失真看门黄条三键入 po=1377 翻译条 + 头部空 msgid；【0.9.10 批②】+2=reject_types_to_review 两新键=1375；此前基线 1373=【W6-C】1375 -2 退役 +4 新键=1377、批 N1 −5=1372 翻译条+头部空 msgid、0.9.3 批 T8 1363+头部空 msgid、W6-A +18-6、W6-A2 -1/+1）' );
 	}
 
 	/**

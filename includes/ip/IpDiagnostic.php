@@ -92,6 +92,7 @@ final class IpDiagnostic {
 	 *   effective: array{ip: string, ip_src: string, whitelisted: bool},
 	 *   flag: bool,
 	 *   custom_header: string,
+	 *   forward_ignored: bool,
 	 *   trusted: array{rows: array<int, array{label: string, count: int, kind: string}>, verified: ?string, stale: bool, age_days: ?int, invalid: string[]}
 	 * }
 	 */
@@ -158,15 +159,69 @@ final class IpDiagnostic {
 			$has_flag = ( null === IpResolver::header_value( $server, $header_name ) );
 		}
 
+		// 【0.9.10·批③】转发头失真看门态（forward_header_ignored 纯函数单一来源——
+		// 诊断面板状态行与设置页顶部黄条同源消费；零行为外泄，纯提醒面）。
+		$forward_ignored = self::forward_header_ignored( $server, $network_settings );
+
 		return array(
-			'mode'          => $mode,
-			'remote'        => $remote,
-			'headers'       => $headers,
-			'effective'     => $effective,
-			'flag'          => $has_flag,
-			'custom_header' => $header_name,
-			'trusted'       => self::trusted_rows( $network_settings, $trusted_set, $now ),
+			'mode'             => $mode,
+			'remote'           => $remote,
+			'headers'          => $headers,
+			'effective'        => $effective,
+			'flag'             => $has_flag,
+			'custom_header'    => $header_name,
+			'forward_ignored'  => $forward_ignored,
+			'trusted'          => self::trusted_rows( $network_settings, $trusted_set, $now ),
 		);
+	}
+
+	/**
+	 * 转发头失真看门判定（【0.9.10·批③】纯函数，零 WP 依赖）。
+	 *
+	 * 病灶（DIAG-A站误拦-2026-12-02 候选 2 / 嫌疑#1 看门面）：受信网段清单过期 / CDN
+	 * 轮换新网段 → 转发头静默回到 ignored_untrusted → IP 面全乱（TrustStub ip_hash /
+	 * VerifyCache 键 / 限流桶三族语义整体污染）——现状仅诊断面板可人工发现，站长零感知。
+	 * 「CDN 族转发头在场但被忽略」两形态合一告警：
+	 *   direct 模式 → IpResolver::proxy_header_conflict 单一来源复用（头在场=被 direct
+	 *   隐性忽略——既有 Tab④ 判定不另起炉灶）；
+	 *   非 direct 模式（xff/traverse/custom_header）→ 典型代理头族
+	 *   （IpResolver::PROXY_HEADER_SERVER_KEYS 单一来源，不写死头名）在场 且
+	 *   resolve() 五态 ip_src=ignored_untrusted（头在场但对端不再受信被忽略）→ true；
+	 *   头族全缺 → 恒 false（真直连/无头环境零告警噪音）。
+	 * 零行为外泄红线：纯提醒——消费面仅设置页顶部黄条 + 诊断面板状态行，不改解析、
+	 * 不改闸路径、不自动改配置（trusted_proxies 未配时 xff 可伪造——引导站长按
+	 * IpResolver 语义配信任段，插件不代办）。
+	 *
+	 * @param array<string, mixed> $server           $_SERVER（边界层注入）。
+	 * @param array<string, mixed> $network_settings network 设置子树（04 §2）。
+	 * @return bool true = 应渲染失真告警黄条。
+	 */
+	public static function forward_header_ignored( array $server, array $network_settings ): bool {
+		$headers_present = false;
+		foreach ( IpResolver::PROXY_HEADER_SERVER_KEYS as $key ) {
+			if ( isset( $server[ $key ] ) && is_scalar( $server[ $key ] ) && '' !== trim( (string) $server[ $key ] ) ) {
+				$headers_present = true;
+				break;
+			}
+		}
+		if ( ! $headers_present ) {
+			return false; // 头族全缺：正常态零输出（无 CDN 纯直连零噪音）。
+		}
+
+		// mode 展示口径与 IpResolver 构造器白名单一致（未知值回落 direct——面板不撒谎）。
+		$raw_mode = isset( $network_settings['ip_source'] ) && is_string( $network_settings['ip_source'] )
+			? $network_settings['ip_source'] : IpResolver::MODE_DIRECT;
+		$mode     = in_array( $raw_mode, array( IpResolver::MODE_DIRECT, IpResolver::MODE_XFF, IpResolver::MODE_CUSTOM_HEADER, IpResolver::MODE_TRAVERSE ), true )
+			? $raw_mode : IpResolver::MODE_DIRECT;
+
+		if ( IpResolver::MODE_DIRECT === $mode ) {
+			return IpResolver::proxy_header_conflict( IpResolver::MODE_DIRECT, $server ); // 单一来源复用。
+		}
+
+		// 非 direct 模式：头在场但对端不受信 → resolve 落 ignored_untrusted（头被静默忽略）。
+		$resolver = new IpResolver( $network_settings );
+		$resolved = $resolver->resolve( $server );
+		return IpResolver::SRC_IGNORED_UNTRUSTED === ( $resolved['ip_src'] ?? '' );
 	}
 
 	/**

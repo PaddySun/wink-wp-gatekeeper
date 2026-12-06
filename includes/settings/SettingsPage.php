@@ -687,6 +687,29 @@ final class SettingsPage {
 			<?php if ( self::wizard_mode_active() ) : ?>
 				<?php self::render_wizard(); // 【W3·批C·R5】向导模式：四步全屏面板替代 Tab 面（pending 自动 / wizard=1 手动）。 ?>
 			<?php else : ?>
+			<?php
+			// 【0.9.10·批③】IP 解析失真看门黄条（设置页顶部——A 站清单过期/CDN 轮换
+			// 静默回归形态：转发头在场但被忽略，IP 面全乱而站长零感知）。判定纯函数=
+			// IpDiagnostic::forward_header_ignored 单一来源（direct 档复用既有
+			// IpResolver::proxy_header_conflict——Tab④ 判定不另起炉灶；诊断面板同源）。
+			// 零行为外泄红线：纯提醒——不改解析/闸路径/不自动改配置；helper 单源复用
+			// notice_yellow_bar（warn 级）+ DOM 锚。
+			$_wk_network_settings = isset( self::settings()['network'] ) && is_array( self::settings()['network'] )
+				? self::settings()['network'] : array();
+			if ( IpDiagnostic::forward_header_ignored(
+				$_SERVER, // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- 只读 $_SERVER 展示判定，无表单消费（render_ip_diagnostic_panel 同形态直传）。
+				$_wk_network_settings
+			) ) :
+				self::notice_yellow_bar(
+					'warn',
+					'<strong>' . esc_html__( 'Proxy forwarding headers are present but being ignored', 'wink-wp-gatekeeper' ) . '</strong>',
+					esc_html__( 'The parsing result falls back to the direct connection address, so trust pass, short-lived verify cache, and per-IP rate limiting may misfire or silently regress (a stale trusted-range list or rotated CDN ranges cause exactly this). Review the network settings (Tab 4) and the diagnostics panel below: match the IP source to your deployment topology and refresh your trusted ranges.', 'wink-wp-gatekeeper' ),
+					'',
+					'',
+					'wk-ip-distort-alert'
+				);
+			endif;
+			?>
 			<nav class="nav-tab-wrapper wk-tabs" aria-label="<?php esc_attr_e( 'Wink WP Gatekeeper settings sections', 'wink-wp-gatekeeper' ); ?>">
 				<?php foreach ( self::TABS as $tab_key => $tab_def ) : ?>
 					<a
@@ -4987,6 +5010,14 @@ final class SettingsPage {
 						esc_html( $panel['custom_header'] )
 					);
 					?>
+				</p>
+			<?php endif; ?>
+
+			<?php if ( ! empty( $panel['forward_ignored'] ) ) : ?>
+				<!-- 【0.9.10·批③】转发头失真看门状态行（forward_header_ignored 同源——设置页顶部黄条的诊断面板同步面）。 -->
+				<p class="description">
+					<span class="wk-dot wk-dot--alert" aria-hidden="true"></span>
+					<?php esc_html_e( 'Forwarding-header distortion alert: proxy headers are present in this request but being ignored (direct source, or the connecting address is outside your trusted ranges) — the effective IP is the raw connection address. Check Tab 4 network settings and refresh your trusted ranges.', 'wink-wp-gatekeeper' ); ?>
 				</p>
 			<?php endif; ?>
 

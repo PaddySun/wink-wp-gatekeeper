@@ -6,8 +6,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: wink-wp-gatekeeper\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-06 08:49+0000\n"
-"PO-Revision-Date: 2026-12-06 08:49+0000\n"
+"POT-Creation-Date: 2026-12-06 08:53+0000\n"
+"PO-Revision-Date: 2026-12-06 08:53+0000\n"
 "Last-Translator: \n"
 "Language-Team: Chinese (China)\n"
 "Language: zh_CN\n"
@@ -1528,6 +1528,9 @@ msgstr "中转 / 自建网关场景——端点与模型名手填。"
 msgid "Form submitted after sitting too long"
 msgstr "表单停留太久才提交"
 
+msgid "Forwarding-header distortion alert: proxy headers are present in this request but being ignored (direct source, or the connecting address is outside your trusted ranges) — the effective IP is the raw connection address. Check Tab 4 network settings and refresh your trusted ranges."
+msgstr "转发头失真告警：本请求携带代理转发头但被忽略（IP 来源为 direct，或连接地址不在受信网段内）——生效 IP 回落为原始连接地址。请检查 Tab④ 网络设置并刷新受信网段清单。"
+
 msgid "Found "
 msgstr "有 "
 
@@ -2575,6 +2578,9 @@ msgstr "服务商：%1$s · 发起：%2$s · %3$s"
 msgid "Proxy"
 msgstr "代理"
 
+msgid "Proxy forwarding headers are present but being ignored"
+msgstr "检测到代理转发头但正被忽略"
+
 msgid "Proxy forwarding headers detected but the IP source is direct"
 msgstr "检测到代理转发头但 IP 来源=直连"
 
@@ -3345,6 +3351,9 @@ msgstr "类目下拉的官方全表见"
 
 msgid "The official source may load slowly or fail for mainland visitors; a mainland mirror speeds it up."
 msgstr "国内访客加载官方源可能很慢或失败；选用国内镜像可提速。"
+
+msgid "The parsing result falls back to the direct connection address, so trust pass, short-lived verify cache, and per-IP rate limiting may misfire or silently regress (a stale trusted-range list or rotated CDN ranges cause exactly this). Review the network settings (Tab 4) and the diagnostics panel below: match the IP source to your deployment topology and refresh your trusted ranges."
+msgstr "解析结果回落为直连地址，信用免验、验证短缓存与按 IP 限流可能失效或静默回归（受信网段清单过期或 CDN 轮换新网段正是此形态）。请检查网络设置（Tab④）与下方诊断面板：让 IP 来源与部署拓扑匹配，并刷新受信网段清单。"
 
 msgid "The pre-check is a UX rehearsal — at submission time the four gates / cloud moderation still run the full chain; only the captcha challenge itself is waived."
 msgstr "预检是 UX 预演——提交期四闸/云审照常全链兜底，免验的只有验证码挑战这一件事。"
