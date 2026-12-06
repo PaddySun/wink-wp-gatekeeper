@@ -150,6 +150,7 @@ final class Sanitize {
 			'review.cloud.baidu.timeout'                => 'absint',
 			'review.cloud.baidu.daily_quota'            => 'absint',
 			'review.cloud.baidu.fail_mode'              => 'text',
+			'review.cloud.baidu.reject_types_to_review' => 'text', // 【0.9.10·批②】reject 待审化清单（逗号分隔主类型号，默认空=零行为变化）。
 			'review.cloud.aliyun_green.access_key_id'     => 'password', // 【v1.5·B5】password 型（P0-α 教训：不回显+空串保留旧值）。
 			'review.cloud.aliyun_green.access_key_secret' => 'password',
 			'review.cloud.aliyun_green.timeout'            => 'absint',

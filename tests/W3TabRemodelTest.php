@@ -220,7 +220,8 @@ self::assertStringContainsString( '<span class="wk-wordmark">Wink <em>WP</em> <?
 			'network.custom_header', 'network.ip_source', 'network.trusted_proxies.cloudflare', 'network.trusted_proxies.custom',
 			'review.cloud.aliyun_green.daily_quota', 'review.cloud.aliyun_green.dual_dispatch', 'review.cloud.aliyun_green.fail_mode',
 			'review.cloud.aliyun_green.service_comment', 'review.cloud.aliyun_green.service_nickname', 'review.cloud.aliyun_green.timeout',
-			'review.cloud.baidu.daily_quota', 'review.cloud.baidu.fail_mode', 'review.cloud.baidu.timeout',
+			'review.cloud.baidu.daily_quota', 'review.cloud.baidu.fail_mode', 'review.cloud.baidu.reject_types_to_review', 'review.cloud.baidu.timeout',
+			// 【0.9.10 批②】百度 reject 待审化清单键登记入列（schema 评审随批——Tab③ 高级折叠行；默认空=零行为变化）。
 			'review.cloud.chain', 'review.cloud.deepseek.base_url', 'review.cloud.deepseek.daily_quota',
 			'review.cloud.deepseek.fail_mode', 'review.cloud.deepseek.model', 'review.cloud.enabled',
 			'review.cloud.openai_custom.base_url', 'review.cloud.openai_custom.daily_quota', 'review.cloud.openai_custom.fail_mode',

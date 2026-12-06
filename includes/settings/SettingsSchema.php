@@ -249,6 +249,10 @@ final class SettingsSchema {
 						'timeout'     => 8,
 						'daily_quota' => 500,
 						'fail_mode'   => 'review',
+						// 【0.9.10·批②】reject 待审化清单（逗号分隔百度主类型号；默认空=
+						// 零行为变化——conclusionType=2 命中清单才降档 review，A 站广告法
+						// 370502 误杀真访客止损面；tencent_tms.reject_score 先例同语义）。
+						'reject_types_to_review' => '',
 					),
 					'aliyun_green' => array(
 						'access_key_id'     => '',

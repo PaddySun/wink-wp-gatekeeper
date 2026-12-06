@@ -85,7 +85,7 @@ final class I18nInfraTest extends TestCase {
 		// （Text Domain 翻新为 wink-wp-gatekeeper 后 make-pot 纳入 Name/Description/
 		// PluginURI/Author）+ 1 头部空 msgid；msgctxt 4 条（call-count/error-count/
 		// drill-active/audit-running）各计一行 msgid。
-		self::assertSame( 1380, $count, 'pot ^msgid 行数 === 1380（i18n 批 I-3 收编 1369 后【0.9.3 批 T8】-1 旧占位 +2 新串；【W6-A】+18 新键 -6 退役键（两灰字行）；【W6-A2】fluentcomments status 键换文 -1/+1（计数不变）；【W6-C】向导实录接入 -2/+4（「效果示意非实录」引言行与「循环演示」说明行退役→实录措辞引言行/说明行 + 两卡标题）=1383 唯一 msgid；【批 N1】−5（向导步 1 四步列表×4+说明行×1 退役——用户 2026-11-21 拍板 GIF 自明）=1379 行（正文唯一 msgid + 头部空 msgid + 插件头 4 元数据）；【批 T2】make-pot 再生成 +1=插件头 Author URI meta（https://www.paddysun.top/）首提——前次再生成在 0.9.6 时代（0.9.7 批 A-META 增设 Author URI 头行时尚未再生成）；正文 msgid 集合 diff 零增减（Description meta 原条就地更新含 Newsprint 句 + Author/PluginURI 两陈旧 meta 刷新——msgid set diff 留档批 T2 报告）=1380 行；_n 18 处 msgid_plural 另计；插件头 5 元数据已英文化）' );
+		self::assertSame( 1382, $count, 'pot ^msgid 行数 === 1382（【0.9.10 批②】+2=百度 reject_types_to_review 待审化新键两串（Tab③ 高级折叠行 label「Review-downgrade hit types」+ description 串——三云审唯一无软化档者的站长侧误杀防线，tencent_tms.reject_score 先例同语义）；此前基线 1380=i18n 批 I-3 收编 1369 后【0.9.3 批 T8】-1 旧占位 +2 新串；【W6-A】+18 新键 -6 退役键（两灰字行）；【W6-A2】fluentcomments status 键换文 -1/+1（计数不变）；【W6-C】向导实录接入 -2/+4=1383 唯一 msgid；【批 N1】−5（向导步 1 五键退役）=1379 行；【批 T2】make-pot 再生成 +1=插件头 Author URI meta 首提=1380 行；_n 18 处 msgid_plural 另计；插件头 5 元数据已英文化）' );
 	}
 
 	public function test_pot_first_entry_is_empty_translation_template(): void {
@@ -172,7 +172,7 @@ final class I18nInfraTest extends TestCase {
 		// 热修键在内）→ 1346 + 16 = 1362 翻译条 + 头部空 msgid = 1363。
 		// 【0.9.3 批 T8】Tab⑧ pingback 行状态化：-1 旧占位 why 文案 +2 新串（徽标+状态
 		// 说明）→ 1362 - 1 + 2 = 1363 翻译条 + 头部空 msgid = 1364。
-		self::assertSame( 1373, $count, 'zh_CN po ^msgid === 1373（【W6-C】向导实录接入 1375 -2 退役（引言行/说明行旧文转 retired）+4 新键（实录引言行/实录说明行/两卡标题）=1377 翻译条；【批 N1】−5（同上五键 retired 不入 po）=1372 翻译条 + 头部空 msgid；0.9.3 批 T8：1363 翻译条 + 头部空 msgid；【W6-A】+18 新键 -6 退役键（Tab⑧ 两灰字行六键转 retired 旗标不入 po）；【W6-A2】fluentcomments status 键换文 -1/+1（旧文转 retired、新文入 po））' );
+		self::assertSame( 1375, $count, 'zh_CN po ^msgid === 1375（【0.9.10 批②】+2=reject_types_to_review 两新键入 po（label「直拒降待审命中类型」+ description 全译条，zh≠"" 形态）=1374 翻译条 + 头部空 msgid；此前基线 1373=【W6-C】1375 -2 退役 +4 新键=1377；【批 N1】−5=1372 翻译条 + 头部空 msgid；0.9.3 批 T8：1363 翻译条 + 头部空 msgid；【W6-A】+18 新键 -6 退役键（Tab⑧ 两灰字行六键转 retired 旗标不入 po）；【W6-A2】fluentcomments status 键换文 -1/+1）' );
 	}
 
 	/**

@@ -6,8 +6,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: wink-wp-gatekeeper\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-01 07:27+0000\n"
-"PO-Revision-Date: 2026-12-01 07:27+0000\n"
+"POT-Creation-Date: 2026-12-06 08:49+0000\n"
+"PO-Revision-Date: 2026-12-06 08:49+0000\n"
 "Last-Translator: \n"
 "Language-Team: Chinese (China)\n"
 "Language: zh_CN\n"
@@ -897,6 +897,9 @@ msgstr "与其他防护的共存（coexist）"
 
 msgid "Collect the website field on new comments"
 msgstr "收集新评论的网站字段"
+
+msgid "Comma-separated Baidu main type numbers (e.g. 37 = Advertising law). When a direct block’s first hit matches the list, the comment goes to pending review instead of being blocked — a safety valve against false positives on real visitors. Leave empty (default) for zero behavior change."
+msgstr "逗号分隔的百度审核主类型号（如 37=广告法）。直拒判定的首条命中类型在清单内时，该评论改入待审队列而非直接拦截——真访客误杀的止血阀。留空（默认）=零行为变化。"
 
 msgid "Comment gate"
 msgstr "评论闸"
@@ -2793,6 +2796,9 @@ msgstr "审"
 
 msgid "Review them"
 msgstr "去处理"
+
+msgid "Review-downgrade hit types"
+msgstr "直拒降待审命中类型"
 
 msgid "STEP 1 Human verification — pick a captcha provider to keep bots out. Real visitors barely notice it."
 msgstr "STEP 1 人机验证——选一家验证码服务商，把机器人挡在门外。真实访客正常时零感知。"

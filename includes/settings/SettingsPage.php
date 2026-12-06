@@ -3975,6 +3975,16 @@ final class SettingsPage {
 								</label>
 							</td>
 						</tr>
+						<!-- 【0.9.10·批②】reject 待审化清单（百度直拒软化档——tencent_tms.reject_score
+						误杀防线同语义；A 站广告法 370502 误杀真访客止损面；默认空=零行为变化）。 -->
+						<tr>
+							<th scope="row"><label for="wk-baidu-reject-types"><?php esc_html_e( 'Review-downgrade hit types', 'wink-wp-gatekeeper' ); ?></label></th>
+							<td>
+								<input type="text" id="wk-baidu-reject-types" name="<?php echo esc_attr( self::field_name( array( 'review', 'cloud', 'baidu', 'reject_types_to_review' ) ) ); ?>"
+									value="<?php echo esc_attr( (string) ( $baidu['reject_types_to_review'] ?? '' ) ); ?>" class="regular-text" placeholder="37" />
+								<p class="description"><?php esc_html_e( 'Comma-separated Baidu main type numbers (e.g. 37 = Advertising law). When a direct block’s first hit matches the list, the comment goes to pending review instead of being blocked — a safety valve against false positives on real visitors. Leave empty (default) for zero behavior change.', 'wink-wp-gatekeeper' ); ?></p>
+							</td>
+						</tr>
 					</table>
 					<?php
 				}

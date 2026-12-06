@@ -19,6 +19,9 @@
  *   conclusionType 1（合规）→ pass
  *   conclusionType 2（不合规）→ reject（reason=conclusion+首条命中；hits=data[].type/subType
  *     人类可读格式「12-文本反作弊(subType=4)」——L0 广告文本命中项逐项，TYPE_NAMES 表内置）
+ *     【0.9.10·批②】站长侧软化档：reject_types_to_review 清单非空且首条命中 ∈ 清单 →
+ *     降档 review（待审出路；A 站广告法 370502 误杀真访客止损——tencent_tms.reject_score
+ *     先例同语义；默认空=现行直拒零行为变化）
  *   conclusionType 3（疑似）→ review
  *   conclusionType 4（审核失败）→ error（链上 failover + 闸按 fail_mode 收口——05 §2.4
  *     「4 失败→fail_mode」映射的 verdict 落点：error 不参与定级、云端全故障时按降级档）
@@ -122,6 +125,15 @@ final class BaiduTextModerationDriver implements ReviewDriverInterface {
 	private $config;
 
 	/**
+	 * 【0.9.10·批②】reject 待审化清单（review.cloud.baidu.reject_types_to_review——
+	 * conclusionType=2 且首条命中 ∈ 清单 → 降档 REVIEW；空清单=现行直拒零行为变化，
+	 * tencent_tms.reject_score 误杀防线同语义）。
+	 *
+	 * @var array<int, int>
+	 */
+	private $reject_types_to_review = array();
+
+	/**
 	 * @var array<string, mixed> stats 子树（raw 快照开关——error 分支一行合并消费）。
 	 */
 	private $stats_settings = array();
@@ -175,6 +187,10 @@ final class BaiduTextModerationDriver implements ReviewDriverInterface {
 			'secret_key' => trim( is_string( $baidu['secret_key'] ?? null ) ? $baidu['secret_key'] : '' ),
 			'timeout'    => max( 1, (int) ( $baidu['timeout'] ?? 8 ) ),
 		);
+		// 【0.9.10·批②】reject 待审化清单（空/缺省=零行为变化；杂质段解析期剔除）。
+		$this->reject_types_to_review = self::parse_reject_types(
+			is_string( $baidu['reject_types_to_review'] ?? null ) ? $baidu['reject_types_to_review'] : ''
+		);
 		$this->stats_settings = isset( $settings['stats'] ) && is_array( $settings['stats'] ) ? array( 'stats' => $settings['stats'] ) : array();
 		$this->include_author_fields = ! isset( $settings['review']['include_author_fields'] )
 			|| (bool) $settings['review']['include_author_fields'];
@@ -215,6 +231,7 @@ final class BaiduTextModerationDriver implements ReviewDriverInterface {
 				'timeout'     => array( 'type' => 'number', 'sanitize' => 'absint', 'label' => __( 'Timeout (seconds)', 'wink-wp-gatekeeper' ) ),
 				'daily_quota' => array( 'type' => 'number', 'sanitize' => 'absint', 'label' => __( 'Daily quota', 'wink-wp-gatekeeper' ) ),
 				'fail_mode'   => array( 'type' => 'text', 'sanitize' => 'text', 'label' => __( 'Failure fallback', 'wink-wp-gatekeeper' ) ),
+				'reject_types_to_review' => array( 'type' => 'text', 'sanitize' => 'text', 'label' => __( 'Review-downgrade hit types', 'wink-wp-gatekeeper' ) ),
 			),
 			'privacy'      => DriverPrivacy::entry( self::DRIVER_ID ), // 第七维（内容表单一来源引用，禁双源漂移）.
 			'guide'        => array( // 【v1.4·R4 §A.5】接入指引下放 registry（guide 维渲染）。
@@ -309,12 +326,14 @@ final class BaiduTextModerationDriver implements ReviewDriverInterface {
 			return $this->remote_error( $result );
 		}
 
-		$mapped = self::map_conclusion( is_array( $result->data() ) ? $result->data() : array() );
+		$mapped = self::map_conclusion( is_array( $result->data() ) ? $result->data() : array(), $this->reject_types_to_review );
 		$this->last_meta = array_merge( $this->last_meta, array(
 			'conclusionType' => $mapped['conclusion_type'],
 			'conclusion'     => $mapped['conclusion'],
 			'log_id'         => $mapped['log_id'],
 			'hits'           => $mapped['hits'],
+			// 【0.9.10·批②】降档旗标（reject→review 软化档发生侧证；恒在场=布尔）。
+			'reject_downgraded' => $mapped['reject_downgraded'],
 		) ); // merge：保留 token_cache/截断标注。
 
 		switch ( $mapped['verdict'] ) {
@@ -455,23 +474,35 @@ final class BaiduTextModerationDriver implements ReviewDriverInterface {
 	 * reason 展示与 meta。hits = data[].type/subType 人类可读格式（TYPE_NAMES 表内置——
 	 * L0 广告文本「12-文本反作弊(subType=4)」逐项吻合）。
 	 *
-	 * @param array<string, mixed> $decoded json_decode 后的响应体。
+	 * 【0.9.10·批②】站长侧误杀软化档（tencent_tms.reject_score 先例——三云审唯一无
+	 * 软化键者的补齐）：$review_types 非空且 conclusionType=2 且**首条命中**主类型 ∈
+	 * 清单 → 降档 REVIEW（待审出路——M3「误杀入待审」收口；A 站广告法 370502 误杀
+	 * 真访客 S*** 型止损）。reason/hits 保留原值可溯源（不撒谎）+ reject_downgraded
+	 * 旗标供事件 meta 侧证。缺省/空清单 = 现行直拒（存量站零行为变化）；降档只作用于
+	 * conclusionType=2（1/3/4/枚举漂移零变化）。
+	 *
+	 * @param array<string, mixed> $decoded      json_decode 后的响应体。
+	 * @param array<int, int>      $review_types 降档清单（百度主类型号；空=现行直拒）。
 	 * @return array{verdict: string, reason: string, hits: string[], conclusion_type: int,
-	 *               conclusion: string, log_id: string}
+	 *               conclusion: string, log_id: string, reject_downgraded: bool}
 	 */
-	public static function map_conclusion( array $decoded ): array {
+	public static function map_conclusion( array $decoded, array $review_types = array() ): array {
 		$type       = isset( $decoded['conclusionType'] ) && is_numeric( $decoded['conclusionType'] )
 			? (int) $decoded['conclusionType']
 			: 0;
 		$conclusion = is_string( $decoded['conclusion'] ?? null ) ? $decoded['conclusion'] : '';
 		$log_id     = isset( $decoded['log_id'] ) && is_scalar( $decoded['log_id'] ) ? (string) $decoded['log_id'] : '';
 
-		$hits   = array();
-		$labels = array();
-		$data   = isset( $decoded['data'] ) && is_array( $decoded['data'] ) ? $decoded['data'] : array();
+		$hits            = array();
+		$labels          = array();
+		$first_hit_type  = null;
+		$data            = isset( $decoded['data'] ) && is_array( $decoded['data'] ) ? $decoded['data'] : array();
 		foreach ( $data as $entry ) {
 			if ( ! is_array( $entry ) || ! isset( $entry['type'] ) || ! is_numeric( $entry['type'] ) ) {
 				continue;
+			}
+			if ( null === $first_hit_type ) {
+				$first_hit_type = (int) $entry['type']; // 首条命中主类型（降档判据——reason 同源）。
 			}
 			$hit      = self::format_hit( (int) $entry['type'], isset( $entry['subType'] ) && is_numeric( $entry['subType'] ) ? (int) $entry['subType'] : -1 );
 			$labels[] = $hit;
@@ -479,12 +510,13 @@ final class BaiduTextModerationDriver implements ReviewDriverInterface {
 		}
 
 		$out = array(
-			'verdict'         => Verdict::REVIEW,
-			'reason'          => 'unknown_conclusion_type:' . $type,
-			'hits'            => $hits,
-			'conclusion_type' => $type,
-			'conclusion'      => $conclusion,
-			'log_id'          => $log_id,
+			'verdict'           => Verdict::REVIEW,
+			'reason'            => 'unknown_conclusion_type:' . $type,
+			'hits'              => $hits,
+			'conclusion_type'   => $type,
+			'conclusion'        => $conclusion,
+			'log_id'            => $log_id,
+			'reject_downgraded' => false,
 		);
 
 		switch ( $type ) {
@@ -506,11 +538,40 @@ final class BaiduTextModerationDriver implements ReviewDriverInterface {
 				return $out; // 枚举漂移（含 conclusionType 缺失）→ review fail-safe + reason 原值.
 		}
 
+		// 【0.9.10·批②】conclusionType=2 且首条命中 ∈ 清单 → 降档 REVIEW（待审出路——
+		// reason/hits 原值保留；旗标置位供 meta 侧证）。
+		if ( array() !== $review_types && null !== $first_hit_type && in_array( $first_hit_type, $review_types, true ) ) {
+			$out['verdict']           = Verdict::REVIEW;
+			$out['reject_downgraded'] = true;
+		}
+
 		// reject/review 共用 reason 组装：conclusion + 首条命中（如「不合规:12-文本反作弊(subType=4)」）。
 		$out['reason'] = '' !== $conclusion
 			? $conclusion . ( array() !== $hits ? ':' . $hits[0] : '' )
 			: ( array() !== $hits ? $hits[0] : 'unknown_conclusion_type:' . $type );
 		return $out;
+	}
+
+	/**
+	 * reject_types_to_review 清单解析（纯函数）：逗号/分号/空白/杂质段混合拆分 →
+	 * 去重整数清单（百度主类型号；非法段剔除不崩溃）。空串 = 空清单（默认零行为变化）。
+	 *
+	 * @param string $raw 设置键原值（如 '37, 12'）。
+	 * @return array<int, int>
+	 */
+	public static function parse_reject_types( string $raw ): array {
+		$pieces = preg_split( '/[^0-9]+/', $raw, -1, PREG_SPLIT_NO_EMPTY );
+		if ( ! is_array( $pieces ) ) {
+			return array();
+		}
+		$types = array();
+		foreach ( $pieces as $piece ) {
+			if ( '' === $piece || ! ctype_digit( $piece ) ) {
+				continue;
+			}
+			$types[] = (int) $piece;
+		}
+		return array_values( array_unique( $types ) );
 	}
 
 	/**
