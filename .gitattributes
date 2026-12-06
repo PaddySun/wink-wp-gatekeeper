@@ -19,3 +19,8 @@
 
 # 行尾规范化（build-zip.sh 必须是 LF，否则 Git Bash 下执行报错）
 *.sh                 text eol=lf
+
+# 翻译者模板不入发行 zip（2026-12-06·0.9.10 起）：.pot=第三方翻译创建模板，零运行时功能；
+# 工作语言包 zh_CN .po/.mo 照常随包（zh 站点零影响）；模板永远随 GitHub 仓库最新（语言包贡献者从仓库取）。
+# WP.org 上架时再随 svn 包恢复 pot（现行=自主分发口径）。
+/languages/*.pot       export-ignore
