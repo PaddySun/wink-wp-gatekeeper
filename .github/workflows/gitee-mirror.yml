@@ -1,0 +1,37 @@
+# gitee-mirror.yml — Gitee 镜像自动同步（2026-12-06）。
+# 触发：master 与 v* tags 的每次 push（docs-only push 同样同步——Gitee 镜像=GitHub master 全量影）。
+# 凭据：仓库 Secret GITEE_TOKEN（Gitee 私人令牌，projects 权限）；HTTPS basic 认证
+#       用户名=Gitee 登录名 paddysun、密码=令牌（与 SSH 侧「Hi Paddy(@paddysun)」同一账号）。
+# 语义：非强推——Gitee 侧若出现分叉即失败告警（镜像仓不承载人工提交）；无对象缓存风险
+#       （fetch-depth: 0 全史+全 tags checkout，首推/补 tags 场景同样成立）。
+# 手动兜底：本机 `git push gitee master --tags`（core.sshCommand 已指 Windows OpenSSH/1Password agent）。
+name: Mirror to Gitee
+
+on:
+  push:
+    branches: [master]
+    tags: ['v*']
+
+concurrency:
+  group: gitee-mirror
+  cancel-in-progress: false
+
+jobs:
+  mirror:
+    if: github.repository == 'PaddySun/wink-wp-gatekeeper'
+    runs-on: ubuntu-latest
+    env:
+      GITEE_TOKEN: ${{ secrets.GITEE_TOKEN }}
+    steps:
+      - name: Checkout (full history + tags)
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Push master to Gitee
+        run: |
+          git push "https://paddysun:${GITEE_TOKEN}@gitee.com/wink-security-toolki/wink-wp-gatekeeper.git" HEAD:master
+
+      - name: Push tags to Gitee
+        run: |
+          git push "https://paddysun:${GITEE_TOKEN}@gitee.com/wink-security-toolki/wink-wp-gatekeeper.git" --tags
