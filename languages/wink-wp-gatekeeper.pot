@@ -9,7 +9,7 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-12-06T08:53:56+00:00\n"
+"POT-Creation-Date: 2026-12-06T08:58:43+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: wink-wp-gatekeeper\n"
@@ -572,7 +572,7 @@ msgstr ""
 #: includes/drivers/captcha/TencentCaptchaDriver.php:493
 #: includes/drivers/captcha/TencentCaptchaDriver.php:537
 #: includes/drivers/captcha/TencentCaptchaDriver.php:637
-msgid "Refresh the page and try again."
+msgid "Refresh the page and try again. If the page was restored via the browser back button, a cached stale ticket may be the cause — close the page and reopen it."
 msgstr ""
 
 #: includes/drivers/captcha/AliyunCaptchaDriver.php:543
@@ -940,7 +940,7 @@ msgid "The wink did not land — refresh the page and try again? Another browser
 msgstr ""
 
 #: includes/intercept/Copywork.php:99
-msgid "One wink missing — complete human verification, then hit submit."
+msgid "One wink missing — complete human verification, then hit submit. If no captcha ever appears, this page may be a stale cached copy — force refresh (Ctrl+F5) or close and reopen the page."
 msgstr ""
 
 #: includes/intercept/Copywork.php:100

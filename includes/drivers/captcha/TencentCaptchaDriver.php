@@ -490,7 +490,7 @@ final class TencentCaptchaDriver implements CaptchaDriverInterface {
 				return array(
 					'pass'      => false,
 					'copy_key'  => 'captcha_failed',
-					'hint'      => __( 'Refresh the page and try again.', 'wink-wp-gatekeeper' ),
+					'hint'      => __( 'Refresh the page and try again. If the page was restored via the browser back button, a cached stale ticket may be the cause — close the page and reopen it.', 'wink-wp-gatekeeper' ),
 					'hint_kind' => 'refresh',
 					'rule'      => 'CaptchaCode=21/trerror-blocked',
 					'disaster'  => true,
@@ -534,7 +534,7 @@ final class TencentCaptchaDriver implements CaptchaDriverInterface {
 		// 超窗（>10min）或换了表单，文案两分支都给：窗口内直接返回重提（无需重验）、超窗重新点验证。
 		$refresh_hint = in_array( $code, array( 8, 9 ), true )
 			? __( 'Verification already took effect once — within 10 minutes: press the browser back button, edit your comment, and resubmit; no refresh or re-verification needed. Past 10 minutes: go back and click the verification button again.', 'wink-wp-gatekeeper' )
-			: __( 'Refresh the page and try again.', 'wink-wp-gatekeeper' );
+			: __( 'Refresh the page and try again. If the page was restored via the browser back button, a cached stale ticket may be the cause — close the page and reopen it.', 'wink-wp-gatekeeper' );
 
 		return array(
 			'pass'      => false,
@@ -634,7 +634,7 @@ final class TencentCaptchaDriver implements CaptchaDriverInterface {
 			$mapped = array(
 				'pass'      => false,
 				'copy_key'  => 'captcha_failed',
-				'hint'      => __( 'Refresh the page and try again.', 'wink-wp-gatekeeper' ),
+				'hint'      => __( 'Refresh the page and try again. If the page was restored via the browser back button, a cached stale ticket may be the cause — close the page and reopen it.', 'wink-wp-gatekeeper' ),
 				'hint_kind' => 'refresh',
 				'rule'      => 'CaptchaCode=21/trerror-limited',
 				'disaster'  => true,

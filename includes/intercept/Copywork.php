@@ -96,7 +96,7 @@ final class Copywork {
 				'no_chinese'      => __( 'This comment looks like template copy #4,000 — or maybe a network hiccup pressed submit for you. Try again?', 'wink-wp-gatekeeper' ),
 				'banned_word'     => __( 'We have seen this string before — how about plain human words instead?', 'wink-wp-gatekeeper' ),
 				'captcha_failed'  => __( 'The wink did not land — refresh the page and try again? Another browser works too. If all else fails: {contact_email}', 'wink-wp-gatekeeper' ),
-				'captcha_missing' => __( 'One wink missing — complete human verification, then hit submit.', 'wink-wp-gatekeeper' ), // 【v1.4·反馈5/R2 §5 改词】原「完成上方的验证」——嵌入式后验证码不一定在「上方」（键名不变）。
+				'captcha_missing' => __( 'One wink missing — complete human verification, then hit submit. If no captcha ever appears, this page may be a stale cached copy — force refresh (Ctrl+F5) or close and reopen the page.', 'wink-wp-gatekeeper' ), // 【v1.4·反馈5/R2 §5 改词】原「完成上方的验证」——嵌入式后验证码不一定在「上方」（键名不变）。【0.9.10·批④】追加强刷/关页重开指引（① bfcache 修复的文案面兜底——缓存旧副本普通刷新无效）。
 				'ip_malicious'    => __( 'This connection looks a bit suspicious. If you are a regular visitor, try another network or come back later; if you think this is a false positive: {contact_email}', 'wink-wp-gatekeeper' ),
 				'cloud_error'     => __( 'Your comment has been parked in the pending queue — the site owner will review it shortly, no need to resubmit.', 'wink-wp-gatekeeper' ),
 				'duplicate_comment' => __( 'This comment was just submitted — did you double-click by accident? Go back and check whether it is already queued or showing.', 'wink-wp-gatekeeper' ),

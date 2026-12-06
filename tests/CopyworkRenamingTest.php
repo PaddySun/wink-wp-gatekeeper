@@ -20,7 +20,7 @@ final class CopyworkRenamingTest extends TestCase {
 
 	public function test_captcha_missing_copy_renamed(): void {
 		$defaults = Copywork::defaults();
-		$this->assertSame( 'One wink missing — complete human verification, then hit submit.', $defaults['messages']['captcha_missing'] );
+		$this->assertSame( 'One wink missing — complete human verification, then hit submit. If no captcha ever appears, this page may be a stale cached copy — force refresh (Ctrl+F5) or close and reopen the page.', $defaults['messages']['captcha_missing'], '【0.9.10 批④】追加强刷/关页重开指引（缓存旧副本语境——原主指引保留）' );
 		$this->assertStringNotContainsString( 'Plus %d captcha challenges enforced by IP reputation (counted separately — not included in the figures above)', $defaults['messages']['captcha_missing'], '嵌入式后验证码不一定在「上方」（反馈 5）' );
 		// 键名不变：sanitize 白名单/Tab⑤ 渲染零改动。
 		$this->assertContains( 'captcha_missing', Copywork::keys() );

@@ -152,7 +152,7 @@ final class CaptchaTriInterpreterTest extends TestCase {
 		$outcome     = $interpreter->interpret( array(
 			'state'   => 'reject',
 			'score'   => null,
-			'message' => 'Refresh the page and try again.',
+			'message' => 'Refresh the page and try again. If the page was restored via the browser back button, a cached stale ticket may be the cause — close the page and reopen it.',
 			'meta'    => array( 'rule' => 'CaptchaCode=8' ),
 		) );
 		$this->assertSame( Verdict::REJECT, $outcome['verdict'] );
@@ -160,7 +160,7 @@ final class CaptchaTriInterpreterTest extends TestCase {
 		$this->assertFalse( $outcome['write_cache'] );
 		$this->assertSame( 'CaptchaCode=8', $outcome['rule'] );
 		$this->assertSame( array( 'CaptchaCode=8' ), $outcome['hits'] );
-		$this->assertSame( 'Refresh the page and try again.', $outcome['message'], '驱动终态文案直通' );
+		$this->assertSame( 'Refresh the page and try again. If the page was restored via the browser back button, a cached stale ticket may be the cause — close the page and reopen it.', $outcome['message'], '驱动终态文案直通（【0.9.10 批④】文案同批追加缓存旧票指引）' );
 	}
 
 	/* ---------- interpret：error（四类终态）——C1 统计纠偏点 ---------- */

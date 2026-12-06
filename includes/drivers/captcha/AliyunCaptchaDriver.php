@@ -501,7 +501,7 @@ final class AliyunCaptchaDriver implements CaptchaDriverInterface {
 		// 文案按刷新重试（fail-closed：未知码不当通过）。
 		return array(
 			'pass'      => false,
-			'hint'      => __( 'Refresh the page and try again.', 'wink-wp-gatekeeper' ),
+			'hint'      => __( 'Refresh the page and try again. If the page was restored via the browser back button, a cached stale ticket may be the cause — close the page and reopen it.', 'wink-wp-gatekeeper' ),
 			'hint_kind' => 'refresh',
 			'rule'      => $rule,
 		);

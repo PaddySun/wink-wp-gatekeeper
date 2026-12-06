@@ -215,7 +215,7 @@ final class CommentGateRateLimitTest extends TestCase {
 		$this->assertSame( 'reject', $log[0]['verdict'] );
 		$this->assertSame( 'captcha_missing', $log[0]['rule'], '零新文案：复用 captcha_missing 文案键' );
 		$this->assertTrue( ! empty( $log[0]['meta']['rate_limited'] ), 'meta.rate_limited 标注可区分' );
-		$this->assertSame( 'One wink missing — complete human verification, then hit submit.', $result['message'], '统一 captcha_missing 文案' );
+		$this->assertSame( 'One wink missing — complete human verification, then hit submit. If no captcha ever appears, this page may be a stale cached copy — force refresh (Ctrl+F5) or close and reopen the page.', $result['message'], '统一 captcha_missing 文案（【0.9.10 批④】同批追加指引）' );
 		$this->assertSame( array(), $archive, '限流拒绝不留档（洪水防膨胀——stub 同款条款）' );
 	}
 
