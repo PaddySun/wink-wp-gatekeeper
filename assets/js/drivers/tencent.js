@@ -373,6 +373,20 @@
 
 		// 页面卸载清计时器（防计时器悬挂跨页）。
 		window.addEventListener( 'pagehide', stopTimers );
+
+		/* 【0.9.10·批①】bfcache 回退重臂接线：调度器 pageshow persisted 复位对容器派发
+		 * wk-gate-expire（既有票据过期事件）——本适配器 pagehide 已 stopTimers（5min 票据
+		 * TTL 计时器跨页死亡），闭包态 done/showing 不复位则 show() 防重入守卫让验证按钮
+		 * 点击静默无效（复位不完整=冻死换皮）。就地走既有 invalidateToken()（票据时效回退
+		 * 同款复位路径——语义零新增）；done/showing 均空时直接返回（既有链自身 invalidate
+		 * 广播的回环防递归）。 */
+		container.addEventListener( 'wk-gate-expire', function () {
+			if ( ! done && ! showing ) {
+				return; // 回环/已复位态零操作（invalidateToken 自身广播不再递归）。
+			}
+			showing = false;
+			invalidateToken();
+		} );
 	}
 
 	// 适配器注册：frontend 元数据自声明（调度器据此分派）。

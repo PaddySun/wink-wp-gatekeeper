@@ -804,6 +804,88 @@
 		}
 	}
 
+	/* ---------- 【0.9.10·批①】bfcache 回退复位（pageshow persisted）----------
+	 * 病灶（DIAG-A站误拦-2026-12-02 §1⑤/嫌疑#5）：全状态落 DOM、零 pageshow 处理——
+	 * 拦截页/结果页 → 浏览器返回，bfcache 恢复同一页面实例：已消费票据域值残留 + 容器
+	 * data-wk-token="1" 仍在 + H5-a 提交等待期禁用态残留 → 再点提交走拦截链② token
+	 * 直通把已消费旧票原样重发（F018 族载体）；同形态还让返回后的提交按钮冻死（H5-a
+	 * 禁用无标记残留时代已由 AUDIT-FIX L7 打标+失败还原承接，但真实提交在途禁用仍无
+	 * pageshow 还原面）。主题先例：Newsprint comments-form.js:100-103（仅复位主题自身
+	 * 禁用态——本件把同款语义落到 wink 全状态面）。
+	 * 复位语义（只在 event.persisted 分支——正常导航/首次加载零行为变化）：
+	 *   容器面：按 wkGateDrivers[id].tokenFields（适配器单一来源，调度器不认驱动 id）
+	 *   清空票据隐藏域 + 清 wk_trust 凭证域（信用免验凭证同样不得跨 bfcache 复用）+
+	 *   移除 data-wk-token + 派发 wk-gate-expire（复用既有 markToken(false)→refreshLocks
+	 *   回退链；适配器侧同事件走既有 invalidateToken 重臂闭包态——票据 TTL 计时器已被
+	 *   pagehide stopTimers 取消，无人复位=经典按钮点击静默无效）。按钮态回未验证
+	 *   （三态单按钮形态——data-wk-state 在场才复位，不碰适配器无按钮面的旧形态）。
+	 *   表单面：清 data-wk-submitting/data-wk-gating/data-wk-resubmit 残留标志（一次性
+	 *   续提 bypass 标记存留=下次提交免费直通）+ 还原带 data-wk-gate-disabled 标记的
+	 *   禁用提交控件——仅当表单的武装容器全为 submit-gate（控件恒可点 W2·R3，还原
+	 *   H5-a 残留）；经典容器表单的禁用由 expire→refreshLocks 链保持（未验证禁用提交
+	 *   语义），还原会翻墙故不触碰。只还原我们自己打标的控件（不碰主题自身禁用逻辑）。 */
+	function resetForBfcache() {
+		var containers = document.querySelectorAll( '.wk-gate[data-wk-armed]' );
+		var i;
+		for ( i = 0; i < containers.length; i++ ) {
+			var container = containers[ i ];
+			var adapter = byId( String( container.getAttribute( 'data-driver' ) || '' ) );
+			var fields = ( adapter && adapter.tokenFields ) || [];
+			var j;
+			for ( j = 0; j < fields.length; j++ ) {
+				var field = container.querySelector( 'input[name="' + fields[ j ] + '"]' );
+				if ( field ) {
+					field.value = '';
+				}
+			}
+			var trust = container.querySelector( 'input[name="wk_trust"]' );
+			if ( trust ) {
+				trust.value = '';
+			}
+			container.removeAttribute( 'data-wk-token' );
+			container.dispatchEvent( new CustomEvent( 'wk-gate-expire', { bubbles: true } ) ); // 复用既有回退链（markToken false→refreshLocks；适配器 invalidateToken 重臂）。
+			var button = gateButton( container );
+			if ( button && button.getAttribute( 'data-wk-state' ) ) {
+				setGateButton( container, 'unverified', l10n( 'idle', 'Complete human verification' ) );
+			}
+		}
+		var forms = document.querySelectorAll( 'form[data-wk-submitting], form[data-wk-gating], form[data-wk-resubmit]' );
+		for ( i = 0; i < forms.length; i++ ) {
+			var form = forms[ i ];
+			form.removeAttribute( 'data-wk-submitting' );
+			form.removeAttribute( 'data-wk-gating' );
+			form.removeAttribute( 'data-wk-resubmit' );
+			var gates = form.querySelectorAll( '.wk-gate[data-wk-armed="1"]' );
+			var submitGateOnly = gates.length > 0;
+			var k;
+			for ( k = 0; k < gates.length; k++ ) {
+				if ( ! isSubmitGate( gates[ k ] ) ) {
+					submitGateOnly = false;
+					break;
+				}
+			}
+			if ( submitGateOnly ) {
+				submitControls( form ).forEach( function ( control ) {
+					if ( control.getAttribute( 'data-wk-gate-disabled' ) === '1' ) {
+						control.disabled = false;
+						control.removeAttribute( 'aria-disabled' );
+						control.removeAttribute( 'data-wk-gate-disabled' );
+						control.removeAttribute( 'title' );
+					}
+				} );
+			}
+		}
+	}
+
+	// 【0.9.10·批①】bfcache 恢复（pageshow persisted）→ 全容器/全表单复位；persisted
+	// 守卫先行——正常导航/首次加载零行为变化（红线）。
+	window.addEventListener( 'pageshow', function ( event ) {
+		if ( ! event.persisted ) {
+			return;
+		}
+		resetForBfcache();
+	} );
+
 	// 适配器注册事件：动态加载的适配器注册后唤醒 pending 容器（竞态收口）。
 	window.addEventListener( 'wk-gate-driver-registered', function () {
 		bootAll();
